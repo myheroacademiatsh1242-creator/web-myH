@@ -1,0 +1,130 @@
+<section class="pg-hero">
+  <div class="wrap">
+    <div>
+      <p class="pg-badge">MYH ACADEMIC &amp; INNOVATION ECOSYSTEM</p>
+      <h1>Lĩnh vực hoạt động</h1>
+      <p>Tiên phong phát triển giáo dục, chuyển đổi số và kết nối doanh nghiệp – kiến tạo nền tảng nhân lực tinh hoa cùng giải pháp công nghệ vươn tầm quốc tế.</p>
+      <a class="pg-btn" routerLink="/linh-vuc" fragment="tru-cot">Khám phá năng lực ↓</a>
+      <a class="pg-btn dark" routerLink="/lien-he">Liên kết hợp tác</a>
+    </div>
+    <figure>
+      <img src="img/pages/field-hero.jpg" width="534" height="280" alt="Sinh viên nghiên cứu trong phòng lab robot">
+      <figcaption>Ảnh minh họa không gian học tập và nghiên cứu</figcaption>
+      <div class="pg-note with-icon"><app-icon class="pg-icon metric" name="badge" /><small>MÔ HÌNH TÍCH HỢP</small><strong>Giáo dục – Viện nghiên cứu – Doanh nghiệp</strong></div>
+    </figure>
+  </div>
+</section>
+
+<section class="pg-sec soft" id="tru-cot">
+  <div class="wrap">
+    <p class="pg-eyebrow gold">ĐỊNH HƯỚNG CỐT LÕI</p>
+    <h2>4 Trụ cột chiến lược phát triển</h2>
+    <p class="pg-sub">Mô hình liên hoàn khép kín giữa đào tạo chuyên sâu, phát minh giải pháp, cố vấn chuyển đổi và giao lưu học thuật đa quốc gia.</p>
+    <div class="pg-grid two">
+      <article class="pg-card">
+        <div class="pg-head"><app-icon class="pg-icon dark" name="cap" /><p class="pg-tag">01 / Trụ cột giáo dục</p></div>
+        <h3>Đào tạo Đại học &amp; Sau đại học</h3>
+        <p>Chuẩn hóa theo khung chương trình quốc tế với hàm lượng thực hành trên 65%, gắn kết trực tiếp bài toán tuyển dụng của các tập đoàn đa quốc gia.</p>
+        @for (m of majors; track m[0]) {
+          <div class="pg-row center"><strong>{{ m[0] }}</strong><span>{{ m[1] }}</span></div>
+        }
+        <div class="pg-foot"><span>Bằng cử nhân, Thạc sĩ &amp; Chứng chỉ Micro-credentials</span><a>Xem chi tiết →</a></div>
+      </article>
+      <article class="pg-card navy">
+        <div class="pg-head"><app-icon class="pg-icon glass" name="idea" /><p class="pg-tag">02 / Sáng tạo</p></div>
+        <h3>Nghiên cứu &amp; Đổi mới sáng tạo</h3>
+        <p>Phát triển các phòng thí nghiệm ứng dụng hiện đại nhằm giải quyết các đề tài khoa học tính khả thi cao, bảo hộ sở hữu trí tuệ và ươm tạo startup công nghệ.</p>
+        <ul class="pg-dots">
+          @for (l of labs; track l[0]) {
+            <li><strong>{{ l[0] }}</strong>{{ l[1] }}</li>
+          }
+        </ul>
+        <div class="pg-foot"><span>Quỹ R&amp;D thường niên: $1.2M</span><a>Trung tâm Lab →</a></div>
+      </article>
+      <article class="pg-card">
+        <div class="pg-head"><app-icon class="pg-icon cream" name="code" /><p class="pg-tag">03 / Chuyển đổi số</p></div>
+        <h3>Tư vấn &amp; Giải pháp Chuyển đổi số</h3>
+        <p>Cung cấp gói kiến trúc công nghệ số toàn diện cho doanh nghiệp SMEs và hiện đại hóa hệ thống quản trị trường học thông minh (Smart Campus).</p>
+        @for (s of solutions; track s[0]) {
+          <div class="pg-row"><strong>{{ s[0] }}</strong><strong>{{ s[1] }}</strong></div>
+        }
+        <div class="pg-foot"><span>Khảo sát &amp; Kiến tạo lộ trình</span><a routerLink="/lien-he" fragment="form">Tư vấn ngay →</a></div>
+      </article>
+      <article class="pg-card">
+        <div class="pg-head"><app-icon class="pg-icon dark white" name="globe" /><p class="pg-tag">04 / Quốc tế hóa</p></div>
+        <h3>Hợp tác Quốc tế &amp; Liên kết trao đổi</h3>
+        <p>Mở rộng cơ hội tiếp cận tri thức toàn cầu thông qua chương trình liên kết cấp bằng song bằng (2+2, 3+1), kỳ học trao đổi văn hóa và thực tập sinh quốc tế tại Anh, Úc, Nhật Bản, Singapore.</p>
+        @for (e of exchange; track e[0]) {
+          <div class="pg-row"><b>{{ e[0] }}</b><span>{{ e[1] }}</span></div>
+        }
+        <div class="pg-foot"><span>Mạng lưới hơn 18 quốc gia thành viên</span><a>Chương trình song bằng →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec navy center">
+  <div class="wrap">
+    <p class="pg-eyebrow gold">NĂNG LỰC THỰC CHỨNG</p>
+    <h2>Số liệu định lượng &amp; Tầm ảnh hưởng</h2>
+    <p class="pg-sub">Khẳng định vị thế hàng đầu qua bề dày dữ liệu thực tế và năng lực giải quyết bài toán quy mô lớn.</p>
+    <div class="pg-grid three left">
+      @for (m of metrics; track m.title) {
+        <article class="pg-card glass"><div class="pg-head split"><app-icon class="pg-icon metric" [name]="m.icon" /><i class="pg-ring" [style.--p]="m.ring"></i></div><b class="pg-big">{{ m.value }}</b><h4>{{ m.title }}</h4><p>{{ m.text }}</p></article>
+      }
+    </div>
+    <div class="pg-card glass pg-banner left">
+      <i>MYH</i>
+      <div><strong>Năng lực xử lý dữ liệu và đào tạo song song</strong><p>Đội ngũ hơn 250 Giáo sư, Tiến sĩ và Chuyên gia công nghệ thường trực</p></div>
+      <small>TIÊU CHUẨN VẬN HÀNH ISO 9001:2015</small>
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec center">
+  <div class="wrap">
+    <p class="pg-eyebrow gold">THÀNH TỰU TRIỂN KHAI</p>
+    <h2>Dự án tiêu biểu gần đây</h2>
+    <p class="pg-sub">Minh chứng sống động cho chất lượng học thuật và năng lực công nghệ vượt trội của MYH trong thực tế.</p>
+    <div class="pg-grid three left">
+      @for (p of projects; track p.title) {
+        <article class="pg-project">
+          <p>{{ p.tag }}</p>
+          <img loading="lazy" decoding="async" width="318" height="171" [src]="p.image" alt="">
+          <small>Ảnh minh họa dự án</small>
+          <strong>{{ p.partner }}</strong>
+          <h3>{{ p.title }}</h3>
+          <div>{{ p.text }}</div>
+          <footer><span [style.color]="p.color">● {{ p.state }}</span><button type="button" class="link" (click)="preview.set($index)">Xem chi tiết ↗</button></footer>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec soft">
+  <div class="wrap">
+    <div class="pg-cta">
+      <p class="pg-badge">CƠ HỘI ĐỒNG HÀNH</p>
+      <h2>Sẵn sàng kiến tạo bước đột phá cùng học viện MYH?</h2>
+      <p>Dù quý vị là cơ sở đào tạo đang tìm kiếm đối tác liên kết, doanh nghiệp muốn số hóa toàn diện hay nhà tuyển dụng săn đón nhân sự chất lượng cao – MYH luôn sẵn sàng đồng hành cùng mô hình hợp tác tối ưu nhất.</p>
+      <a class="pg-btn" routerLink="/lien-he" fragment="form">Liên hệ hợp tác ngay</a>
+      <a class="pg-btn dark" href="tel:02812345678">Hotline: 028 1234 5678</a>
+      <ul>
+        @for (p of promises; track p[0]) {
+          <li><strong>{{ p[0] }}</strong>{{ p[1] }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+@if (preview() !== null) {
+  @let p = projects[preview()!];
+  <dialog appModal #box="modal" (close)="preview.set(null)" aria-labelledby="preview-title">
+    <small class="plain">{{ p.partner }}</small>
+    <h2 id="preview-title">{{ p.title }}</h2>
+    <p>{{ p.text }}</p>
+    <button type="button" class="close" (click)="box.close()">Đóng</button>
+  </dialog>
+}

@@ -1,0 +1,47 @@
+<div class="wrap">
+  @if (topic.note) {
+    <p class="t-note">{{ topic.note }}</p>
+  }
+
+  <section class="t-hero">
+    <div>
+      <p class="t-eyebrow">{{ topic.eyebrow }}</p>
+      <h1>{{ topic.title }}</h1>
+      <p class="t-lead">{{ topic.lead }}</p>
+      <p>{{ topic.text }}</p>
+    </div>
+    <img width="536" height="290" [src]="topic.image" [alt]="topic.alt">
+  </section>
+
+  <section class="t-sec">
+    <h2>{{ topic.cardsTitle }}</h2>
+    <ol class="t-cards" [class.two]="topic.cards.length === 4">
+      @for (card of topic.cards; track card.title; let i = $index) {
+        <li>
+          @if (card.image) {
+            <img loading="lazy" decoding="async" width="323" height="168" [src]="card.image" alt="">
+          }
+          <b>0{{ i + 1 }}</b>
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.text }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="t-sec t-next">
+    <div>
+      <h2>{{ topic.stepsTitle }}</h2>
+      <ol>
+        @for (step of topic.steps; track step) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+    </div>
+    <aside>
+      <h2>{{ topic.ask.title ?? 'Bạn muốn tìm hiểu thêm?' }}</h2>
+      <p>{{ topic.ask.text ?? 'Chia sẻ nhu cầu để MYH gợi ý thông tin phù hợp.' }}</p>
+      <a [routerLink]="topic.ask.link" [fragment]="topic.ask.fragment">{{ topic.ask.label }}</a>
+    </aside>
+  </section>
+</div>

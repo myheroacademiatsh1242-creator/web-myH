@@ -1,0 +1,17 @@
+# Secrets and visitor data
+.env
+.env.*
+backend/data/
+
+# Build output and dependencies
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Local only: backups, original photos, tool settings
+sao-luu/
+anh-moi/
+.claude/
+tools/profile*/
+skills_da_cai.txt

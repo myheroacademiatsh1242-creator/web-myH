@@ -1,0 +1,22 @@
+<section class="h-connect" data-3d="sheet">
+  <div class="wrap">
+    @if (!embedded()) {
+      <a class="back" routerLink="/">← Trang chủ</a>
+    }
+    <img loading="lazy" decoding="async" width="562" height="460" src="img/home/campus.jpg" alt="Khuôn viên học tập nhiều cây xanh">
+    <form (submit)="send($event)">
+      @if (embedded()) {
+        <h2>Kết nối hợp tác với chúng tôi</h2>
+      } @else {
+        <h1>Kết nối hợp tác với chúng tôi</h1>
+      }
+      <p>myH đồng hành cùng doanh nghiệp từ tư vấn giải pháp, cung cấp thiết bị và lắp đặt đến vận hành, hỗ trợ CNTT. Mục tiêu là xây dựng hệ thống ổn định, hiệu quả và dễ mở rộng.</p>
+      <label class="wide">Công ty / Tổ chức *<input name="Công ty" autocomplete="organization" required maxlength="150" placeholder="Nhập tên công ty hoặc tổ chức"></label>
+      <label>Họ và tên *<input name="name" autocomplete="name" required maxlength="100" placeholder="Nhập họ và tên"></label>
+      <label>Email *<input name="email" type="email" autocomplete="email" required maxlength="150" placeholder="ten&#64;congty.vn"></label>
+      <label class="wide">Điện thoại *<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ \(\).\-]{8,20}" placeholder="Nhập số điện thoại liên hệ"></label>
+      <button [disabled]="lead.sending()">Liên hệ với chúng tôi ↗</button>
+      <p class="status wide" role="status" [class.ok]="lead.sent()">{{ lead.status() }}</p>
+    </form>
+  </div>
+</section>

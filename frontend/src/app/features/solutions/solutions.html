@@ -1,0 +1,134 @@
+<section class="pg-hero">
+  <div class="wrap">
+    <div>
+      <p class="pg-badge">TIÊN PHONG ĐỔI MỚI SÁNG TẠO GIÁO DỤC</p>
+      <h1>Giải pháp công nghệ toàn diện</h1>
+      <p>Đồng hành xây dựng mô hình giáo dục hiện đại, ứng dụng công nghệ 4.0 nhằm tối ưu hóa vận hành, cá nhân hóa lộ trình học tập và chuẩn bị tương lai vững chắc cho người học.</p>
+      <a class="pg-btn" routerLink="/giai-phap" fragment="dang-ky">Đăng ký nhận tư vấn →</a>
+      <a class="pg-btn dark start">⭳ Tải Brochure PDF</a>
+      <dl class="pg-stats">
+        <div><dt>99.4%</dt><dd>Độ chính xác khảo thí</dd></div>
+        <div><dt style="color:#fbb11c">180K+</dt><dd>Người học hưởng lợi</dd></div>
+        <div><dt style="color:#6cc0ff">65+</dt><dd>Đối tác đào tạo</dd></div>
+      </dl>
+    </div>
+    <figure>
+      <img src="img/pages/solution-hero.jpg" width="546" height="377" alt="Kỹ thuật viên kiểm tra thiết bị trước màn hình tương tác">
+      <div class="pg-note with-icon"><app-icon class="pg-icon metric" name="hub" /><small>HẠ TẦNG MỞ RỘNG EDTECH 4.0</small><span>Tích hợp bảo mật đa tầng, đáp ứng hơn 50.000 kết nối đồng thời.</span></div>
+    </figure>
+  </div>
+</section>
+
+<section class="pg-sec soft">
+  <div class="wrap">
+    <p class="pg-eyebrow brown">TRỌNG TÂM CÔNG NGHỆ</p>
+    <h2>Hệ sinh thái giải pháp giáo dục chuẩn quốc tế</h2>
+    <p class="pg-sub">Bộ công cụ hoàn chỉnh được MYH thiết kế may đo nhằm chuyển đổi toàn diện mô hình dạy và học theo kỷ nguyên số.</p>
+    <div class="pg-grid two">
+      @for (m of modules; track m.title; let i = $index) {
+        <article class="pg-card">
+          <app-icon class="pg-icon small" [name]="m.icon" [style.color]="m.color" [style.background]="m.bg" />
+          <p class="pg-module" [style.color]="m.color">MODULE 0{{ i + 1 }}</p>
+          <h4 class="large">{{ m.title }}</h4>
+          <p>{{ m.text }}</p>
+          <div class="pg-row split"><strong>{{ m.note }}</strong><button type="button" class="link" [style.color]="m.color" (click)="detail.set(i)">Chi tiết →</button></div>
+        </article>
+      }
+    </div>
+    <article class="pg-card pg-api">
+      <p class="pg-module" style="color:#b45309"><app-icon name="badge" />BẢO CHỨNG CHẤT LƯỢNG BỞI MYH ACADEMY</p>
+      <h3>Sẵn sàng tích hợp API với hạ tầng hiện hữu của đơn vị</h3>
+      <p>Hỗ trợ kết nối liền mạch với các hệ thống ERP, SIS học vụ, cổng thanh toán và kho dữ liệu sẵn có mà không gây gián đoạn hoạt động.</p>
+      <div class="pg-row"><strong>Single Sign-On (SSO)</strong></div>
+      <div class="pg-row"><strong>Cloud &amp; On-Premise</strong></div>
+    </article>
+  </div>
+</section>
+
+<section class="pg-sec center">
+  <div class="wrap">
+    <p class="pg-eyebrow">PHƯƠNG PHÁP LUẬN TỐI ƯU</p>
+    <h2>Quy trình triển khai 4 bước chuẩn hóa</h2>
+    <p class="pg-sub">Mô hình thực thi tinh gọn, đảm bảo tiến độ chuyển đổi số nhanh chóng và đo lường hiệu quả cụ thể qua từng cột mốc.</p>
+    <ol class="pg-grid four left">
+      @for (s of steps; track s.title; let i = $index) {
+        <li class="pg-step">
+          <b>0{{ i + 1 }}</b>
+          <i [style.background]="s.color">
+            <svg width="24" height="24" viewBox="0 0 24 24" [attr.fill]="s.glyph ?? '#fff'" aria-hidden="true"><path [attr.d]="s.icon" /></svg>
+          </i>
+          <h4>{{ s.title }}</h4><p>{{ s.text }}</p>
+          <strong [style.color]="s.color">{{ s.time }}</strong>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="pg-sec navy">
+  <div class="wrap">
+    <p class="pg-eyebrow gold">MẠNG LƯỚI ĐỐI TÁC</p>
+    <h2>Đối tượng áp dụng giải pháp</h2>
+    <p class="pg-sub">Tùy biến linh hoạt để phù hợp với quy mô và đặc thù đào tạo từ các viện trường đến doanh nghiệp đa quốc gia.</p>
+    <div class="pg-grid three">
+      @for (a of audiences; track a.title; let i = $index) {
+        <article class="pg-card glass pg-audience">
+          <img loading="lazy" decoding="async" width="323" height="192" [src]="'img/pages/audience-' + (i + 1) + '.jpg'" alt="">
+          <p class="pg-tag">{{ a.tag }}</p>
+          <h3>{{ a.title }}</h3>
+          <p>{{ a.text }}</p>
+          <ul class="pg-checks">
+            @for (point of a.points; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+          <a>{{ a.link }}</a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec grey" id="dang-ky">
+  <div class="wrap pg-signup">
+    <aside>
+      <p class="pg-badge">TÀI NGUYÊN MIỄN PHÍ</p>
+      <h2>Nhận bộ tài liệu giới thiệu giải pháp toàn cảnh</h2>
+      <p>Brochure chi tiết 48 trang bao gồm sơ đồ kiến trúc công nghệ, case study triển khai thực tế và bảng phân tích chi phí tham khảo cho từng mô hình trường học/doanh nghiệp.</p>
+      <div class="pg-file">
+        <strong>myH_Giai_Phap_Cong_Nghe_2026.pdf</strong><span>Phiên bản 4.2 • Kích thước: 14.8 MB</span>
+        <small>Tài liệu sẽ được gửi trực tiếp đến hộp thư của bạn ngay sau khi hoàn tất form đăng ký.</small>
+      </div>
+      <small>Thông tin của bạn được cam kết bảo mật theo tiêu chuẩn ISO 27001.</small>
+    </aside>
+    <form class="pg-form" (submit)="send($event)">
+      <h2>Đăng ký tư vấn chuyên sâu</h2>
+      <p>Đội ngũ chuyên gia EdTech của MYH sẽ phản hồi trong vòng 24 giờ làm việc.</p>
+      <label>HỌ VÀ TÊN *<input name="name" autocomplete="name" required maxlength="100" placeholder="Nguyễn Văn A"></label>
+      <label>SỐ ĐIỆN THOẠI *<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ \(\).\-]{8,20}" placeholder="0901 234 567"></label>
+      <label>EMAIL CÔNG TÁC *<input name="email" type="email" autocomplete="email" required maxlength="150" placeholder="name&#64;organization.edu.vn"></label>
+      <label>TÊN CƠ SỞ / DOANH NGHIỆP *<input name="Cơ sở" autocomplete="organization" required maxlength="150" placeholder="Đại học / Doanh nghiệp ABC"></label>
+      <label>MÔ HÌNH TỔ CHỨC<select name="Mô hình"><option>Trường Đại học / Cao đẳng</option><option>Tổ chức Giáo dục / Học viện</option><option>Doanh nghiệp / Tập đoàn</option></select></label>
+      <fieldset>
+        <legend>NHU CẦU GIẢI PHÁP QUAN TÂM</legend>
+        @for (need of needs; track need; let first = $first) {
+          <label class="check"><input type="checkbox" name="Nhu cầu" [value]="need" [attr.checked]="first ? '' : null">{{ need }}</label>
+        }
+      </fieldset>
+      <label class="check plain"><input type="checkbox" name="Brochure" value="Muốn nhận qua email" checked>Đồng thời gửi liên kết tải tài liệu Brochure PDF qua Email này</label>
+      <button [disabled]="lead.sending()">Gửi yêu cầu &amp; Nhận tài liệu ngay →</button>
+      <p class="status" role="status" [class.ok]="lead.sent()">{{ lead.status() }}</p>
+    </form>
+  </div>
+</section>
+
+@if (detail() !== null) {
+  @let m = modules[detail()!];
+  <dialog appModal #box="modal" (close)="detail.set(null)" aria-labelledby="module-title">
+    <small>MODULE 0{{ detail()! + 1 }}</small>
+    <h2 id="module-title">{{ m.title }}</h2>
+    <p>{{ m.text }}</p>
+    <p class="tag">{{ m.note }}</p>
+    <button type="button" class="close" (click)="box.close()">Đóng</button>
+  </dialog>
+}

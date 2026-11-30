@@ -1,0 +1,46 @@
+<!-- shortcut: the headline is baked into the photo; split into photo + HTML text once the original image comes from Figma. -->
+<h1 class="a-sr">Giới thiệu về myH - Hệ sinh thái công nghệ đồng hành cùng doanh nghiệp</h1>
+<img class="a-hero" src="img/about/hero.jpg" width="1440" height="538" alt="Đội ngũ myH trong một buổi họp">
+
+<section class="wrap a-story">
+  <div>
+    <p class="a-eyebrow">CÂU CHUYỆN myH</p>
+    <h2>Hành trình kiến tạo hệ sinh thái công nghệ toàn diện</h2>
+    @for (paragraph of story; track paragraph) {
+      <p>{{ paragraph }}</p>
+    }
+  </div>
+  <div class="a-photos">
+    <img loading="lazy" decoding="async" src="img/about/story-1.jpg" width="518" height="247" alt="Đại biểu trao đổi trong hội thảo">
+    <img loading="lazy" decoding="async" src="img/about/story-2.jpg" width="518" height="247" alt="Khách mời lắng nghe tại hội thảo">
+  </div>
+</section>
+
+<section class="a-numbers">
+  <div class="wrap">
+    <h2>4 con số nổi bật</h2>
+    <ul>
+      @for (n of numbers; track n.title) {
+        <li><strong appCount>{{ n.value }}</strong><h3>{{ n.title }}</h3><p>{{ n.text }}</p></li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="a-values">
+  <div class="wrap">
+    <h2>Tầm nhìn - Sứ mệnh - Giá trị cốt lõi</h2>
+    <ul>
+      @for (v of values; track v.title) {
+        <li>
+          <i [style.background]="v.bg">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" [attr.stroke]="v.color" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="v.icon" /></svg>
+          </i>
+          <h3><a [routerLink]="v.link">{{ v.title }}</a></h3>
+          <p>{{ v.text }}</p>
+          <small>Nội dung đề xuất</small>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

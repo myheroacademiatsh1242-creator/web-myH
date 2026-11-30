@@ -1,0 +1,28 @@
+<section class="pg-title light">
+  <div class="wrap">
+    <p><a routerLink="/">Trang chủ</a><span>/</span><span aria-current="page">Sự kiện</span></p>
+    <h1>Sự kiện</h1>
+    <p>Cập nhật những thông tin mới nhất, sự kiện nổi bật và hoạt động đào tạo tại MYH</p>
+  </div>
+</section>
+
+<section class="wrap pg-events">
+  <div class="pg-tabs outline" role="group" aria-label="Lọc bài viết">
+    @for (c of categories; track c) {
+      <button type="button" [attr.aria-pressed]="category() === c" (click)="category.set(c)">{{ c }}</button>
+    }
+  </div>
+  <div class="pg-event-grid">
+    @for (s of shown(); track s.title) {
+      <article>
+        <img loading="lazy" decoding="async" width="546" height="253" [src]="s.image" alt="">
+        <h2>{{ s.title }}</h2>
+        <!-- The design shows one placeholder date on every story. -->
+        <time datetime="2026-10-30">30/10/2026</time>
+        <p>{{ s.text }}</p>
+      </article>
+    } @empty {
+      <p class="none">Chưa có bài viết trong mục này.</p>
+    }
+  </div>
+</section>

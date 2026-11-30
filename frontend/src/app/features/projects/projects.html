@@ -1,0 +1,152 @@
+<section class="pg-hero">
+  <div class="wrap">
+    <div>
+      <p class="pg-badge">HỆ SINH THÁI LIÊN KẾT MYH</p>
+      <h1>Dự án &amp; Đối tác chiến lược</h1>
+      <p>Mạng lưới kết nối toàn cầu kiến tạo giá trị bền vững cho cộng đồng học thuật, trao quyền cho sinh viên tiếp cận các tiêu chuẩn quốc tế và nền tảng công nghệ tiên phong.</p>
+      <a class="pg-btn start" routerLink="/du-an" fragment="dang-ky">Đăng ký hợp tác ngay</a>
+      <a class="pg-btn dark start" routerLink="/du-an" fragment="trong-diem">Xem dự án trọng điểm</a>
+      <dl class="pg-stats">
+        <div><dt appCount style="color:#fbb11c">120+</dt><dd>Đối tác toàn cầu</dd></div>
+        <div><dt appCount style="color:#38bdf8">45 tỷ+</dt><dd>Quỹ học bổng &amp; R&amp;D</dd></div>
+        <div><dt appCount style="color:#34d399">98.4%</dt><dd>Sinh viên có việc làm</dd></div>
+      </dl>
+    </div>
+    <figure>
+      <img src="img/pages/projects-hero.jpg" width="546" height="378" alt="Sinh viên nghiên cứu vi mạch bán dẫn">
+      <div class="pg-note"><small>HỢP TÁC ĐỘT PHÁ 2026</small><strong>Liên minh Đào tạo Bán dẫn &amp; AI Cloud</strong><ul class="pg-chips" aria-label="Thành viên liên minh"><li>MS</li><li>GC</li><li>FPT</li></ul></div>
+    </figure>
+  </div>
+</section>
+
+<section class="pg-sec soft">
+  <div class="wrap">
+    <p class="pg-eyebrow">MẠNG LƯỚI ĐỐI TÁC</p>
+    <h2>Đối tác chiến lược toàn cầu</h2>
+    <div class="pg-tabs" role="group" aria-label="Lọc đối tác">
+      @for (g of groups; track g) {
+        <button type="button" [attr.aria-pressed]="group() === g" (click)="group.set(g)">{{ g }}</button>
+      }
+    </div>
+    <div class="pg-grid three">
+      @for (p of shown(); track p.code) {
+        <article class="pg-card pg-partner">
+          <header><b [style.color]="p.color" [style.background]="p.bg">{{ p.code }}</b><span [style.color]="p.color" [style.background]="p.bg">{{ p.tag }}</span></header>
+          <h4>{{ p.name }}</h4>
+          <small>{{ p.role }}</small>
+          <p>{{ p.text }}</p>
+          <div class="pg-row split"><strong>{{ p.program }}</strong><button type="button" class="link" (click)="partner.set(p)">Chi tiết →</button></div>
+        </article>
+      } @empty {
+        <p>Chưa có đối tác trong nhóm này.</p>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec" id="trong-diem">
+  <div class="wrap">
+    <p class="pg-eyebrow">TRỌNG ĐIỂM ĐÀO TẠO</p>
+    <h2>Dự án hợp tác tiêu biểu đang triển khai</h2>
+    <p class="pg-sub">Hiện thực hóa cam kết chất lượng thông qua những dự án có ngân sách lớn và ứng dụng thực tiễn ngay trong môi trường doanh nghiệp.</p>
+    <article class="pg-lab">
+      <img loading="lazy" decoding="async" src="img/pages/lab.jpg" width="1078" height="860" alt="Phòng máy chủ của phòng lab AI">
+      <p class="pg-badge blue">Giai đoạn triển khai: 2025 - 2028</p>
+      <h3>Dự án Phòng Lab AI Thế Hệ Mới (MYH-AILab)</h3>
+      <p>Liên minh cùng các tập đoàn vi xử lý hàng đầu xây dựng cụm máy chủ siêu tính toán NVIDIA Hopper, mang đến không gian thực hành thị giác máy tính và mô hình ngôn ngữ lớn (LLM) phục vụ giải quyết bài toán giao thông, y tế thông minh tại Việt Nam.</p>
+      <dl class="pg-stats">
+        <div><dt appCount style="color:#fbb11c">25 Tỷ</dt><dd>Tổng vốn đầu tư</dd></div>
+        <div><dt appCount style="color:#38bdf8">1.200+</dt><dd>SV thụ hưởng/năm</dd></div>
+        <div><dt appCount style="color:#34d399">14+</dt><dd>Bằng sáng chế mục tiêu</dd></div>
+      </dl>
+      <small>Đơn vị chủ trì: Khoa CNTT &amp; Viện Nghiên cứu MYH</small>
+      <a>Tìm hiểu thêm →</a>
+    </article>
+    <div class="pg-grid two pg-pair">
+      <article class="pg-card warm">
+        <p class="pg-tag">Quỹ tài trợ doanh nghiệp</p>
+        <h3>Dự án Học Bổng Tài Năng Trẻ 2026: “Future Innovators”</h3>
+        <p>Chương trình quy tụ sự đóng góp của hơn 40 doanh nghiệp thành viên nhằm bảo trợ tài chính 100% học phí, kèm trợ cấp sinh hoạt hàng tháng cho sinh viên có thành tích xuất sắc và sinh viên hoàn cảnh khó khăn có đam mê nghiên cứu khoa học.</p>
+        <ul class="pg-trio">
+          @for (s of scholarship; track s[2]) {
+            <li><b appCount>{{ s[0] }}</b><strong>{{ s[1] }}</strong><span>{{ s[2] }}</span></li>
+          }
+        </ul>
+        <img loading="lazy" decoding="async" src="img/pages/scholarship.jpg" width="506" height="364" alt="Lễ trao học bổng">
+      </article>
+      <article class="pg-wil">
+        <img loading="lazy" decoding="async" src="img/pages/wil.jpg" width="506" height="364" alt="Kỹ sư hướng dẫn sinh viên làm dự án">
+        <p class="pg-tag">Mô hình 'Work-Integrated Learning'</p>
+        <h3>Đào Tạo Kỹ Sư Công Nghệ Cao Theo Đơn Đặt Hàng Doanh Nghiệp</h3>
+        <p>Giải pháp đào tạo chuyên biệt hóa được thiết kế theo yêu cầu khắt khe từ các doanh nghiệp đa quốc gia. Sinh viên tham gia dự án thực tế ngay từ năm thứ 3 và làm quen với quy trình Agile/DevOps công nghiệp.</p>
+        <ul class="pg-checks">
+          @for (c of commitments; track c) {
+            <li>{{ c }}</li>
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec night center">
+  <div class="wrap">
+    <p class="pg-eyebrow gold">ĐÁNH GIÁ THỰC TẾ</p>
+    <h2>Đối tác &amp; Nhà tuyển dụng nói gì về MYH?</h2>
+    <p class="pg-sub">Sự tín nhiệm của các tổ chức hàng đầu là thước đo chính xác nhất cho chất lượng đào tạo và phẩm chất của sinh viên MYH.</p>
+    <div class="pg-grid three left">
+      @for (r of reviews; track r.name; let i = $index) {
+        <figure class="pg-card glass pg-review">
+          <span aria-label="5 sao">★★★★★</span>
+          <blockquote>“{{ r.text }}”</blockquote>
+          <figcaption><img loading="lazy" decoding="async" [src]="'img/pages/avatar-' + (i + 1) + '.jpg'" width="48" height="48" alt=""><div><strong>{{ r.name }}</strong><small>{{ r.role }}</small></div></figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec grey" id="dang-ky">
+  <div class="wrap pg-signup">
+    <aside>
+      <p class="pg-badge">Kết nối giá trị &amp; Tương lai</p>
+      <h2>Đồng hành cùng MYH kiến tạo thế hệ tài năng mới</h2>
+      <p>Trở thành đối tác chiến lược để cùng xây dựng chương trình giảng dạy, tài trợ nghiên cứu khoa học, hoặc tiếp cận sớm mạng lưới nhân sự tài năng xuất sắc của chúng tôi.</p>
+      <ol>
+        @for (b of benefits; track b[0]) {
+          <li><strong>{{ b[0] }}</strong><small>{{ b[1] }}</small></li>
+        }
+      </ol>
+      <p>Hotline Đối ngoại Doanh nghiệp: <a href="tel:02812345678"><strong>028 1234 5678 (Ext: 104)</strong></a></p>
+    </aside>
+    <form class="pg-form blue" (submit)="send($event)">
+      <h2>Đăng ký trở thành đối tác liên kết</h2>
+      <p>Vui lòng điền thông tin bên dưới. Bộ phận Quan hệ Doanh nghiệp sẽ phản hồi trong vòng 24 giờ làm việc.</p>
+      <label>TÊN TỔ CHỨC / DOANH NGHIỆP *<input name="Tổ chức" autocomplete="organization" required maxlength="150" placeholder="Ví dụ: Tập đoàn Công nghệ ABC"></label>
+      <label>LĨNH VỰC HOẠT ĐỘNG *<select name="Lĩnh vực"><option>Công nghệ thông tin / Phần mềm</option><option>Giáo dục / Đào tạo</option><option>Sản xuất / Kỹ thuật</option><option>Khác</option></select></label>
+      <label>NGƯỜI ĐẠI DIỆN LIÊN HỆ *<input name="name" autocomplete="name" required maxlength="100" placeholder="Họ và tên"></label>
+      <label>CHỨC VỤ<input name="Chức vụ" autocomplete="organization-title" maxlength="100" placeholder="Trưởng phòng Nhân sự, GĐ..."></label>
+      <label>EMAIL CÔNG VIỆC *<input name="email" type="email" autocomplete="email" required maxlength="150" placeholder="contact&#64;company.com"></label>
+      <label>SỐ ĐIỆN THOẠI *<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ \(\).\-]{8,20}" placeholder="090 123 4567"></label>
+      <fieldset>
+        <legend>HÌNH THỨC HỢP TÁC MONG MUỐN *</legend>
+        @for (f of forms; track f; let first = $first) {
+          <label class="check"><input type="checkbox" name="Hình thức" [value]="f" [attr.checked]="first ? '' : null">{{ f }}</label>
+        }
+      </fieldset>
+      <label>NỘI DUNG ĐỀ XUẤT HỢP TÁC / GHI CHÚ THÊM<textarea name="Ghi chú" maxlength="1200" placeholder="Chia sẻ định hướng hoặc yêu cầu cụ thể của quý đơn vị..."></textarea></label>
+      <button [disabled]="lead.sending()">Gửi yêu cầu hợp tác đối tác</button>
+      <p class="status" role="status" [class.ok]="lead.sent()">{{ lead.status() }}</p>
+    </form>
+  </div>
+</section>
+
+@if (partner(); as p) {
+  <dialog appModal #box="modal" (close)="partner.set(null)" aria-labelledby="partner-title">
+    <h2 id="partner-title">{{ p.name }}</h2>
+    <p class="program">{{ p.program }}</p>
+    <strong>{{ p.role }}</strong>
+    <p>{{ p.text }}</p>
+    <button type="button" class="close blue" (click)="box.close()">Đóng</button>
+  </dialog>
+}

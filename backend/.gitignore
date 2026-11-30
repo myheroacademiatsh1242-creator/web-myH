@@ -1,0 +1,6 @@
+node_modules/
+dist/
+coverage/
+.env
+# visitor messages contain personal data
+data/

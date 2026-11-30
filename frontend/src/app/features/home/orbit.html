@@ -1,0 +1,42 @@
+<!-- data-no-reveal: this section animates itself. -->
+<section class="h-orbit" [class.pinned]="pinned()" data-no-reveal>
+  <div class="stage">
+    <div class="wrap h-stats">
+      <dl>
+        @for (s of stats; track s.label; let i = $index) {
+          <div [style.opacity]="shown(i)" [style.translate]="'0 ' + (1 - shown(i)) * 40 + 'px'" [style.scale]="0.8 + shown(i) * 0.2">
+            <dt><span class="h-sr">{{ s.to }}{{ s.suffix }}</span><span aria-hidden="true">{{ value(i) }}</span></dt>
+            <dd>{{ s.label }}</dd>
+          </div>
+        }
+      </dl>
+
+      <div class="ring" role="img" aria-label="Hình ảnh đội ngũ và hoạt động của myH">
+        <div class="turn">
+          <!-- The circuit ring turns on its own; the photos stay put. -->
+          <svg class="spin" viewBox="0 0 804 804" aria-hidden="true">
+            <g fill="none" stroke="#e0b45c">
+              <circle cx="402" cy="402" r="397" stroke-width="2" stroke-dasharray="2 9" opacity=".6" />
+              <circle cx="402" cy="402" r="360" stroke-width="1.5" opacity=".6" />
+              <circle cx="402" cy="402" r="312" stroke-width="6" stroke-dasharray="130 24 18 24" opacity=".35" />
+              <circle cx="402" cy="402" r="262" stroke-width="1.5" opacity=".55" />
+              <circle cx="402" cy="402" r="192" stroke-width="5" stroke-dasharray="90 22 14 22" opacity=".35" />
+              <circle cx="402" cy="402" r="162" stroke-width="2" stroke-dasharray="2 9" opacity=".6" />
+              <path d="M345 305 270 168M430 282 466 135M525 335 670 264M525 423 714 456M470 495 560 610M360 510 319 705M290 455 125 531M282 360 116 295" stroke-width="1.5" opacity=".55" />
+            </g>
+            <g fill="#e0b45c">
+              <circle cx="239" cy="116" r="7" /><circle cx="670" cy="264" r="7" /><circle cx="714" cy="456" r="7" />
+              <circle cx="319" cy="705" r="7" /><circle cx="125" cy="531" r="7" /><circle cx="116" cy="295" r="7" />
+            </g>
+          </svg>
+          @for (p of photos; track p.src) {
+            <span class="hex" [style.left.%]="p.left" [style.top.%]="p.top" [style.width.%]="p.width" [style.height.%]="p.height">
+              <img loading="lazy" decoding="async" [src]="p.src" alt="">
+            </span>
+          }
+        </div>
+        <span class="hex centre"><img loading="lazy" decoding="async" src="img/orbit/photo-0.jpg" alt=""></span>
+      </div>
+    </div>
+  </div>
+</section>

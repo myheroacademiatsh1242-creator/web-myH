@@ -1,0 +1,130 @@
+<section class="pg-hero">
+  <div class="wrap">
+    <div>
+      <p class="pg-badge">MYH ACADEMIC &amp; INNOVATION ECOSYSTEM</p>
+      <h1>Areas of activity</h1>
+      <p>Advancing education, digital transformation and business collaboration to develop skilled talent and technology solutions with global reach.</p>
+      <a class="pg-btn" routerLink="/en/linh-vuc" fragment="tru-cot">Explore our capabilities ↓</a>
+      <a class="pg-btn dark" routerLink="/lien-he">Partner with us</a>
+    </div>
+    <figure>
+      <img src="img/pages/field-hero.jpg" width="534" height="280" alt="Students doing research in a robotics lab">
+      <figcaption>Illustration of a learning and research space</figcaption>
+      <div class="pg-note with-icon"><app-icon class="pg-icon metric" name="badge" /><small>INTEGRATED MODEL</small><strong>Education, research and industry</strong></div>
+    </figure>
+  </div>
+</section>
+
+<section class="pg-sec soft" id="tru-cot">
+  <div class="wrap">
+    <p class="pg-eyebrow gold">CORE PRIORITIES</p>
+    <h2>Four pillars of our strategy</h2>
+    <p class="pg-sub">Our model brings together specialist training, applied research, transformation consulting and international academic exchange.</p>
+    <div class="pg-grid two">
+      <article class="pg-card">
+        <div class="pg-head"><app-icon class="pg-icon dark" name="cap" /><p class="pg-tag">01 / Education</p></div>
+        <h3>Undergraduate and postgraduate education</h3>
+        <p>Programs follow international frameworks, with over 65% practical training aligned with multinational employers’ needs.</p>
+        @for (m of majors; track m[0]) {
+          <div class="pg-row center"><strong>{{ m[0] }}</strong><span>{{ m[1] }}</span></div>
+        }
+        <div class="pg-foot"><span>Bachelor’s, master’s and micro-credentials</span><a>View details →</a></div>
+      </article>
+      <article class="pg-card navy">
+        <div class="pg-head"><app-icon class="pg-icon glass" name="idea" /><p class="pg-tag">02 / Innovation</p></div>
+        <h3>Research &amp; Innovation</h3>
+        <p>Modern applied laboratories support practical research, intellectual property protection and technology startups.</p>
+        <ul class="pg-dots">
+          @for (l of labs; track l[0]) {
+            <li><strong>{{ l[0] }}</strong>{{ l[1] }}</li>
+          }
+        </ul>
+        <div class="pg-foot"><span>Annual R&amp;D fund: $1.2M</span><a>Research Lab →</a></div>
+      </article>
+      <article class="pg-card">
+        <div class="pg-head"><app-icon class="pg-icon cream" name="code" /><p class="pg-tag">03 / Digital Transformation</p></div>
+        <h3>Digital Transformation Consulting</h3>
+        <p>Integrated digital architecture for SMEs and smart campus management systems.</p>
+        @for (s of solutions; track s[0]) {
+          <div class="pg-row"><strong>{{ s[0] }}</strong><strong>{{ s[1] }}</strong></div>
+        }
+        <div class="pg-foot"><span>Assessment &amp; roadmap</span><a routerLink="/lien-he" fragment="form">Get advice →</a></div>
+      </article>
+      <article class="pg-card">
+        <div class="pg-head"><app-icon class="pg-icon dark white" name="globe" /><p class="pg-tag">04 / International Partnerships</p></div>
+        <h3>International Partnerships &amp; Exchange</h3>
+        <p>Dual degrees (2+2 and 3+1), cultural exchanges and overseas internships in the UK, Australia, Japan and Singapore.</p>
+        @for (e of exchange; track e[0]) {
+          <div class="pg-row"><b>{{ e[0] }}</b><span>{{ e[1] }}</span></div>
+        }
+        <div class="pg-foot"><span>Network across 18+ countries</span><a>Dual-degree programs →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec navy center">
+  <div class="wrap">
+    <p class="pg-eyebrow gold">PROVEN CAPABILITIES</p>
+    <h2>Our reach and impact</h2>
+    <p class="pg-sub">Real-world results demonstrate our ability to address large-scale challenges.</p>
+    <div class="pg-grid three left">
+      @for (m of metrics; track m.title) {
+        <article class="pg-card glass"><div class="pg-head split"><app-icon class="pg-icon metric" [name]="m.icon" /><i class="pg-ring" [style.--p]="m.ring"></i></div><b class="pg-big">{{ m.value }}</b><h4>{{ m.title }}</h4><p>{{ m.text }}</p></article>
+      }
+    </div>
+    <div class="pg-card glass pg-banner left">
+      <i>MYH</i>
+      <div><strong>Parallel data processing and training capabilities</strong><p>Over 250 professors, PhDs and technology specialists</p></div>
+      <small>ISO 9001:2015 OPERATING STANDARD</small>
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec center">
+  <div class="wrap">
+    <p class="pg-eyebrow gold">PROJECT HIGHLIGHTS</p>
+    <h2>Recent featured projects</h2>
+    <p class="pg-sub">Projects that demonstrate MYH’s academic and technology capabilities in practice.</p>
+    <div class="pg-grid three left">
+      @for (p of projects; track p.title) {
+        <article class="pg-project">
+          <p>{{ p.tag }}</p>
+          <img loading="lazy" decoding="async" width="318" height="171" [src]="p.image" alt="">
+          <small>Project illustration</small>
+          <strong>{{ p.partner }}</strong>
+          <h3>{{ p.title }}</h3>
+          <div>{{ p.text }}</div>
+          <footer><span [style.color]="p.color">● {{ p.state }}</span><button type="button" class="link" (click)="preview.set($index)">View details ↗</button></footer>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec soft">
+  <div class="wrap">
+    <div class="pg-cta">
+      <p class="pg-badge">PARTNERSHIP OPPORTUNITIES</p>
+      <h2>Ready to work with MYH?</h2>
+      <p>MYH works with education providers, businesses pursuing digital transformation and employers looking for skilled talent.</p>
+      <a class="pg-btn" routerLink="/lien-he" fragment="form">Discuss a partnership</a>
+      <a class="pg-btn dark" href="tel:02812345678">Hotline: 028 1234 5678</a>
+      <ul>
+        @for (p of promises; track p[0]) {
+          <li><strong>{{ p[0] }}</strong>{{ p[1] }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+@if (preview() !== null) {
+  @let p = projects[preview()!];
+  <dialog appModal #box="modal" (close)="preview.set(null)" aria-labelledby="preview-title">
+    <small class="plain">{{ p.partner }}</small>
+    <h2 id="preview-title">{{ p.title }}</h2>
+    <p>{{ p.text }}</p>
+    <button type="button" class="close" (click)="box.close()">Close</button>
+  </dialog>
+}

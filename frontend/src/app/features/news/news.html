@@ -1,0 +1,22 @@
+<section class="pg-title">
+  <div class="wrap">
+    <p><a routerLink="/">Trang chủ</a><span>/</span><span aria-current="page">Tin tức &amp; Sự kiện</span></p>
+    <h1>Tin tức &amp; Sự kiện</h1>
+    <p>Cập nhật tin tức, sự kiện và hoạt động mới nhất của myH.</p>
+  </div>
+</section>
+
+<section class="wrap pg-news">
+  <h2>Bài viết và sự kiện</h2>
+  <div class="pg-grid three">
+    @for (s of stories; track s.title) {
+      <article class="pg-article">
+        <img loading="lazy" decoding="async" width="354" height="188" [src]="s.image" alt="">
+        <small>{{ s.tag }}</small>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+        <a routerLink="/su-kien">Xem trang Sự kiện →</a>
+      </article>
+    }
+  </div>
+</section>
