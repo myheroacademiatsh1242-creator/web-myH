@@ -47,14 +47,12 @@ app-projects .pg-sec.soft { background: #f5fbff; }
 .pg-card > p { margin-top: 12px; color: #4a5a76; }
 .pg-card h3 { margin-top: 16px; font-size: 30px; line-height: 45px; }
 .pg-card h4, .pg-step h4 { margin-top: 10px; font-size: 24px; line-height: 36px; }
-.pg-card.navy, .pg-card.glass { color: #fff; background: #12295a; }
-.pg-card.glass { background: #1c2f55; }
+.pg-card.glass { color: #fff; background: #1c2f55; }
 .pg-sec.navy .pg-card.pg-audience { background: #183c72; }
 .pg-sec.night .pg-card.glass { background: #10244b; }
-.pg-card:is(.navy, .glass) > p { color: #c9d6ee; }
+.pg-card.glass > p { color: #c9d6ee; }
 .pg-card.warm { background: #fff9f0; }
 .pg-card > .pg-tag, .pg-head > .pg-tag, .pg-wil > .pg-tag { align-self: stretch; margin-top: 0; padding: 4px 12px; border-radius: 12px; background: #fff8e6; font-size: 14px; font-weight: 700; color: #d98a00; }
-.pg-card.navy .pg-tag { background: #24406f; color: #fbb11c; }
 .pg-card > .pg-module { margin-top: 0; font-size: 14px; font-weight: 700; }
 .pg-row { display: grid; gap: 12px; margin-top: 10px; padding: 14px 12px; border-radius: 12px; background: #f6fbff; font-size: 14px; }
 .pg-row.center { gap: 6px; text-align: center; }
@@ -66,10 +64,7 @@ app-projects .pg-sec.soft { background: #f5fbff; }
 .pg-row a { font-weight: 700; color: #2563d9; }
 .pg-foot { display: grid; gap: 14px; margin-top: auto; padding-top: 18px; font-size: 14px; color: #5b6b86; font-weight: 700; }
 .pg-foot a { font-size: 16px; color: #10244b; }
-.navy > .pg-foot span { color: #b8c6e0; font-weight: 400; }
-.navy > .pg-foot a { color: #fbb11c; }
 .pg-dots li { margin-top: 16px; color: #4a5a76; }
-.navy .pg-dots li { color: #e2e8f4; }
 .pg-dots li::before { content: "●"; display: block; font-size: 12px; color: #fbb11c; }
 .pg-dots strong { display: block; margin-block: 4px 8px; }
 .pg-big { font-size: 44px; line-height: 60px; }
@@ -201,7 +196,6 @@ app-projects .pg-sec.soft { background: #f5fbff; }
 .pg-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; color: #fbb11c; }
 .pg-icon.dark { background: #10244b; }
 .pg-icon.white { color: #fff; }
-.pg-icon.glass { background: #24406f; }
 .pg-icon.cream { background: #fff7e6; }
 .pg-icon.metric { background: #ffffff1f; }
 .pg-icon.small { width: 40px; height: 40px; margin-bottom: 16px; border-radius: 50%; }

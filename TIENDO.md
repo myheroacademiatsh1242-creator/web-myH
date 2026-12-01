@@ -4,6 +4,13 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
+## 01/12/2026 (tối) — địa chỉ 615 Âu Cơ, màu VI / EN giống nhau
+
+Người dùng chốt: địa chỉ đúng là **615 Âu Cơ, Phường Tân Phú** (khung Mobile đúng, bản máy tính trên Figma ghi "736–738 Điện Biên Phủ" là cũ); **phối màu phải chung cho mọi bản**, không lấy màu riêng của khung EN.
+Đã đổi chữ và link bản đồ ở chân trang, trang Liên hệ; thẻ "02" bản EN cũng nền trắng. Frontend 19/19 test, build thành công.
+Hai ảnh `img/map.png`, `img/contact-map.png` đã dựng lại từ ô bản đồ OpenStreetMap. Bản đồ không có số 615 nên ghim đặt theo ước lượng (cạnh Bệnh viện Đa khoa Tân Phú 609–611, tọa độ 10.7839, 106.6418), **chờ người dùng xác nhận**.
+Điện thoại 096 810 3333 và myh.vn giữ nguyên (người dùng chốt chỉ đổi địa chỉ).
+
 ## 01/12/2026 — đã sửa web theo Figma mới
 
 - Lĩnh vực: thẻ "02 / Sáng tạo" nền trắng (chỉ bản VI; Figma bản EN vẫn đậm).
