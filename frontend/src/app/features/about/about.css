@@ -9,6 +9,7 @@ app-about h2 { font-size: 32px; line-height: 40px; font-weight: 700; }
 .a-eyebrow { font-size: 14px; font-weight: 700; color: #1b4f9c; }
 .a-story h2 { margin: 22px 0 28px; font-size: 32px; }
 .a-story h2 ~ p { margin-bottom: 16px; line-height: 25px; color: #4a5a76; }
+.a-story h2 ~ p:is(:nth-of-type(3), :nth-of-type(4)) { font-size: 14px; }
 .a-photos { display: grid; gap: 16px; align-content: start; padding-top: 38px; }
 .a-photos img { display: block; width: 100%; height: auto; border-radius: 14px; }
 
@@ -32,6 +33,9 @@ app-about h2 { font-size: 32px; line-height: 40px; font-weight: 700; }
 .a-values h3 { margin-top: -4px; text-align: center; font-size: 24px; line-height: 32px; }
 .a-values p { margin-top: 15px; font-size: 14px; line-height: 21px; color: #33415c; }
 .a-values small { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #5b6b86; }
+
+.a-numbers li:nth-child(3) :is(h3, p) { font-size: 13px; }
+.a-values li:nth-child(3) p { font-size: 13px; line-height: 20px; }
 
 @media (max-width: 1160px) {
   .a-story { grid-template-columns: 1fr; }

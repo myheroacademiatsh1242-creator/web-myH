@@ -4,6 +4,7 @@ import { topics } from './topics';
 
 @Component({
   selector: 'app-topic',
+  host: { '[attr.data-topic]': 'topic.path' },
   imports: [RouterLink],
   templateUrl: './topic.html',
 })

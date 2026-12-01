@@ -2,7 +2,7 @@
   <div class="wrap">
     <div>
       <p class="pg-badge">HỆ SINH THÁI LIÊN KẾT MYH</p>
-      <h1>Dự án &amp; Đối tác chiến lược</h1>
+      <h1>Dự án &amp;<br> Đối tác chiến lược</h1>
       <p>Mạng lưới kết nối toàn cầu kiến tạo giá trị bền vững cho cộng đồng học thuật, trao quyền cho sinh viên tiếp cận các tiêu chuẩn quốc tế và nền tảng công nghệ tiên phong.</p>
       <a class="pg-btn start" routerLink="/du-an" fragment="dang-ky">Đăng ký hợp tác ngay</a>
       <a class="pg-btn dark start" routerLink="/du-an" fragment="trong-diem">Xem dự án trọng điểm</a>
@@ -30,7 +30,7 @@
     </div>
     <div class="pg-grid three">
       @for (p of shown(); track p.code) {
-        <article class="pg-card pg-partner">
+        <article class="pg-card pg-partner" [attr.data-code]="p.code">
           <header><b [style.color]="p.color" [style.background]="p.bg">{{ p.code }}</b><span [style.color]="p.color" [style.background]="p.bg">{{ p.tag }}</span></header>
           <h4>{{ p.name }}</h4>
           <small>{{ p.role }}</small>

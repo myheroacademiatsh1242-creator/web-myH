@@ -11,7 +11,7 @@
       <a routerLink="/tin-tuc" routerLinkActive ariaCurrentWhenActive="page">{{ en() ? 'News & Events' : 'Tin tức & Sự kiện' }}</a>
       <a routerLink="/lien-he" routerLinkActive ariaCurrentWhenActive="page">{{ en() ? 'Contact' : 'Liên hệ' }}</a>
     </nav>
-    <a class="cta" routerLink="/lien-he" fragment="form"><span class="long">Liên hệ ngay</span><span class="short">Đăng ký tư vấn</span></a>
+    <a class="cta" routerLink="/lien-he" fragment="form">Liên hệ ngay</a>
     @if (twin(); as other) {
       <a class="lang" [routerLink]="other" [attr.aria-label]="en() ? 'Chuyển sang tiếng Việt' : 'Switch to English'">{{ en() ? 'EN / VI' : 'VI / EN' }}</a>
     } @else {

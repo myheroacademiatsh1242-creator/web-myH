@@ -68,7 +68,8 @@ app-projects .pg-sec.soft { background: #f5fbff; }
 .pg-foot a { font-size: 16px; color: #10244b; }
 .navy > .pg-foot span { color: #b8c6e0; font-weight: 400; }
 .navy > .pg-foot a { color: #fbb11c; }
-.pg-dots li { margin-top: 16px; color: #e2e8f4; }
+.pg-dots li { margin-top: 16px; color: #4a5a76; }
+.navy .pg-dots li { color: #e2e8f4; }
 .pg-dots li::before { content: "●"; display: block; font-size: 12px; color: #fbb11c; }
 .pg-dots strong { display: block; margin-block: 4px 8px; }
 .pg-big { font-size: 44px; line-height: 60px; }
@@ -223,10 +224,36 @@ app-events { background: #f5fbff; }
 .pg-event-grid article:nth-child(-n + 2) { grid-column: span 3; }
 .pg-event-grid img { display: block; width: 100%; height: auto; aspect-ratio: 355 / 194; object-fit: contain; background: #0a1428; }
 .pg-event-grid article:nth-child(-n + 2) img { aspect-ratio: 546 / 253; }
-.pg-event-grid h2 { margin: 18px 20px 0; font-size: 20px; line-height: 23px; font-weight: 700; color: #12244a; }
+.pg-event-grid h2 { margin: 18px 20px 0; font-size: 19px; line-height: 23px; font-weight: 700; color: #12244a; }
 .pg-event-grid time { display: block; margin: 8px 20px 0; font-size: 14px; color: #2563d9; }
-.pg-event-grid p { margin: 8px 20px 20px; font-size: 15px; line-height: 17px; color: #5b6b86; }
+.pg-event-grid p { margin: 8px 20px 20px; font-size: 14px; line-height: 17px; color: #5b6b86; }
 .pg-event-grid .none { grid-column: 1 / -1; margin: 0; }
+
+/* White "02 / Sáng tạo" card: its tag has no pill. */
+.pg-head > .pg-tag.plain { background: none; color: #12244a; }
+.pg-partner h4, .pg-article h3 { white-space: pre-line; }
+
+/* Desktop only: the design shrinks these texts one by one so they fit their boxes. */
+@media (min-width: 761px) {
+  app-fields:not([lang]) .pg-grid.two > :nth-child(3) h3 { font-size: 28px; }
+  app-fields:not([lang]) .pg-grid.two > :nth-child(3) .pg-foot a { font-size: 12px; }
+  app-fields:not([lang]) .pg-sec.navy .pg-grid > :nth-child(3) p { font-size: 13px; line-height: 20px; }
+  app-fields:not([lang]) .pg-project:first-child h3 { font-size: 22px; line-height: 33px; }
+  app-fields:not([lang]) .pg-project:first-child > strong { font-size: 13px; }
+  app-fields:not([lang]) .pg-cta h2 { font-size: 38px; }
+  app-solutions .pg-grid.two > :first-child h4 { font-size: 21px; }
+  app-solutions .pg-step:nth-child(3) p { font-size: 13px; }
+  app-solutions .pg-audience:is(:nth-child(1), :nth-child(2)) li:first-child,
+  app-solutions .pg-audience:nth-child(3) li:nth-child(n + 2),
+  app-solutions .pg-signup aside > small { font-size: 13px; }
+  .pg-partner:is([data-code="MSFT"], [data-code="ADBE"], [data-code="NIC"]) > p { font-size: 14px; line-height: 21px; }
+  .pg-partner:is([data-code="INTC"], [data-code="ADBE"]) > small { font-size: 13px; }
+  .pg-partner[data-code="FPT"] .pg-row strong { font-size: 12px; }
+  app-projects .pg-card.warm > p:not(.pg-tag) { font-size: 15px; line-height: 23px; }
+  app-projects .pg-trio li:nth-child(3) span { font-size: 12px; }
+  .pg-article:is(:nth-child(4), :nth-child(7)) h3 { font-size: 17px; }
+  .pg-article:nth-child(5) p { margin-right: 80px; }
+}
 
 /* Sub-pages (features/topic). */
 app-topic { padding-block: 48px 72px; background: #f5fbff; }
@@ -258,6 +285,22 @@ app-topic ol { list-style: none; }
 .t-next aside p { margin-top: 10px; color: #cdd9f2; }
 .t-next aside a { display: grid; place-items: center; min-height: 52px; margin-top: 14px; padding: 8px 16px; border-radius: 10px; background: #f58a00; color: #12244a; font-weight: 700; text-align: center; }
 .t-next aside a:hover { filter: brightness(1.07); }
+
+/* Desktop only, per sub-page: the design shrinks these texts to fit. */
+@media (min-width: 761px) {
+  app-topic:is([data-topic="tam-nhin"], [data-topic="su-menh"], [data-topic="gia-tri-cot-loi"]) {
+    .t-cards h3 { font-size: 19px; line-height: 28px; }
+    .t-cards p { font-size: 15px; }
+    .t-next h2 { font-size: 22px; line-height: 32px; }
+  }
+  app-topic[data-topic="tam-nhin"] .t-hero .t-lead { font-size: 21px; }
+  app-topic[data-topic="gia-tri-cot-loi"] .t-cards li:nth-child(3) p { font-size: 14px; }
+  app-topic[data-topic="moi-truong"] .t-next > div h2 { font-size: 27px; }
+  app-topic[data-topic="moi-truong"] .t-cards li:first-child h3,
+  app-topic[data-topic="ket-noi-doanh-nghiep"] .t-cards li:nth-child(2) h3 { font-size: 20px; }
+  app-topic[data-topic="moi-truong"] .t-cards li:first-child p,
+  app-topic[data-topic="ket-noi-doanh-nghiep"] .t-cards li:nth-child(3) p { font-size: 14px; }
+}
 
 @media (max-width: 1160px) {
   .t-hero, .t-next { grid-template-columns: 1fr; }

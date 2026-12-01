@@ -4,6 +4,17 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
+## 01/12/2026 — đã sửa web theo Figma mới
+
+- Lĩnh vực: thẻ "02 / Sáng tạo" nền trắng (chỉ bản VI; Figma bản EN vẫn đậm).
+- Cỡ chữ và ngắt dòng theo Figma ở các trang chính, trang con, Sự kiện, chân trang. Cỡ chữ riêng từng ô nằm trong khối `@media (min-width: 761px)` của `pages.css`; **thêm hoặc đổi thứ tự thẻ thì phải sửa lại bộ chọn `nth-child`**.
+- Điện thoại: nút đầu trang đổi thành "Liên hệ ngay", VI / EN nền cam.
+- Rê chuột: tab lọc và 3 nút xanh/cam ở Dự án chuyển vàng, nút chính thêm viền cam.
+- Danh sách khung: không có trang mới (4 mục `952:*` là nhóm thành phần). Figma chặn Chrome ẩn ở link thiết kế, phải xem qua tiện ích Chrome.
+- Frontend 19/19 test, backend 7 e2e + 1, build thành công.
+
+Còn chờ người dùng quyết: khung Mobile của Trang chủ, Giới thiệu, Tin tức, Liên hệ vẫn có chân trang cũ ("615 Âu Cơ"), Liên hệ Mobile vẫn "123 Nguyễn Văn Cừ"; web giữ nội dung máy tính. Bản EN trên Figma khác màu nền vài khối, chưa sửa.
+
 ## 30/11/2026 (chiều) — đưa lên GitHub
 
 Kho **công khai**: https://github.com/myheroacademiatsh1242-creator/web-myH (nhánh `main`). Không đưa lên: `backend/data/`, `sao-luu/`, `anh-moi/`, `.claude/`. Lần sau lưu thay đổi: `git add -A`, `git commit`, `git push`.

@@ -69,6 +69,8 @@ app-root > footer { height: 393px; padding-top: 32px; overflow: hidden; color: #
 h3 { font-size: 16px; line-height: 24px; }
 address { font-style: normal; margin-top: 11px; }
 address > * { display: flex; align-items: center; gap: 11px; line-height: 22px; margin-bottom: 10px; }
+address > span { font-size: 14px; line-height: 20px; }
+address > span > span { max-width: 240px; }
 address a:hover { text-decoration: underline; }
 .card .loc { padding-top: 12px; }
 .loc a { display: block; width: 465px; max-width: 100%; margin-top: 12px; }
@@ -76,7 +78,7 @@ address a:hover { text-decoration: underline; }
 .legal { position: relative; display: flex; justify-content: space-between; margin-top: 25px; font-size: 14px; color: #fff; }
 .legal span:first-child { margin-left: 129px; }
 
-.burger, .cta .short { display: none; }
+.burger { display: none; }
 
 @media (max-width: 1399px) {
   .bar { padding: 0 16px; }
@@ -98,9 +100,7 @@ address a:hover { text-decoration: underline; }
   .bar { gap: 8px; padding: 14px 12px; }
   .bar > a:first-child img { width: 88px; margin: 0; }
   .cta { width: auto; height: 42px; padding: 0 14px; font-size: 14px; }
-  .cta .long { display: none; }
-  .cta .short { display: inline; }
-  .lang { margin: 0; width: 46px; font-size: 12px; background: #10244b; }
+  .lang { margin: 0; width: 46px; font-size: 12px; }
   .burger { display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; color: #10244b; cursor: pointer; }
   header nav { display: none; order: 1; width: 100%; margin: 0; padding: 4px 0 0; flex-direction: column; gap: 0; font-size: 15px; }
   header .bar.open nav { display: flex; }
@@ -180,10 +180,12 @@ dialog.modal.dark { width: min(430px, 100% - 32px); min-height: 180px; border: 1
   :is(.pg-project, .t-cards li):hover img, :is(.t-hero, .a-photos) img:hover { scale: 1.05; clip-path: inset(2.381% round 12px); }
   :is(.pg-article, .pg-event-grid article, .pg-audience, .pg-lab, .pg-card.warm, .pg-wil):hover img, .pg-hero figure img:hover { scale: 1.05; clip-path: inset(2.381%); }
   :is(.pg-btn, .pg-form button, .t-next aside a, .h-connect button, .pg-lab > a, .pg-audience > a):not(:disabled):hover { filter: brightness(1.08); translate: 0 -2px; }
-  .pg-tabs button:not([aria-pressed="true"]):hover { background: #e4f1fd; }
+  .pg-tabs button:not([aria-pressed="true"]):hover { background: #fbb11c; color: #12244a; }
   .pg-tabs.outline button:not([aria-pressed="true"]):hover { border-color: #16469b; background: #fff; }
   :is(.a-story, .a-numbers, .a-values) h2:hover, app-root > footer h3:hover { color: #f5a524; }
   .cta:hover::before { animation: none; opacity: 1; }
+  .pg-btn:not(:disabled):hover { box-shadow: inset 0 0 0 2px #f59e0b; }
+  :is(app-projects .pg-btn.start:not(.dark), .pg-lab > a, .pg-form.blue button:not(:disabled)):hover { background: #fbb11c; color: #12244a; }
 }
 @media (prefers-reduced-motion: reduce) {
   dialog.modal[open] { animation: none; }
@@ -197,14 +199,14 @@ app-connect { display: block; }
 .h-connect .wrap > img { display: block; width: 100%; height: auto; border-radius: 22px; }
 .h-connect form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 15px; padding: 28px; border-radius: 24px; background: #ffffffd9; box-shadow: 0 12px 34px #1b4b901f; }
 .h-connect :is(h2, form > p, .wide, button) { grid-column: 1 / -1; }
-.h-connect h2 { font-size: 30px; line-height: 44px; font-weight: 700; color: #1b4398; }
+.h-connect h2 { font-size: 28px; line-height: 44px; font-weight: 700; color: #1b4398; }
 .h-connect form > p:not(.status) { font-size: 14px; line-height: 20px; color: #33415c; }
 .h-connect label { margin: 0; font-size: 13px; font-weight: 700; color: #12305e; }
 .h-connect input { margin-top: 7px; border-color: #bfdcf5; border-radius: 14px; font-size: 13.5px; font-weight: 400; }
 .h-connect button { justify-self: start; height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: linear-gradient(100deg, #ffd43b, #fb9f1d); color: #12244a; font: 700 14px Montserrat, sans-serif; cursor: pointer; }
 .h-connect button:disabled { opacity: .6; cursor: wait; }
 .h-connect .status:empty { margin-top: -16px; }
-.h-connect h1 { grid-column: 1 / -1; margin: 0; font-size: 30px; line-height: 44px; color: #1b4398; }
+.h-connect h1 { grid-column: 1 / -1; margin: 0; font-size: 28px; line-height: 44px; color: #1b4398; }
 .h-connect .back { grid-column: 1 / -1; justify-self: start; margin-bottom: -28px; font-weight: 700; color: #12305e; }
 @media (max-width: 1160px) {
   .h-connect .wrap { grid-template-columns: 1fr; gap: 28px; }
