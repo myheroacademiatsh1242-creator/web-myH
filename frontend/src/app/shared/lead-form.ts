@@ -1,14 +1,18 @@
+import { DOCUMENT } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { inject, signal } from '@angular/core';
 
 /** Sending state shared by every form that posts to /api/contact. Call from a component field. */
 export function leadForm() {
   const http = inject(HttpClient);
+  const page = inject(DOCUMENT).documentElement;
   const status = signal('');
   const sent = signal(false);
   const sending = signal(false);
 
   function submit(form: HTMLFormElement, body: object) {
+    // App sets <html lang> from the route, so the messages follow the page language.
+    const en = page.lang === 'en';
     sending.set(true);
     sent.set(false);
     status.set('');
@@ -17,15 +21,15 @@ export function leadForm() {
         form.reset();
         sending.set(false);
         sent.set(true);
-        status.set('Đã gửi thông tin. Cảm ơn bạn!');
+        status.set(en ? 'Message sent. Thank you!' : 'Đã gửi thông tin. Cảm ơn bạn!');
       },
       // Keep what the visitor typed so they can retry.
       error: (e: { status: number }) => {
         sending.set(false);
         status.set(
           e.status === 400
-            ? 'Thông tin chưa hợp lệ, bạn kiểm tra lại các ô.'
-            : 'Gửi không thành công, bạn thử lại sau.',
+            ? en ? 'Some details are not valid. Please check the fields.' : 'Thông tin chưa hợp lệ, bạn kiểm tra lại các ô.'
+            : en ? 'Sending failed. Please try again later.' : 'Gửi không thành công, bạn thử lại sau.',
         );
       },
     });

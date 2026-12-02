@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, afterNextRender, inject, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, inject, input, signal } from '@angular/core';
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -11,15 +11,16 @@ export const statProgress = (p: number, i: number) => clamp((p - (0.06 + i * 0.2
   templateUrl: './orbit.html',
 })
 export class Orbit {
+  readonly en = input(false);
   // 1 = finished state: what visitors without the pinned scroll see.
   protected readonly progress = signal(1);
   protected readonly pinned = signal(false);
 
   protected readonly stats = [
-    { to: 10, digits: 0, suffix: '+', label: 'Năm kinh nghiệm trong ngành công nghệ & hạ tầng' },
-    { to: 200, digits: 0, suffix: '+', label: 'Dự án và đối tác doanh nghiệp tin tưởng' },
-    { to: 99.9, digits: 1, suffix: '%', label: 'Cam kết uptime hệ thống hạ tầng số' },
-    { to: 24, digits: 0, suffix: '/7', label: 'Đội ngũ kỹ sư hỗ trợ chuyên trách' },
+    { to: 10, digits: 0, suffix: '+', label: 'Năm kinh nghiệm trong ngành công nghệ & hạ tầng', en: 'Years in technology & infrastructure' },
+    { to: 200, digits: 0, suffix: '+', label: 'Dự án và đối tác doanh nghiệp tin tưởng', en: 'Projects and partners who trust us' },
+    { to: 99.9, digits: 1, suffix: '%', label: 'Cam kết uptime hệ thống hạ tầng số', en: 'Uptime commitment for digital infrastructure' },
+    { to: 24, digits: 0, suffix: '/7', label: 'Đội ngũ kỹ sư hỗ trợ chuyên trách', en: 'Dedicated support engineers' },
   ];
 
   // Left, top, width, height on the 804px canvas of the original picture; photo-0 is the centre.

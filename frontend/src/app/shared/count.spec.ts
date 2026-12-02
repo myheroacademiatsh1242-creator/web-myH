@@ -7,6 +7,8 @@ describe('countAt', () => {
     expect(['120+', '98.4%', '1.200+', '99,9%', '24/7'].map((t) => countAt(t, 0)))
       .toEqual(['0+', '0.0%', '0+', '0,0%', '0/7']);
     expect(countAt('1.200+', 0.5)).toBe('600+');
+    expect(countAt('1,200+', 0.5)).toBe('600+');
+    expect(countAt('1,200+', 1)).toBe('1,200+');
     expect(countAt('Không có số', 0.5)).toBe('Không có số');
   });
 });

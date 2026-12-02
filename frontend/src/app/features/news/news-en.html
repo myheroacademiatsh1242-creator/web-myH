@@ -1,0 +1,22 @@
+<section class="pg-title">
+  <div class="wrap">
+    <p><a routerLink="/en">Home</a><span>/</span><span aria-current="page">News &amp; Events</span></p>
+    <h1>News &amp; Events</h1>
+    <p>The latest news, events and activities from myH.</p>
+  </div>
+</section>
+
+<section class="wrap pg-news">
+  <h2>Articles and events</h2>
+  <div class="pg-grid three">
+    @for (s of stories; track s.title) {
+      <article class="pg-article">
+        <img loading="lazy" decoding="async" width="354" height="188" [src]="s.image" alt="">
+        <small>{{ s.tag }}</small>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+        <a routerLink="/en/su-kien">View the Events page →</a>
+      </article>
+    }
+  </div>
+</section>

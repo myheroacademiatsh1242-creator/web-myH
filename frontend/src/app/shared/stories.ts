@@ -10,3 +10,15 @@ export const stories = [
   { tag: 'Sự kiện', title: 'Chúc mừng các đơn vị đã xuất sắc giành những giải thưởng cao quý', text: 'Những thành tích này là minh chứng cho tinh thần “làm hết sức, chơi hết mình”.' },
   { tag: 'Sự kiện', title: 'Lục Giác thảo luận với đối tác Samsung & Horion về phòng học', text: 'Chúng tôi bảo vệ giá trị doanh nghiệp để khách hàng an tâm tập trung.' },
 ].map((s, i) => ({ ...s, image: `img/pages/news-${i + 1}.jpg` }));
+
+// English wording of the same eight stories, in the same order.
+export const storiesEn = [
+  { tag: 'SUGGESTED CONTENT', title: 'Connecting knowledge with practice', text: 'A space where the learning community meets working professionals and exchanges ideas.' },
+  { tag: 'SUGGESTED CONTENT', title: 'Bringing the learning community together', text: 'Spreading a spirit of sharing and creating more connections between generations of learners.' },
+  { tag: 'SUGGESTED CONTENT', title: 'Learning and growing together', text: 'Discover activities that help learners build communication and teamwork skills and take part actively.' },
+  { tag: 'Events', title: 'Partnership talks with CMC Telecom', text: 'On 21 May 2026, Luc Giac JSC held an important partnership discussion with CMC Telecom.' },
+  { tag: 'Events', title: 'AI in memory\nchip manufacturing', text: 'Facing the global memory chip shortage, Luc Giac is a pioneer in applying AI to optimize performance.' },
+  { tag: 'Events', title: 'A team spirit at the Sports Festival', text: 'Corporate culture lives not only in lines of code but also in a spirit of solidarity.' },
+  { tag: 'Events', title: 'Congratulations to the units that won distinguished awards', text: 'These achievements prove our spirit of “giving everything at work and at play”.' },
+  { tag: 'Events', title: 'Luc Giac talks classroom solutions with Samsung & Horion', text: 'We protect business value so customers can focus with confidence.' },
+].map((s, i) => ({ ...s, image: `img/pages/news-${i + 1}.jpg` }));

@@ -1,0 +1,152 @@
+<section class="pg-hero">
+  <div class="wrap">
+    <div>
+      <p class="pg-badge">THE MYH PARTNERSHIP ECOSYSTEM</p>
+      <h1>Projects &amp;<br> Strategic partners</h1>
+      <p>A global network creating lasting value for the academic community, giving students access to international standards and leading technology platforms.</p>
+      <a class="pg-btn start" routerLink="/en/du-an" fragment="dang-ky">Partner with us now</a>
+      <a class="pg-btn dark start" routerLink="/en/du-an" fragment="trong-diem">See key projects</a>
+      <dl class="pg-stats">
+        <div><dt appCount style="color:#fbb11c">120+</dt><dd>Global partners</dd></div>
+        <div><dt appCount style="color:#38bdf8">45B+</dt><dd>Scholarship &amp; R&amp;D funds (VND)</dd></div>
+        <div><dt appCount style="color:#34d399">98.4%</dt><dd>Students employed</dd></div>
+      </dl>
+    </div>
+    <figure>
+      <img src="img/pages/projects-hero.jpg" width="546" height="378" alt="Students researching semiconductor chips">
+      <div class="pg-note"><small>BREAKTHROUGH PARTNERSHIP 2026</small><strong>Semiconductor &amp; AI Cloud Training Alliance</strong><ul class="pg-chips" aria-label="Alliance members"><li>MS</li><li>GC</li><li>FPT</li></ul></div>
+    </figure>
+  </div>
+</section>
+
+<section class="pg-sec soft">
+  <div class="wrap">
+    <p class="pg-eyebrow">PARTNER NETWORK</p>
+    <h2>Global strategic partners</h2>
+    <div class="pg-tabs" role="group" aria-label="Filter partners">
+      @for (g of groups; track g) {
+        <button type="button" [attr.aria-pressed]="group() === g" (click)="group.set(g)">{{ g }}</button>
+      }
+    </div>
+    <div class="pg-grid three">
+      @for (p of shown(); track p.code) {
+        <article class="pg-card pg-partner" [attr.data-code]="p.code">
+          <header><b [style.color]="p.color" [style.background]="p.bg">{{ p.code }}</b><span [style.color]="p.color" [style.background]="p.bg">{{ p.tag }}</span></header>
+          <h4>{{ p.name }}</h4>
+          <small>{{ p.role }}</small>
+          <p>{{ p.text }}</p>
+          <div class="pg-row split"><strong>{{ p.program }}</strong><button type="button" class="link" (click)="partner.set(p)">Details →</button></div>
+        </article>
+      } @empty {
+        <p>No partners in this group yet.</p>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec" id="trong-diem">
+  <div class="wrap">
+    <p class="pg-eyebrow">TRAINING HIGHLIGHTS</p>
+    <h2>Featured partnership projects under way</h2>
+    <p class="pg-sub">Turning our quality commitment into projects with large budgets and practical use right inside the business environment.</p>
+    <article class="pg-lab">
+      <img loading="lazy" decoding="async" src="img/pages/lab.jpg" width="1078" height="860" alt="The server room of the AI lab">
+      <p class="pg-badge blue">Implementation period: 2025 - 2028</p>
+      <h3>Next-Generation AI Lab Project (MYH-AILab)</h3>
+      <p>An alliance with leading processor makers to build an NVIDIA Hopper supercomputing cluster, giving students a place to practise computer vision and large language models (LLMs) for smart traffic and smart healthcare in Vietnam.</p>
+      <dl class="pg-stats">
+        <div><dt appCount style="color:#fbb11c">25B</dt><dd>Total investment (VND)</dd></div>
+        <div><dt appCount style="color:#38bdf8">1,200+</dt><dd>Students benefiting / year</dd></div>
+        <div><dt appCount style="color:#34d399">14+</dt><dd>Target patents</dd></div>
+      </dl>
+      <small>Led by: the IT Faculty &amp; the MYH Research Institute</small>
+      <a>Learn more →</a>
+    </article>
+    <div class="pg-grid two pg-pair">
+      <article class="pg-card warm">
+        <p class="pg-tag">Corporate sponsorship fund</p>
+        <h3>Young Talent Scholarship Project 2026: “Future Innovators”</h3>
+        <p>The program brings together contributions from more than 40 member companies to cover 100% of tuition, with a monthly living allowance for outstanding students and students from difficult circumstances who are passionate about scientific research.</p>
+        <ul class="pg-trio">
+          @for (s of scholarship; track s[2]) {
+            <li><b appCount>{{ s[0] }}</b><strong>{{ s[1] }}</strong><span>{{ s[2] }}</span></li>
+          }
+        </ul>
+        <img loading="lazy" decoding="async" src="img/pages/scholarship.jpg" width="506" height="364" alt="A scholarship award ceremony">
+      </article>
+      <article class="pg-wil">
+        <img loading="lazy" decoding="async" src="img/pages/wil.jpg" width="506" height="364" alt="An engineer guiding students on a project">
+        <p class="pg-tag">The 'Work-Integrated Learning' model</p>
+        <h3>High-Tech Engineers Trained to Business Order</h3>
+        <p>A specialized training solution designed to the demanding requirements of multinational companies. Students join real projects from their third year and get used to industrial Agile/DevOps processes.</p>
+        <ul class="pg-checks">
+          @for (c of commitments; track c) {
+            <li>{{ c }}</li>
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec night center">
+  <div class="wrap">
+    <p class="pg-eyebrow gold">REAL-WORLD FEEDBACK</p>
+    <h2>What do partners &amp; employers say about MYH?</h2>
+    <p class="pg-sub">The trust of leading organizations is the most accurate measure of our training quality and the character of MYH students.</p>
+    <div class="pg-grid three left">
+      @for (r of reviews; track r.name; let i = $index) {
+        <figure class="pg-card glass pg-review">
+          <span aria-label="5 stars">★★★★★</span>
+          <blockquote>“{{ r.text }}”</blockquote>
+          <figcaption><img loading="lazy" decoding="async" [src]="'img/pages/avatar-' + (i + 1) + '.jpg'" width="48" height="48" alt=""><div><strong>{{ r.name }}</strong><small>{{ r.role }}</small></div></figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec grey" id="dang-ky">
+  <div class="wrap pg-signup">
+    <aside>
+      <p class="pg-badge">Connecting value &amp; the future</p>
+      <h2>Join MYH in shaping a new generation of talent</h2>
+      <p>Become a strategic partner to build curricula together, fund scientific research, or get early access to our network of outstanding talent.</p>
+      <ol>
+        @for (b of benefits; track b[0]) {
+          <li><strong>{{ b[0] }}</strong><small>{{ b[1] }}</small></li>
+        }
+      </ol>
+      <p>Corporate Relations hotline: <a href="tel:02812345678"><strong>028 1234 5678 (Ext: 104)</strong></a></p>
+    </aside>
+    <form class="pg-form blue" (submit)="send($event)">
+      <h2>Register as a partner</h2>
+      <p>Please fill in the details below. The Corporate Relations team will reply within 24 working hours.</p>
+      <label>ORGANIZATION / COMPANY NAME *<input name="Tổ chức" autocomplete="organization" required maxlength="150" placeholder="e.g. ABC Technology Group"></label>
+      <label>FIELD OF ACTIVITY *<select name="Lĩnh vực"><option>Information technology / Software</option><option>Education / Training</option><option>Manufacturing / Engineering</option><option>Other</option></select></label>
+      <label>CONTACT PERSON *<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label>
+      <label>JOB TITLE<input name="Chức vụ" autocomplete="organization-title" maxlength="100" placeholder="HR Manager, Director..."></label>
+      <label>WORK EMAIL *<input name="email" type="email" autocomplete="email" required maxlength="150" placeholder="contact&#64;company.com"></label>
+      <label>PHONE NUMBER *<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ \(\).\-]{8,20}" placeholder="090 123 4567"></label>
+      <fieldset>
+        <legend>PREFERRED FORM OF COOPERATION *</legend>
+        @for (f of forms; track f; let first = $first) {
+          <label class="check"><input type="checkbox" name="Hình thức" [value]="f" [attr.checked]="first ? '' : null">{{ f }}</label>
+        }
+      </fieldset>
+      <label>PROPOSED COOPERATION / ADDITIONAL NOTES<textarea name="Ghi chú" maxlength="1200" placeholder="Share your direction or specific requirements..."></textarea></label>
+      <button [disabled]="lead.sending()">Send partnership request</button>
+      <p class="status" role="status" [class.ok]="lead.sent()">{{ lead.status() }}</p>
+    </form>
+  </div>
+</section>
+
+@if (partner(); as p) {
+  <dialog appModal #box="modal" (close)="partner.set(null)" aria-labelledby="partner-title">
+    <h2 id="partner-title">{{ p.name }}</h2>
+    <p class="program">{{ p.program }}</p>
+    <strong>{{ p.role }}</strong>
+    <p>{{ p.text }}</p>
+    <button type="button" class="close blue" (click)="box.close()">Close</button>
+  </dialog>
+}

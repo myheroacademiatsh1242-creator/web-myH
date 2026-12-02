@@ -2,19 +2,19 @@ import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@ang
 
 /**
  * The text of a figure such as "1.200+", "98.4%" or "45 tỷ+" when its number is a share t (0..1) of the way up.
- * A dot followed by exactly three digits groups thousands; any other dot or comma is a decimal mark.
+ * A dot (Vietnamese) or comma (English) followed by exactly three digits groups thousands; any other dot or comma is a decimal mark.
  */
 export function countAt(text: string, t: number) {
   const match = /\d[\d.,]*/.exec(text);
   if (!match) return text;
   const raw = match[0].replace(/[.,]$/, '');
-  const grouped = /^\d{1,3}(\.\d{3})+$/.test(raw);
-  const mark = grouped ? '' : (/[.,]/.exec(raw)?.[0] ?? '');
+  const sep = /^\d{1,3}([.,])\d{3}(?:\1\d{3})*$/.exec(raw)?.[1];
+  const mark = sep ? '' : (/[.,]/.exec(raw)?.[0] ?? '');
   const decimals = mark ? raw.length - raw.indexOf(mark) - 1 : 0;
-  const target = Number(grouped ? raw.replaceAll('.', '') : raw.replace(',', '.'));
+  const target = Number(sep ? raw.replaceAll(sep, '') : raw.replace(',', '.'));
   let shown = (target * t).toFixed(decimals);
   if (mark) shown = shown.replace('.', mark);
-  if (grouped) shown = shown.replace(/\B(?=(\d{3})+$)/g, '.');
+  if (sep) shown = shown.replace(/\B(?=(\d{3})+$)/g, sep);
   return text.slice(0, match.index) + shown + text.slice(match.index + raw.length);
 }
 

@@ -1,5 +1,5 @@
-import { ViewportScroller } from '@angular/common';
-import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
+import { DOCUMENT, ViewportScroller } from '@angular/common';
+import { Component, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -35,13 +35,18 @@ export class App {
     ),
     { initialValue: this.router.url },
   );
-  protected readonly en = computed(() => this.url().startsWith('/en/'));
-  // The design has one English page so far; the switch only works where a twin exists.
-  protected readonly twin = computed(
-    () => ({ '/linh-vuc': '/en/linh-vuc', '/en/linh-vuc': '/linh-vuc' } as Record<string, string>)[this.url()],
-  );
+  protected readonly en = computed(() => this.url() === '/en' || this.url().startsWith('/en/'));
+  /** The same page in the other language. */
+  protected readonly twin = computed(() => (this.en() ? this.url().slice(3) || '/' : '/en' + (this.url() === '/' ? '' : this.url())));
+  /** A link to a Vietnamese page path, in the language being read. */
+  protected link(path: string) {
+    return this.en() ? '/en' + (path === '/' ? '' : path) : path;
+  }
 
   constructor() {
+    const html = inject(DOCUMENT).documentElement;
+    effect(() => (html.lang = this.en() ? 'en' : 'vi'));
+
     // Keep anchor targets below the sticky header.
     inject(ViewportScroller).setOffset([0, 110]);
 

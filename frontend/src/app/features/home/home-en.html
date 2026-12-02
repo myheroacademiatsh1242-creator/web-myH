@@ -1,0 +1,198 @@
+<h1 class="h-sr">myH - Technology education, guiding the future</h1>
+
+<section class="h-cine" aria-label="Introducing myH">
+  <div class="stage">
+    <div class="wall">
+      @for (tile of tiles; track tile) {
+        <img [src]="tile" alt="">
+      }
+    </div>
+    <div class="mark"><img src="img/logo.png" width="608" height="264" alt=""></div>
+    <p class="claim">Expanding potential <b>spreading value</b></p>
+    <span class="hint" aria-hidden="true">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- Dark backing: the slider is smaller than the screen while it grows. -->
+<div class="h-frame">
+<section class="h-slider" data-3d="hero" aria-label="Featured news" aria-roledescription="carousel"
+  (mouseenter)="paused.set(true)" (mouseleave)="paused.set(false)" (focusin)="paused.set(true)" (focusout)="paused.set(false)">
+  @for (text of slides; track text; let i = $index) {
+    <img [src]="'img/home/slide-' + (i + 1) + '.jpg'" [alt]="text" [class.on]="slide() === i" [attr.aria-hidden]="slide() !== i">
+  }
+  <button type="button" class="prev" aria-label="Previous slide" (click)="move(-1)">‹</button>
+  <button type="button" class="next" aria-label="Next slide" (click)="move(1)">›</button>
+</section>
+</div>
+
+<div class="h-brands">
+  <!-- Two copies side by side make the loop seamless. -->
+  @for (copy of [0, 1]; track copy) {
+    <ul [attr.aria-label]="copy ? null : 'Technology partners'" [attr.aria-hidden]="copy ? true : null">
+      @for (p of partners; track p.name) {
+        <li><img decoding="async" width="150" height="90" [src]="p.image" [alt]="p.name"></li>
+      }
+    </ul>
+  }
+</div>
+
+<ul class="h-highlights">
+  @for (h of highlights; track h.title) {
+    <li><a [routerLink]="h.link">
+      <i [style.background]="h.bg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" [attr.stroke]="h.color" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="h.icon" /></svg>
+      </i>
+      <div><strong>{{ h.title }}</strong><span>{{ h.text }}</span></div>
+    </a></li>
+  }
+</ul>
+
+<app-orbit [en]="true" />
+
+<section class="h-process" data-3d="sheet">
+  <div class="wrap">
+    <h2 class="h-title" data-3d="title">MULTIPLYING VALUE – BUILDING THE FUTURE</h2>
+    <div class="h-steps">
+      @for (step of steps; track step.title; let i = $index) {
+        <article data-3d="flip">
+          <header><b>0{{ i + 1 }}</b><h3>{{ step.title }}</h3></header>
+          <p>{{ step.lead }}</p>
+          <ul>
+            @for (item of step.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="h-assess" data-3d="sheet">
+  <div class="wrap">
+    <h2 class="h-title" data-3d="title">Assessing your technology systems</h2>
+    <p>We assess your current infrastructure and processes to find what to improve and choose a solution that fits your operating goals, resources and expansion plans.</p>
+    <div class="h-assess-body">
+      <div class="h-scale">
+        <h3>Rating scale</h3>
+        <ol reversed>
+          @for (name of levels; track name; let i = $index) {
+            <li [class.on]="levels.length - i === level()"><b>0{{ levels.length - i }}</b>{{ name }}</li>
+          }
+        </ol>
+      </div>
+      <svg data-3d="tilt" viewBox="586 692 656 336" role="group" aria-label="Six assessment criteria; choose one to see details">
+        <g fill="none" stroke="#5fd4ff">
+          <path d="M844 708h162l89 154-89 154H844l-89-154z" stroke-opacity=".25" stroke-dasharray="4 6" />
+          <path d="M867 774h116l51 88-51 88H867l-51-88z" stroke-opacity=".4" />
+          <path d="M881 788h88l42 74-42 74h-88l-42-74z" stroke-opacity=".8" />
+        </g>
+        <!-- Glowing hexagon: grows with the active level. -->
+        <g transform="translate(925 862)">
+          <g [attr.class]="'h-ring l' + level()">
+            <path d="M-70-120H70L139 0 70 120H-70L-139 0Z" fill="#1d63d0" fill-opacity=".28" stroke="#5fd4ff" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+        <path d="M894 808h62l31 54-31 54h-62l-31-54z" fill="#eef9ff" />
+        <image href="img/logo.png" x="881" y="841" width="88" height="42" />
+        @for (p of pills; track p.label) {
+          <path [attr.d]="p.line" stroke="#9fe3ff" />
+          <circle [attr.cx]="p.end[0]" [attr.cy]="p.end[1]" r="4" fill="#5fd4ff" />
+          @if (!still) {
+            <circle r="3.5" fill="#fff">
+              <animateMotion [attr.path]="p.line" dur="1.8s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" />
+            </circle>
+          }
+          <g class="h-pill" role="button" tabindex="0" [attr.aria-label]="p.label" (click)="criterion.set(p)" (keydown.enter)="criterion.set(p)" (keydown.space)="$event.preventDefault(); criterion.set(p)">
+            <rect [attr.x]="p.x" [attr.y]="p.y" [attr.width]="p.w" height="38" rx="19" fill="#12317a" stroke="#5b9cf0" />
+            <text [attr.x]="p.x + p.w / 2" [attr.y]="p.y + 24" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">{{ p.label }}</text>
+          </g>
+        }
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="h-projects" data-3d="sheet">
+  <div class="wrap">
+    <h2 class="h-title" data-3d="title">Our projects</h2>
+    <p class="h-sub">Explore our technology projects and solutions by field.</p>
+    <div class="h-filters" role="group" aria-label="Filter projects">
+      @for (c of categories; track c) {
+        <button type="button" [attr.aria-pressed]="category() === c" (click)="category.set(c)">{{ c }}</button>
+      }
+    </div>
+    <div class="h-grid" data-3d="tilt">
+      @for (p of shownProjects(); track p.title) {
+        <figure [class.big]="p.big" [class.baked]="p.baked">
+          <img loading="lazy" decoding="async" [attr.width]="p.big ? 372 : 230" [attr.height]="p.big ? 408 : 195" [src]="p.image" alt="">
+          <figcaption><small>{{ p.category }}</small><strong>{{ p.title }}</strong><span>{{ p.text }}</span></figcaption>
+        </figure>
+      }
+    </div>
+    <a class="h-all" routerLink="/en/du-an">View all projects →</a>
+  </div>
+</section>
+
+<section class="h-news" data-3d="sheet">
+  <div class="wrap">
+    <p class="h-eyebrow">NEWS &amp; EVENTS</p>
+    <h2 class="h-title" data-3d="title">The latest activities</h2>
+    <a class="h-more" routerLink="/en/tin-tuc">View all articles →</a>
+    <article class="h-feature" data-3d="tilt" aria-roledescription="carousel" aria-label="Featured activities" [style.--photo]="'url(/' + stories[story()].image + ')'" [style.--dir]="direction()">
+      <!-- A one-item loop re-creates these when the story changes, so the slide animation plays again. -->
+      @for (s of [stories[story()]]; track s.title) {
+      <div class="slide">
+        <p class="h-eyebrow">{{ stories[story()].tag }}</p>
+        <h3>{{ stories[story()].title }}</h3>
+        <p>{{ stories[story()].text }}</p>
+        <a class="h-button" routerLink="/en/su-kien">Learn more →</a>
+      </div>
+      <img class="slide" decoding="async" width="488" height="300" [src]="stories[story()].image" [alt]="stories[story()].title">
+      <img class="slide" decoding="async" width="204" height="130" [src]="stories[(story() + 1) % stories.length].image" alt="">
+      }
+      <div class="h-controls">
+        <button type="button" class="arrow" aria-label="Previous article" (click)="turnStory(-1)">←</button>
+        <button type="button" class="arrow" aria-label="Next article" (click)="turnStory(1)">→</button>
+        @for (s of stories; track s.title; let i = $index) {
+          <button type="button" class="dot" [attr.aria-label]="'Article ' + (i + 1) + ': ' + s.title" [attr.aria-current]="story() === i" (click)="showStory(i)"></button>
+        }
+      </div>
+      <p class="sr-only" aria-live="polite">{{ stories[story()].title }}</p>
+    </article>
+  </div>
+</section>
+
+<app-connect source="Trang chủ - Kết nối hợp tác (EN)" [embedded]="true" />
+
+<section class="h-join" data-3d="sheet">
+  <div class="wrap">
+    <div>
+      <h2 class="h-title" data-3d="title">Join MYH today</h2>
+      <div class="h-actions">
+        <a class="primary" routerLink="/en/lien-he" fragment="form">Apply for admission</a>
+        <a>Learn more</a>
+      </div>
+    </div>
+    <div class="h-hotline">
+      <strong>24/7 ADVISORY HOTLINE</strong>
+      <a href="tel:0964460333">096 446 0333</a>
+      <p>The admissions office gives free advice on applications and scholarships.</p>
+    </div>
+    <figure>
+      <!-- Two copies side by side make the loop seamless. -->
+      <div class="h-marquee">
+        <img decoding="async" width="1100" height="108" src="img/home/partners.jpg" alt="Au Lac Kindergarten, Van Hien University, VES, Au Lac College Hue, Van Hanh Medical and Pharmacy College, Binh Minh Saigon College">
+        <img decoding="async" width="1100" height="108" src="img/home/partners.jpg" alt="">
+      </div>
+      <figcaption>WORKING WITH OUR PARTNERS</figcaption>
+    </figure>
+  </div>
+</section>
+
+@if (criterion(); as c) {
+  <dialog appModal #box="modal" class="dark" (close)="criterion.set(null)" aria-labelledby="criterion-title">
+    <div class="head"><h2 id="criterion-title">{{ c.label }}</h2><button type="button" class="x" (click)="box.close()">Close ×</button></div>
+    <p>{{ c.text }}</p>
+  </dialog>
+}

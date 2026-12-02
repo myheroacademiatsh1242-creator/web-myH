@@ -1,0 +1,46 @@
+<!-- shortcut: the headline is baked into the photo; split into photo + HTML text once the original image comes from Figma. -->
+<h1 class="a-sr">About myH - A technology ecosystem working alongside businesses</h1>
+<img class="a-hero" src="img/about/hero.jpg" width="1440" height="538" alt="The myH team in a meeting">
+
+<section class="wrap a-story">
+  <div>
+    <p class="a-eyebrow">THE myH STORY</p>
+    <h2>The journey to a complete technology ecosystem</h2>
+    @for (paragraph of story; track paragraph) {
+      <p>{{ paragraph }}</p>
+    }
+  </div>
+  <div class="a-photos">
+    <img loading="lazy" decoding="async" src="img/about/story-1.jpg" width="518" height="247" alt="Delegates talking at a conference">
+    <img loading="lazy" decoding="async" src="img/about/story-2.jpg" width="518" height="247" alt="Guests listening at a conference">
+  </div>
+</section>
+
+<section class="a-numbers">
+  <div class="wrap">
+    <h2>4 key figures</h2>
+    <ul>
+      @for (n of numbers; track n.title) {
+        <li><strong appCount>{{ n.value }}</strong><h3>{{ n.title }}</h3><p>{{ n.text }}</p></li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="a-values">
+  <div class="wrap">
+    <h2>Vision - Mission - Core values</h2>
+    <ul>
+      @for (v of values; track v.title) {
+        <li>
+          <i [style.background]="v.bg">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" [attr.stroke]="v.color" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="v.icon" /></svg>
+          </i>
+          <h3><a [routerLink]="v.link">{{ v.title }}</a></h3>
+          <p>{{ v.text }}</p>
+          <small>Suggested content</small>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

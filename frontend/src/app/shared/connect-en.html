@@ -1,0 +1,22 @@
+<section class="h-connect" data-3d="sheet">
+  <div class="wrap">
+    @if (!embedded()) {
+      <a class="back" routerLink="/en">← Home</a>
+    }
+    <img loading="lazy" decoding="async" width="562" height="460" src="img/home/campus.jpg" alt="A green learning campus">
+    <form (submit)="send($event)">
+      @if (embedded()) {
+        <h2>Partner with us</h2>
+      } @else {
+        <h1>Partner with us</h1>
+      }
+      <p>myH works with businesses from solution consulting, equipment supply and installation through to operation and IT support. The goal is a stable, efficient system that is easy to expand.</p>
+      <label class="wide">Company / Organization *<input name="Công ty" autocomplete="organization" required maxlength="150" placeholder="Enter your company or organization"></label>
+      <label>Full name *<input name="name" autocomplete="name" required maxlength="100" placeholder="Enter your full name"></label>
+      <label>Email *<input name="email" type="email" autocomplete="email" required maxlength="150" placeholder="name&#64;company.com"></label>
+      <label class="wide">Phone *<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ \(\).\-]{8,20}" placeholder="Enter your phone number"></label>
+      <button [disabled]="lead.sending()">Contact us ↗</button>
+      <p class="status wide" role="status" [class.ok]="lead.sent()">{{ lead.status() }}</p>
+    </form>
+  </div>
+</section>

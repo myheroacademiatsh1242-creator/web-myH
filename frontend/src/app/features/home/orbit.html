@@ -6,12 +6,12 @@
         @for (s of stats; track s.label; let i = $index) {
           <div [style.opacity]="shown(i)" [style.translate]="'0 ' + (1 - shown(i)) * 40 + 'px'" [style.scale]="0.8 + shown(i) * 0.2">
             <dt><span class="h-sr">{{ s.to }}{{ s.suffix }}</span><span aria-hidden="true">{{ value(i) }}</span></dt>
-            <dd>{{ s.label }}</dd>
+            <dd>{{ en() ? s.en : s.label }}</dd>
           </div>
         }
       </dl>
 
-      <div class="ring" role="img" aria-label="Hình ảnh đội ngũ và hoạt động của myH">
+      <div class="ring" role="img" [attr.aria-label]="en() ? 'Photos of the myH team and activities' : 'Hình ảnh đội ngũ và hoạt động của myH'">
         <div class="turn">
           <!-- The circuit ring turns on its own; the photos stay put. -->
           <svg class="spin" viewBox="0 0 804 804" aria-hidden="true">

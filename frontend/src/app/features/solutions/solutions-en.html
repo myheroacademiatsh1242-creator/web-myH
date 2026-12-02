@@ -1,0 +1,134 @@
+<section class="pg-hero">
+  <div class="wrap">
+    <div>
+      <p class="pg-badge">PIONEERING EDUCATION INNOVATION</p>
+      <h1>Complete technology solutions</h1>
+      <p>We help build modern education models that use Industry 4.0 technology to optimize operations, personalize learning paths and prepare learners for a solid future.</p>
+      <a class="pg-btn" routerLink="/en/giai-phap" fragment="dang-ky">Request a consultation →</a>
+      <a class="pg-btn dark start">⭳ Download the PDF brochure</a>
+      <dl class="pg-stats">
+        <div><dt>99.4%</dt><dd>Testing accuracy</dd></div>
+        <div><dt style="color:#fbb11c">180K+</dt><dd>Learners benefiting</dd></div>
+        <div><dt style="color:#6cc0ff">65+</dt><dd>Training partners</dd></div>
+      </dl>
+    </div>
+    <figure>
+      <img src="img/pages/solution-hero.jpg" width="546" height="377" alt="A technician checking equipment in front of an interactive screen">
+      <div class="pg-note with-icon"><app-icon class="pg-icon metric" name="hub" /><small>SCALABLE EDTECH 4.0 INFRASTRUCTURE</small><span>Multi-layer security built in, supporting more than 50,000 simultaneous connections.</span></div>
+    </figure>
+  </div>
+</section>
+
+<section class="pg-sec soft">
+  <div class="wrap">
+    <p class="pg-eyebrow brown">TECHNOLOGY FOCUS</p>
+    <h2>An education solutions ecosystem to international standards</h2>
+    <p class="pg-sub">A complete toolkit tailored by MYH to transform teaching and learning for the digital age.</p>
+    <div class="pg-grid two">
+      @for (m of modules; track m.title; let i = $index) {
+        <article class="pg-card">
+          <app-icon class="pg-icon small" [name]="m.icon" [style.color]="m.color" [style.background]="m.bg" />
+          <p class="pg-module" [style.color]="m.color">MODULE 0{{ i + 1 }}</p>
+          <h4 class="large">{{ m.title }}</h4>
+          <p>{{ m.text }}</p>
+          <div class="pg-row split"><strong>{{ m.note }}</strong><button type="button" class="link" [style.color]="m.color" (click)="detail.set(i)">Details →</button></div>
+        </article>
+      }
+    </div>
+    <article class="pg-card pg-api">
+      <p class="pg-module" style="color:#b45309"><app-icon name="badge" />QUALITY ASSURED BY MYH ACADEMY</p>
+      <h3>Ready to integrate by API with your existing infrastructure</h3>
+      <p>Connects seamlessly with your ERP, student information systems, payment gateways and data stores without interrupting operations.</p>
+      <div class="pg-row"><strong>Single Sign-On (SSO)</strong></div>
+      <div class="pg-row"><strong>Cloud &amp; On-Premise</strong></div>
+    </article>
+  </div>
+</section>
+
+<section class="pg-sec center">
+  <div class="wrap">
+    <p class="pg-eyebrow">OPTIMIZED METHODOLOGY</p>
+    <h2>A standardized 4-step rollout process</h2>
+    <p class="pg-sub">A lean delivery model that keeps digital transformation on schedule and measures results at every milestone.</p>
+    <ol class="pg-grid four left">
+      @for (s of steps; track s.title; let i = $index) {
+        <li class="pg-step">
+          <b>0{{ i + 1 }}</b>
+          <i [style.background]="s.color">
+            <svg width="24" height="24" viewBox="0 0 24 24" [attr.fill]="s.glyph ?? '#fff'" aria-hidden="true"><path [attr.d]="s.icon" /></svg>
+          </i>
+          <h4>{{ s.title }}</h4><p>{{ s.text }}</p>
+          <strong [style.color]="s.color">{{ s.time }}</strong>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="pg-sec navy">
+  <div class="wrap">
+    <p class="pg-eyebrow gold">PARTNER NETWORK</p>
+    <h2>Who the solutions are for</h2>
+    <p class="pg-sub">Flexible enough to fit the scale and training needs of anyone from schools and institutes to multinational companies.</p>
+    <div class="pg-grid three">
+      @for (a of audiences; track a.title; let i = $index) {
+        <article class="pg-card glass pg-audience">
+          <img loading="lazy" decoding="async" width="323" height="192" [src]="'img/pages/audience-' + (i + 1) + '.jpg'" alt="">
+          <p class="pg-tag">{{ a.tag }}</p>
+          <h3>{{ a.title }}</h3>
+          <p>{{ a.text }}</p>
+          <ul class="pg-checks">
+            @for (point of a.points; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+          <a>{{ a.link }}</a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="pg-sec grey" id="dang-ky">
+  <div class="wrap pg-signup">
+    <aside>
+      <p class="pg-badge">FREE RESOURCE</p>
+      <h2>Get the full solutions overview</h2>
+      <p>A detailed 48-page brochure with technology architecture diagrams, real deployment case studies and a reference cost analysis for each school or business model.</p>
+      <div class="pg-file">
+        <strong>myH_Giai_Phap_Cong_Nghe_2026.pdf</strong><span>Version 4.2 • Size: 14.8 MB</span>
+        <small>The document will be sent straight to your inbox once you complete the form.</small>
+      </div>
+      <small>Your information is kept secure to ISO 27001 standards.</small>
+    </aside>
+    <form class="pg-form" (submit)="send($event)">
+      <h2>Request expert advice</h2>
+      <p>The MYH EdTech experts will reply within 24 working hours.</p>
+      <label>FULL NAME *<input name="name" autocomplete="name" required maxlength="100" placeholder="John Smith"></label>
+      <label>PHONE NUMBER *<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ \(\).\-]{8,20}" placeholder="0901 234 567"></label>
+      <label>WORK EMAIL *<input name="email" type="email" autocomplete="email" required maxlength="150" placeholder="name&#64;organization.edu.vn"></label>
+      <label>INSTITUTION / COMPANY NAME *<input name="Cơ sở" autocomplete="organization" required maxlength="150" placeholder="ABC University / Company"></label>
+      <label>TYPE OF ORGANIZATION<select name="Mô hình"><option>University / College</option><option>Educational organization / Academy</option><option>Business / Corporation</option></select></label>
+      <fieldset>
+        <legend>SOLUTIONS YOU ARE INTERESTED IN</legend>
+        @for (need of needs; track need; let first = $first) {
+          <label class="check"><input type="checkbox" name="Nhu cầu" [value]="need" [attr.checked]="first ? '' : null">{{ need }}</label>
+        }
+      </fieldset>
+      <label class="check plain"><input type="checkbox" name="Brochure" value="Muốn nhận qua email" checked>Also send the PDF brochure download link to this email</label>
+      <button [disabled]="lead.sending()">Send request &amp; get the brochure now →</button>
+      <p class="status" role="status" [class.ok]="lead.sent()">{{ lead.status() }}</p>
+    </form>
+  </div>
+</section>
+
+@if (detail() !== null) {
+  @let m = modules[detail()!];
+  <dialog appModal #box="modal" (close)="detail.set(null)" aria-labelledby="module-title">
+    <small>MODULE 0{{ detail()! + 1 }}</small>
+    <h2 id="module-title">{{ m.title }}</h2>
+    <p>{{ m.text }}</p>
+    <p class="tag">{{ m.note }}</p>
+    <button type="button" class="close" (click)="box.close()">Close</button>
+  </dialog>
+}

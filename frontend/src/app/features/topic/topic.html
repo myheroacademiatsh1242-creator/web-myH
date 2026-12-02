@@ -39,8 +39,8 @@
       </ol>
     </div>
     <aside>
-      <h2>{{ topic.ask.title ?? 'Bạn muốn tìm hiểu thêm?' }}</h2>
-      <p>{{ topic.ask.text ?? 'Chia sẻ nhu cầu để MYH gợi ý thông tin phù hợp.' }}</p>
+      <h2>{{ topic.ask.title ?? (en ? 'Want to learn more?' : 'Bạn muốn tìm hiểu thêm?') }}</h2>
+      <p>{{ topic.ask.text ?? (en ? 'Share your needs so MYH can suggest the right information.' : 'Chia sẻ nhu cầu để MYH gợi ý thông tin phù hợp.') }}</p>
       <a [routerLink]="topic.ask.link" [fragment]="topic.ask.fragment">{{ topic.ask.label }}</a>
     </aside>
   </section>

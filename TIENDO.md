@@ -4,6 +4,17 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
+## 02/12/2026 — bản tiếng Anh cho toàn bộ trang
+
+Nút VI / EN giờ chuyển được ở **mọi trang**: mỗi trang tiếng Việt có bản EN cùng đường dẫn dưới `/en` (`/en`, `/en/gioi-thieu`, `/en/du-an`, ..., 7 trang con). Bản EN là component con kế thừa bản VI (`*-en.ts` + `*-en.html`, cùng selector nên dùng chung CSS); trang con dùng `topics-en.ts`.
+- Thêm trang hoặc sửa chữ ở bản VI thì **sửa luôn bản EN**; `app.spec.ts` có test báo nếu thiếu trang EN. Dữ liệu dùng lại giữa hai bản (mảng `base*` ở `solutions.ts`, `home.ts`, `about.ts`, `projects.ts`) vì TypeScript không cho đọc `this.x` khi ghi đè.
+- `<html lang>` đổi theo trang; thông báo form theo `lang` đó. Tên ô form giữ tiếng Việt để tin nhắn gửi về cho nhân viên vẫn cùng một dạng, nguồn thêm "(EN)".
+- Số "1,200+" kiểu Anh được hàm đếm `countAt` hiểu (dấu phẩy ngăn nghìn).
+- Ảnh bản đồ EN: `img/map-en.png`.
+- Lưới "Dự án của chúng tôi" ở Trang chủ EN: 5 thẻ nhỏ có chữ Việt nằm sẵn trong ảnh, nên bản EN phủ lớp tối (`.baked` trong `home.css`) và viết chữ Anh đè lên; nếu đổi ảnh hoặc cỡ thẻ phải xem lại để chữ Việt không lộ ra.
+- Chưa dịch được: chữ nằm sẵn trong ảnh (slide trang chủ 1, 2, 4, ảnh đầu trang Giới thiệu, ảnh tin 4, 5, 7, 8) — cần ảnh tiếng Anh từ thiết kế. Chữ tiếng Anh do Claude dịch, chưa ai duyệt. Cỡ chữ riêng từng ô (`nth-child`) viết cho chữ Việt, chữ Anh dài/ngắn khác nên chưa tinh chỉnh từng ô.
+- Frontend 20/20 test, build thành công; đã mở cả 16 trang EN: không lỗi, không còn chữ Việt.
+
 ## 01/12/2026 (tối) — địa chỉ 615 Âu Cơ, màu VI / EN giống nhau
 
 Người dùng chốt: địa chỉ đúng là **615 Âu Cơ, Phường Tân Phú** (khung Mobile đúng, bản máy tính trên Figma ghi "736–738 Điện Biên Phủ" là cũ); **phối màu phải chung cho mọi bản**, không lấy màu riêng của khung EN.
