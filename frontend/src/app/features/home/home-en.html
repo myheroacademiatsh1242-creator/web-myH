@@ -99,9 +99,7 @@
           <path [attr.d]="p.line" stroke="#9fe3ff" />
           <circle [attr.cx]="p.end[0]" [attr.cy]="p.end[1]" r="4" fill="#5fd4ff" />
           @if (!still) {
-            <circle r="3.5" fill="#fff">
-              <animateMotion [attr.path]="p.line" dur="1.8s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" />
-            </circle>
+            <circle class="h-dot" [attr.cx]="p.end[0]" [attr.cy]="p.end[1]" r="3.5" fill="#fff" [style.translate]="dotShift(p)" />
           }
           <g class="h-pill" role="button" tabindex="0" [attr.aria-label]="p.label" (click)="criterion.set(p)" (keydown.enter)="criterion.set(p)" (keydown.space)="$event.preventDefault(); criterion.set(p)">
             <rect [attr.x]="p.x" [attr.y]="p.y" [attr.width]="p.w" height="38" rx="19" fill="#12317a" stroke="#5b9cf0" />
@@ -176,7 +174,7 @@
     </div>
     <div class="h-hotline">
       <strong>24/7 ADVISORY HOTLINE</strong>
-      <a href="tel:0964460333">096 446 0333</a>
+      <a href="tel:0703909333">070 390 9333</a>
       <p>The admissions office gives free advice on applications and scholarships.</p>
     </div>
     <figure>

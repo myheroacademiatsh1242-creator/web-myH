@@ -28,7 +28,8 @@
               "src/styles.css",
               "src/app/features/home/home.css",
               "src/app/features/about/about.css",
-              "src/app/features/pages.css"
+              "src/app/features/pages.css",
+              "src/dark.css"
             ]
           },
           "configurations": {

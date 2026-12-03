@@ -1,5 +1,5 @@
 /* Loaded globally from angular.json; every selector is scoped under app-about. */
-app-about { display: block; background: #f5fbff; }
+app-about { display: block; background: #f3f7fd; }
 app-about ul { list-style: none; }
 app-about h2 { font-size: 32px; line-height: 40px; font-weight: 700; }
 .a-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -8,7 +8,7 @@ app-about h2 { font-size: 32px; line-height: 40px; font-weight: 700; }
 .a-story { display: grid; grid-template-columns: 560px 1fr; gap: 40px; padding-block: 56px 52px; }
 .a-eyebrow { font-size: 14px; font-weight: 700; color: #1b4f9c; }
 .a-story h2 { margin: 22px 0 28px; font-size: 32px; }
-.a-story h2 ~ p { margin-bottom: 16px; line-height: 25px; color: #4a5a76; }
+.a-story h2 ~ p { margin-bottom: 16px; line-height: 25px; color: #37456a; }
 .a-story h2 ~ p:is(:nth-of-type(3), :nth-of-type(4)) { font-size: 14px; }
 .a-photos { display: grid; gap: 16px; align-content: start; padding-top: 38px; }
 .a-photos img { display: block; width: 100%; height: auto; border-radius: 14px; }
@@ -18,9 +18,9 @@ app-about h2 { font-size: 32px; line-height: 40px; font-weight: 700; }
 .a-numbers li { min-height: 186px; padding: 16px 19px 22px; border-radius: 14px; background: #fff; }
 .a-numbers strong { display: block; font-size: 36px; line-height: 48px; color: #1b4f9c; }
 .a-numbers h3 { margin-top: 6px; font-size: 15px; line-height: 22px; }
-.a-numbers p { margin-top: 8px; font-size: 14px; line-height: 21px; color: #4a5a76; }
+.a-numbers p { margin-top: 8px; font-size: 14px; line-height: 21px; color: #37456a; }
 
-.a-values { padding-block: 62px 63px; background: #f8fafc; }
+.a-values { padding-block: 62px 63px; background: #f3f7fd; }
 .a-values h2 { text-align: center; font-size: 36px; line-height: 46px; }
 .a-values ul { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 28px; }
 .a-values ul::before { content: ""; position: absolute; top: -3px; left: 1px; width: 63px; height: 3px; background: #e0a83a; }
@@ -31,8 +31,8 @@ app-about h2 { font-size: 32px; line-height: 40px; font-weight: 700; }
 .a-values h3 a:focus-visible::after { outline: 2px solid #2563d9; }
 .a-values i { display: grid; place-items: center; width: 34px; height: 42px; border-radius: 50%; }
 .a-values h3 { margin-top: -4px; text-align: center; font-size: 24px; line-height: 32px; }
-.a-values p { margin-top: 15px; font-size: 14px; line-height: 21px; color: #33415c; }
-.a-values small { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #5b6b86; }
+.a-values p { margin-top: 15px; font-size: 14px; line-height: 21px; color: #37456a; }
+.a-values small { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #37456a; }
 
 .a-numbers li:nth-child(3) :is(h3, p) { font-size: 13px; }
 .a-values li:nth-child(3) p { font-size: 13px; line-height: 20px; }

@@ -5,7 +5,7 @@ import { Count } from '../../shared/count';
 export const baseValues = [
   { link: '/tam-nhin', title: 'Tầm nhìn', color: '#12376b', bg: '#eef5fd', icon: 'M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', text: 'Hướng tới một cộng đồng học tập chủ động, cởi mở và sẵn sàng trước thay đổi.' },
   { link: '/su-menh', title: 'Sứ mệnh', color: '#e0a21c', bg: '#fff9e8', icon: 'M13 2 4 14h7l-1 8 9-12h-7z', text: 'Đồng hành để mỗi người có cơ hội xây dựng kiến thức, rèn kỹ năng và phát triển tiềm năng.' },
-  { link: '/gia-tri-cot-loi', title: 'Giá trị cốt lõi', color: '#079463', bg: '#fff', icon: 'M4 9h16v11H4zM4 14h16M8 9V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3', text: 'Chính trực trong hành động, sáng tạo trong tư duy, hợp tác và không ngừng học hỏi.' },
+  { link: '/gia-tri-cot-loi', title: 'Giá trị cốt lõi', color: '#047857', bg: '#fff', icon: 'M4 9h16v11H4zM4 14h16M8 9V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3', text: 'Chính trực trong hành động, sáng tạo trong tư duy, hợp tác và không ngừng học hỏi.' },
 ];
 
 @Component({

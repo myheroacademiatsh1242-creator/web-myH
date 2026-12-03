@@ -4,6 +4,35 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
+## 03/12/2026 (khuya) — đổi số điện thoại
+
+Người dùng chốt số công ty là **070 390 9333**. Đã thay cả ba số cũ (096 810 3333, 096 446 0333, 028 1234 5678) ở chân trang, Trang chủ, Liên hệ, Lĩnh vực, Dự án, cả VI và EN. **Chưa commit.** Số điện thoại ghi ở các mục cũ bên dưới không còn đúng.
+
+---
+
+## 03/12/2026 (tối) — việc tiếp theo: đưa cả frontend và backend lên Vercel
+
+Chưa làm gì, chờ người dùng bảo làm. Kế hoạch: một kho, hai dự án Vercel (Root Directory `frontend` và `backend`), khách chỉ dùng link frontend.
+1. `contact.controller.ts`: lưu vào Supabase thay vì file (bật RLS, khóa bí mật chỉ đặt ở Vercel, không đưa lên git vì kho công khai).
+2. Thêm giới hạn số lần gửi form.
+3. `frontend/vercel.json`: thêm rewrite `/api/:path*` sang địa chỉ backend, đặt trước rewrite hiện có.
+- Cần đối chiếu tài liệu Vercel cho NestJS. Còn mở: giữ NestJS hay thay bằng một hàm trong `frontend`; có cần email báo khi có liên hệ không.
+
+---
+
+## 03/12/2026 — chế độ tối và phối màu mới
+
+**Chưa commit.** Bản trước khi đổi phối màu: `sao-luu/truoc-doi-theme/src/`.
+- Công tắc sáng / tối cạnh nút VI / EN (`img/sun.png`, `img/moon.png`); chỉ hiện icon của chế độ đang bật. Nhớ lựa chọn trong `localStorage`.
+- Người dùng chốt phối lại màu **cả bản sáng lẫn bản tối** cho tương phản tốt, nên bản sáng **không còn khớp màu Figma** (header trắng, chữ xanh đậm trên nút cam, nền phụ #f3f7fd).
+- `frontend/src/dark.css` là file **sinh tự động**: đổi màu ở các CSS khác xong thì chạy `python tools/gen-dark.py`.
+- Đã đo tương phản chữ trên 32 trang, cả hai bản: đạt WCAG AA (không đo chữ nằm trên ảnh và chữ trong SVG).
+- Cùng ngày: sửa đuôi chữ "y" ở màn hình tải, chấm trắng và vòng sáng khu "Đánh giá hiện trạng" theo Figma, thay logo Mầm non Âu Lạc bằng ảnh gốc.
+- Còn chờ: ghi nguồn cho 2 icon (Flaticon bắt buộc nếu dùng miễn phí).
+- Link Figma prototype chặn Chrome ẩn: chạy `tools/figma-shot.js` phải thêm `--user-agent` của Chrome thường, nếu không ảnh trắng.
+
+---
+
 ## 02/12/2026 — bản tiếng Anh cho toàn bộ trang
 
 Nút VI / EN giờ chuyển được ở **mọi trang**: mỗi trang tiếng Việt có bản EN cùng đường dẫn dưới `/en` (`/en`, `/en/gioi-thieu`, `/en/du-an`, ..., 7 trang con). Bản EN là component con kế thừa bản VI (`*-en.ts` + `*-en.html`, cùng selector nên dùng chung CSS); trang con dùng `topics-en.ts`.

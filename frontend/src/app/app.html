@@ -13,6 +13,10 @@
     </nav>
     <a class="cta" [routerLink]="link('/lien-he')" fragment="form">{{ en() ? 'Contact us' : 'Liên hệ ngay' }}</a>
     <a class="lang" [routerLink]="twin()" [attr.aria-label]="en() ? 'Chuyển sang tiếng Việt' : 'Switch to English'">{{ en() ? 'EN / VI' : 'VI / EN' }}</a>
+    <button class="theme" type="button" [attr.aria-pressed]="dark()" [attr.aria-label]="en() ? 'Dark mode' : 'Chế độ tối'" (click)="toggleDark($event)">
+      <img class="sun" src="img/sun.png" width="24" height="24" alt="">
+      <img class="moon" src="img/moon.png" width="22" height="22" alt="">
+    </button>
     <button class="burger" type="button" aria-controls="menu" [attr.aria-expanded]="menu()" [attr.aria-label]="en() ? 'Menu' : 'Mở menu'" (click)="menu.set(!menu())">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path [attr.d]="menu() ? 'M6 6l12 12M18 6 6 18' : 'M3 6h18M3 12h18M3 18h18'" />
@@ -51,7 +55,7 @@
       <h3>{{ en() ? 'Contact' : 'Liên hệ' }}</h3>
       <address>
         <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 13-8 13s-8-7-8-13a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>{{ en() ? '615 Au Co, Tan Phu Ward, Ho Chi Minh City' : '615 Âu Cơ, Phường Tân Phú, TP. Hồ Chí Minh' }}</span></span>
-        <a href="tel:0968103333"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 17v3a2 2 0 0 1-2 2A19 19 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 1.700l.7 3.300a2 2 0 0 1-.6 1.900L8 10a16 16 0 0 0 6 6l1.100-1.100a2 2 0 0 1 1.900-.6l3.300.7a2 2 0 0 1 1.700 2z"/></svg>096 810 3333</a>
+        <a href="tel:0703909333"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M22 17v3a2 2 0 0 1-2 2A19 19 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 1.700l.7 3.300a2 2 0 0 1-.6 1.900L8 10a16 16 0 0 0 6 6l1.100-1.100a2 2 0 0 1 1.900-.6l3.300.7a2 2 0 0 1 1.700 2z"/></svg>070 390 9333</a>
         <a href="https://myh.vn" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 7 9 6 9-6"/></svg>myh.vn</a>
       </address>
     </div>

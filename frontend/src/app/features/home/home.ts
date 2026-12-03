@@ -94,6 +94,13 @@ export class Home {
     this.projects.filter((p) => this.category() === this.categories[0] || p.category === this.category()),
   );
 
+  // As in the design: each level moves the white dots one stop out from the hexagon to the labels.
+  protected dotShift({ line, end }: (typeof basePills)[number]) {
+    const [x, y] = line.slice(1).split(' ').map(Number); // the label end of "M834 721 863 754"
+    const t = [0.2, 0.4, 0.6, 0.85][this.level() - 1];
+    return `${(x - end[0]) * t}px ${(y - end[1]) * t}px`;
+  }
+
   constructor() {
     const slider = setInterval(() => {
       if (!this.still && !this.paused()) this.move(1);
