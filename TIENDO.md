@@ -13,8 +13,10 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 - Màn chờ: `src` của slogan đặt bằng script nên bản EN không tải `slogan.png` nữa (đã đo trên Chrome).
 - T2 người dùng chốt: **giữ** "Lục Giác", **giữ** các số đối tác (khác loại), **giữ** ngày 30/10/2026. Đoạn cụt trang Lĩnh vực: đã viết nốt câu, thẻ hiện 3 dòng, đọc đủ ở hộp thoại "Xem chi tiết". Chưa commit phần này.
 
+**T1 xong (chiều 04/12)**: biến `SUPABASE_URL`, `SUPABASE_SECRET_KEY` đã đặt ở Vercel `backend` (Production + Development), đã redeploy. `frontend/vercel.json` chuyển `/api/*` → `backend-zeta-one-63.vercel.app`. Gửi thử qua `frontend-kohl-gamma-31.vercel.app/api/contact` → 201, bảng `contacts` có dòng "TEST Claude" (xóa được). Supabase project `dqvlexxrafwvnkddovdr` (tổ chức myheroacademiatsh1242-creator). Một secret key đã bị dán vào chat: nên tạo khóa mới.
+
 **Còn lại**
-- T1 Supabase / Vercel: các bước ở mục 03/12 (khuya).
+- T1: gửi thử từ 2 mạng khác nhau, so `ip_hash`.
 - T2: Sứ mệnh, Giá trị cốt lõi khác nhau giữa Giới thiệu và trang con: chưa hỏi.
 - `frontend/src/app/features/home/home.css.orig` là bản sao cũ, chưa commit, xóa được.
 
