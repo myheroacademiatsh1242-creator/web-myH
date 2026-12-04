@@ -5,6 +5,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter, map } from 'rxjs';
 import { NavLine } from './shared/nav-line';
 import { Reveal } from './shared/reveal';
+import { ThemeToggle } from './shared/theme-toggle';
 
 // The first large picture of each page.
 const PRELOAD = [
@@ -21,36 +22,12 @@ const PRELOAD = [
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, NavLine, Reveal],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, NavLine, Reveal, ThemeToggle],
   templateUrl: './app.html',
 })
 export class App {
   /** The phone menu, opened by the three-bar button. */
   protected readonly menu = signal(false);
-  protected readonly dark = signal(localStorage.getItem('theme') === 'dark');
-  /** Switches theme; where the browser can, the new one spreads out in a circle from the button. */
-  protected toggleDark(event: Event) {
-    const html = this.html;
-    const apply = () => {
-      this.dark.update((d) => !d);
-      localStorage.setItem('theme', this.dark() ? 'dark' : 'light');
-      html.classList.toggle('dark', this.dark()); // now, so the transition snapshots the new colours
-    };
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
-    const box = (event.currentTarget as Element).getBoundingClientRect();
-    const x = box.x + box.width / 2;
-    const y = box.y + box.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    html.classList.add('theming'); // keeps the page-change animations out of this one
-    const transition = document.startViewTransition(apply);
-    transition.finished.finally(() => html.classList.remove('theming'));
-    transition.ready.then(() =>
-      html.animate(
-        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 650, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' },
-      ),
-    ).catch(() => {});
-  }
   private readonly html = inject(DOCUMENT).documentElement;
   private readonly router = inject(Router);
   private readonly url = toSignal(
@@ -72,8 +49,6 @@ export class App {
     const html = this.html;
 
     effect(() => (html.lang = this.en() ? 'en' : 'vi'));
-
-    effect(() => html.classList.toggle('dark', this.dark()));
 
     // Keep anchor targets below the sticky header.
     inject(ViewportScroller).setOffset([0, 110]);

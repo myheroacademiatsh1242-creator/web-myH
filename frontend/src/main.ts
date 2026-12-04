@@ -24,12 +24,15 @@ async function hideSplash() {
   } else {
     const timing = { duration: 950, easing: 'cubic-bezier(.7, 0, .2, 1)', fill: 'forwards' as const };
     target.style.visibility = 'hidden';
-    splash.animate({ backgroundColor: ['#eef9ff', '#eef9ff00'] }, timing);
+    // From whatever the theme painted it; the dark theme's plate behind the logo goes with it.
+    splash.animate({ backgroundColor: 'transparent' }, timing);
+    box.animate({ backgroundColor: 'transparent' }, timing);
     const move = `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})`;
     await box.animate({ transform: ['none', move] }, timing).finished;
     target.style.visibility = '';
   }
   splash.remove();
+  document.dispatchEvent(new Event('splash-gone'));
 }
 
 bootstrapApplication(App, appConfig)

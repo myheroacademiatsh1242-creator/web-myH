@@ -29,7 +29,8 @@
               "src/app/features/home/home.css",
               "src/app/features/about/about.css",
               "src/app/features/pages.css",
-              "src/dark.css"
+              "src/dark.css",
+              "src/theme-toggle.css"
             ]
           },
           "configurations": {

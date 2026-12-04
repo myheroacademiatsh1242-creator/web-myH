@@ -70,7 +70,7 @@
     <p class="pg-sub">Khẳng định vị thế hàng đầu qua bề dày dữ liệu thực tế và năng lực giải quyết bài toán quy mô lớn.</p>
     <div class="pg-grid three left">
       @for (m of metrics; track m.title) {
-        <article class="pg-card glass"><div class="pg-head split"><app-icon class="pg-icon metric" [name]="m.icon" /><i class="pg-ring" [style.--p]="m.ring"></i></div><b class="pg-big">{{ m.value }}</b><h4>{{ m.title }}</h4><p>{{ m.text }}</p></article>
+        <article class="pg-card glass"><div class="pg-head split"><app-icon class="pg-icon metric" [name]="m.icon" /><i class="pg-ring" [style.--p]="m.ring"></i></div><b class="pg-big">{{ m.value }}</b><h3 class="sub">{{ m.title }}</h3><p>{{ m.text }}</p></article>
       }
     </div>
     <div class="pg-card glass pg-banner left">

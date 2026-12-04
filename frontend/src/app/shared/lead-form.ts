@@ -27,7 +27,9 @@ export function leadForm() {
       error: (e: { status: number }) => {
         sending.set(false);
         status.set(
-          e.status === 400
+          e.status === 429
+            ? en ? 'Too many messages. Please try again in 10 minutes.' : 'Bạn gửi quá nhiều lần, thử lại sau 10 phút.'
+            : e.status === 400
             ? en ? 'Some details are not valid. Please check the fields.' : 'Thông tin chưa hợp lệ, bạn kiểm tra lại các ô.'
             : en ? 'Sending failed. Please try again later.' : 'Gửi không thành công, bạn thử lại sau.',
         );

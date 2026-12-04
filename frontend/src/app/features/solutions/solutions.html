@@ -29,7 +29,7 @@
         <article class="pg-card">
           <app-icon class="pg-icon small" [name]="m.icon" [style.color]="m.color" [style.background]="m.bg" />
           <p class="pg-module" [style.color]="m.color">MODULE 0{{ i + 1 }}</p>
-          <h4 class="large">{{ m.title }}</h4>
+          <h3 class="sub large">{{ m.title }}</h3>
           <p>{{ m.text }}</p>
           <div class="pg-row split"><strong>{{ m.note }}</strong><button type="button" class="link" [style.color]="m.color" (click)="detail.set(i)">Chi tiết →</button></div>
         </article>
@@ -53,11 +53,13 @@
     <ol class="pg-grid four left">
       @for (s of steps; track s.title; let i = $index) {
         <li class="pg-step">
-          <b>0{{ i + 1 }}</b>
-          <i [style.background]="s.color">
-            <svg width="24" height="24" viewBox="0 0 24 24" [attr.fill]="s.glyph ?? '#fff'" aria-hidden="true"><path [attr.d]="s.icon" /></svg>
-          </i>
-          <h4>{{ s.title }}</h4><p>{{ s.text }}</p>
+          <div class="pg-head split">
+            <b>0{{ i + 1 }}</b>
+            <i [style.color]="s.color">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path [attr.d]="s.icon" /></svg>
+            </i>
+          </div>
+          <h3 class="sub">{{ s.title }}</h3><p>{{ s.text }}</p>
           <strong [style.color]="s.color">{{ s.time }}</strong>
         </li>
       }

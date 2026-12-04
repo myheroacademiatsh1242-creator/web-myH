@@ -1,7 +1,7 @@
 <!-- Any link in the header closes the phone menu. -->
 <header (click)="$any($event.target).closest('a') && menu.set(false)" (keydown.escape)="menu.set(false)">
   <div class="bar" [class.open]="menu()">
-    <a [routerLink]="link('/')"><img src="img/logo.png" width="608" height="264" alt="MYH Academy"></a>
+    <a [routerLink]="link('/')"><img [src]="en() ? 'img/logo-en.png' : 'img/logo.png'" width="608" height="264" alt="MYH Academy"></a>
     <nav id="menu" [attr.aria-label]="en() ? 'Main' : 'Chính'" [attr.lang]="en() ? 'en' : null" appNavLine>
       <a [routerLink]="link('/')" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">{{ en() ? 'Home' : 'Trang chủ' }}</a>
       <a [routerLink]="link('/gioi-thieu')" routerLinkActive ariaCurrentWhenActive="page">{{ en() ? 'About' : 'Giới thiệu' }}</a>
@@ -13,10 +13,7 @@
     </nav>
     <a class="cta" [routerLink]="link('/lien-he')" fragment="form">{{ en() ? 'Contact us' : 'Liên hệ ngay' }}</a>
     <a class="lang" [routerLink]="twin()" [attr.aria-label]="en() ? 'Chuyển sang tiếng Việt' : 'Switch to English'">{{ en() ? 'EN / VI' : 'VI / EN' }}</a>
-    <button class="theme" type="button" [attr.aria-pressed]="dark()" [attr.aria-label]="en() ? 'Dark mode' : 'Chế độ tối'" (click)="toggleDark($event)">
-      <img class="sun" src="img/sun.png" width="24" height="24" alt="">
-      <img class="moon" src="img/moon.png" width="22" height="22" alt="">
-    </button>
+    <app-theme-toggle [en]="en()" />
     <button class="burger" type="button" aria-controls="menu" [attr.aria-expanded]="menu()" [attr.aria-label]="en() ? 'Menu' : 'Mở menu'" (click)="menu.set(!menu())">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path [attr.d]="menu() ? 'M6 6l12 12M18 6 6 18' : 'M3 6h18M3 12h18M3 18h18'" />
@@ -43,7 +40,7 @@
   </svg>
   <div class="wrap card">
     <div>
-      <img class="logo" loading="lazy" decoding="async" width="240" height="100" src="img/logo-footer.png" [alt]="en() ? 'MYH Academy - Technology education, guiding the future' : 'MYH Academy - Giáo dục công nghệ, dẫn lối tương lai'">
+      <img class="logo" loading="lazy" decoding="async" width="240" height="100" [src]="en() ? 'img/logo-footer-en.png' : 'img/logo-footer.png'" [alt]="en() ? 'MYH Academy - Technology education, guiding the future' : 'MYH Academy - Giáo dục công nghệ, dẫn lối tương lai'">
       <div class="social">
         <a aria-label="Facebook" style="background:#1853b0"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.900v-8.400H7.100V12h3V9.400c0-3 1.800-4.700 4.500-4.700 1.300 0 2.700.2 2.700.2v3h-1.500c-1.500 0-2 .9-2 1.900V12h3.300l-.5 3.500h-2.800v8.400A12 12 0 0 0 24 12z"/></svg></a>
         <a aria-label="TikTok" style="background:#0b0b10"><svg width="18" height="18" viewBox="0 0 448 512" fill="#fff" aria-hidden="true"><path d="M448 210a210 210 0 0 1-123-39v179a163 163 0 1 1-140-161v90a75 75 0 1 0 52 71V0h88a121 121 0 0 0 123 121z"/></svg></a>

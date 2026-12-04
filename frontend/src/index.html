@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <title>MYH Academy</title>
   <base href="/">
+  <!-- Before anything is drawn: the remembered theme, so a dark page never starts light. -->
+  <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=myh">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/splash/mark.png">
   <link rel="preload" as="image" href="img/splash/name.png">
-  <link rel="preload" as="image" href="img/splash/slogan.png">
   <style>
     /* Loading screen: written here so it shows before the app has downloaded. main.ts removes it. */
     #splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #eef9ff;
@@ -26,6 +27,10 @@
     @keyframes splash-name { from { opacity: 0; translate: -6% 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; translate: 0 0; clip-path: inset(0 0 0 0); } }
     @keyframes splash-slogan { from { opacity: 0; translate: 0 8%; } to { opacity: 1; translate: 0 0; } }
     @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+    /* Dark theme: a dark screen, with a light plate behind the dark blue logo. */
+    html.dark { color-scheme: dark; background: #0a1022; }
+    html.dark #splash { background: #0a1022; }
+    html.dark #splash div { background: #eef6ff; border-radius: 24px; }
     @media (prefers-reduced-motion: reduce) { #splash img { opacity: 1; animation: none; } }
   </style>
 </head>
@@ -34,9 +39,15 @@
     <div>
       <img class="mark" src="img/splash/mark.png" alt="">
       <img class="name" src="img/splash/name.png" alt="">
-      <img class="slogan" src="img/splash/slogan.png" alt="">
+      <img class="slogan" alt="">
     </div>
   </div>
+  <script>{
+    // The slogan's src is set here, not in the tag, so English pages do not download the Vietnamese one too.
+    const splash = document.getElementById('splash'), en = /^\/en(\/|$)/.test(location.pathname);
+    splash.querySelector('.slogan').src = en ? 'img/splash/slogan-en.png' : 'img/splash/slogan.png';
+    if (en) splash.setAttribute('aria-label', 'Loading MYH Academy');
+  }</script>
   <noscript><style>#splash { display: none; }</style></noscript>
   <app-root></app-root>
 </body>

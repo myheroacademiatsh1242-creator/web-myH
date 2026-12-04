@@ -38,7 +38,12 @@ export class Orbit {
 
   protected value(i: number) {
     const s = this.stats[i];
-    return (s.to * this.shown(i)).toFixed(s.digits) + s.suffix;
+    return this.format((s.to * this.shown(i)).toFixed(s.digits)) + s.suffix;
+  }
+
+  // Vietnamese writes decimals with a comma.
+  protected format(n: string | number) {
+    return this.en() ? String(n) : String(n).replace('.', ',');
   }
 
 

@@ -47,7 +47,7 @@ app-projects .pg-sec.soft { background: #f3f7fd; }
 .pg-card { display: flex; flex-direction: column; padding: 20px 16px 16px; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px #1b4b900d; }
 .pg-card > p { margin-top: 12px; color: #37456a; }
 .pg-card h3 { margin-top: 16px; font-size: 30px; line-height: 45px; }
-.pg-card h4, .pg-step h4 { margin-top: 10px; font-size: 24px; line-height: 36px; }
+.pg-card h3.sub, .pg-step h3.sub { margin-top: 10px; font-size: 24px; line-height: 36px; }
 .pg-card.glass { color: #fff; background: #1c2f55; }
 .pg-sec.navy .pg-card.pg-audience { background: #183c72; }
 .pg-sec.night .pg-card.glass { background: #10244b; }
@@ -69,8 +69,8 @@ app-projects .pg-sec.soft { background: #f3f7fd; }
 .pg-dots li::before { content: "●"; display: block; font-size: 12px; color: #fbb11c; }
 .pg-dots strong { display: block; margin-block: 4px 8px; }
 .pg-big { font-size: 44px; line-height: 60px; }
-.pg-card.glass h4 { margin-block: 8px 0; font-size: 16px; color: #ffd166; }
-.pg-card.glass > .pg-big + h4 + p { font-size: 14px; line-height: 21px; }
+.pg-card.glass h3.sub { margin-block: 8px 0; font-size: 16px; color: #ffd166; }
+.pg-card.glass > .pg-big + h3.sub + p { font-size: 14px; line-height: 21px; }
 .pg-banner { display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; margin-top: 24px; padding: 24px 20px; }
 .pg-banner i { display: grid; place-items: center; height: 48px; border-radius: 12px; background: #fdb21d; color: #0b1b3f; font-style: normal; font-weight: 700; font-size: 14px; }
 .pg-banner p { margin-top: 6px; font-size: 14px; color: #c9d6ee; }
@@ -95,8 +95,8 @@ app-projects .pg-sec.soft { background: #f3f7fd; }
 .pg-api h3 { margin-top: 10px; }
 .pg-step { display: flex; flex-direction: column; padding: 24px 16px 20px; border-radius: 16px; background: #f3f7fd; }
 .pg-step b { font-size: 44px; line-height: 56px; }
-.pg-step i { display: grid; place-items: center; width: 48px; height: 48px; margin-top: 12px; border-radius: 12px; box-shadow: 0 4px 10px #0f1b3a26; }
-.pg-step h4 { min-height: 76px; }
+.pg-step i { display: grid; place-items: center; }
+.pg-step h3.sub { min-height: 76px; }
 .pg-step p { color: #37456a; margin-bottom: 16px; }
 .pg-step strong { margin-top: auto; font-size: 14px; }
 .pg-step strong::before { content: "◷" / ""; margin-right: 6px; }
@@ -119,7 +119,7 @@ app-projects .pg-sec.soft { background: #f3f7fd; }
 .pg-signup aside li { counter-increment: step; position: relative; margin-top: 16px; padding-left: 40px; }
 .pg-signup aside li::before { content: counter(step); position: absolute; left: 0; top: 4px; width: 14px; text-align: center; color: #fbb11c; font-weight: 700; font-size: 12px; }
 .pg-signup aside li small { display: block; margin-top: 6px; font-size: 14px; color: #c3d2f2; }
-.pg-file { display: grid; gap: 8px; margin-top: 20px; padding: 24px 16px; border-radius: 14px; background: #ffffff12; font-size: 14px; }
+.pg-file { display: grid; overflow-wrap: anywhere; gap: 8px; margin-top: 20px; padding: 24px 16px; border-radius: 14px; background: #ffffff12; font-size: 14px; }
 .pg-file span, .pg-file small { color: #b8c6e0; font-size: 14px; }
 .pg-form h2 { font-size: 32px !important; line-height: 45px !important; }
 .pg-form > p:not(.status) { margin-top: 10px; color: #37456a; }
@@ -135,12 +135,12 @@ app-projects .pg-sec.soft { background: #f3f7fd; }
 .pg-form .check input { width: 18px; height: 18px; margin: 0; padding: 0; accent-color: #fdb21d; }
 .pg-form.blue .check input { accent-color: #2563d9; }
 .pg-form .check.plain { background: none; padding-inline: 0; color: #37456a; }
-.pg-form button { width: 100%; height: 56px; margin-top: 16px; border: 0; border-radius: 12px; background: linear-gradient(90deg, #fdb21d, #ffa95a); color: #0b1b3f; font: 700 16px Montserrat, sans-serif; cursor: pointer; }
+.pg-form button { width: 100%; height: 56px; margin-top: 16px; border: 0; border-radius: 12px; background: linear-gradient(90deg, #fdb21d, #ffa95a); color: #0b1b3f; font: 700 16px "Be Vietnam Pro", sans-serif; cursor: pointer; }
 .pg-form.blue button { background: linear-gradient(90deg, #1f55c0, #05699f); color: #fff; }
 .pg-form button:disabled { opacity: .6; cursor: wait; }
 
 .pg-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 24px; }
-.pg-tabs button { min-height: 64px; padding: 8px; border: 0; border-radius: 14px; background: #fff; color: #16356b; font: 700 16px Montserrat, sans-serif; cursor: pointer; box-shadow: 0 1px 4px #1b4b9014; }
+.pg-tabs button { min-height: 64px; padding: 8px; border: 0; border-radius: 14px; background: #fff; color: #16356b; font: 700 16px "Be Vietnam Pro", sans-serif; cursor: pointer; box-shadow: 0 1px 4px #1b4b9014; }
 .pg-tabs button[aria-pressed="true"] { background: #2560d6; color: #fff; }
 .pg-tabs.outline { gap: 29px; margin-top: 0; }
 .pg-tabs.outline button { min-height: 50px; border: 1px solid #d6e0f2; font-weight: 400; box-shadow: none; }
@@ -208,7 +208,7 @@ app-projects .pg-sec.soft { background: #f3f7fd; }
 .pg-chips { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
 .pg-chips li { display: grid; place-items: center; min-width: 38px; height: 32px; border-radius: 16px; background: #1f3d6e; font-size: 12px; font-weight: 700; }
 .pg-chips li:nth-child(2) { background: #2560d6; }
-.pg-chips li:nth-child(3) { background: #fbb11c; }
+.pg-chips li:nth-child(3) { background: #fbb11c; color: #0b1b3f; }
 .pg-hero .pg-badge::before, .pg-lab .pg-badge::before { content: "●" / ""; margin-right: 8px; }
 
 .pg-title.light h1 { font-weight: 400; }
@@ -221,12 +221,12 @@ app-events { background: #f3f7fd; }
 .pg-event-grid article:nth-child(-n + 2) img { aspect-ratio: 546 / 253; }
 .pg-event-grid h2 { margin: 18px 20px 0; font-size: 19px; line-height: 23px; font-weight: 700; color: #0b1b3f; }
 .pg-event-grid time { display: block; margin: 8px 20px 0; font-size: 14px; color: #1a4fbd; }
-.pg-event-grid p { margin: 8px 20px 20px; font-size: 14px; line-height: 17px; color: #37456a; }
+.pg-event-grid p { margin: 8px 20px 20px; font-size: 14px; line-height: 19px; color: #37456a; }
 .pg-event-grid .none { grid-column: 1 / -1; margin: 0; }
 
 /* White "02 / Sáng tạo" card: its tag has no pill. */
 .pg-head > .pg-tag.plain { background: none; color: #0b1b3f; }
-.pg-partner h4, .pg-article h3 { white-space: pre-line; }
+.pg-partner h3.sub, .pg-article h3 { white-space: pre-line; }
 
 /* Desktop only: the design shrinks these texts one by one so they fit their boxes. */
 @media (min-width: 761px) {
@@ -236,7 +236,7 @@ app-events { background: #f3f7fd; }
   app-fields:not([lang]) .pg-project:first-child h3 { font-size: 22px; line-height: 33px; }
   app-fields:not([lang]) .pg-project:first-child > strong { font-size: 13px; }
   app-fields:not([lang]) .pg-cta h2 { font-size: 38px; }
-  app-solutions .pg-grid.two > :first-child h4 { font-size: 21px; }
+  app-solutions .pg-grid.two > :first-child h3.sub { font-size: 21px; }
   app-solutions .pg-step:nth-child(3) p { font-size: 13px; }
   app-solutions .pg-audience:is(:nth-child(1), :nth-child(2)) li:first-child,
   app-solutions .pg-audience:nth-child(3) li:nth-child(n + 2),
@@ -329,4 +329,6 @@ app-topic ol { list-style: none; }
   .pg-form h2 { font-size: 24px !important; line-height: 34px !important; }
   .pg-stats dt { font-size: 24px; }
   .pg-trio { gap: 8px; }
+  .pg-trio li { padding-inline: 4px; }
+  .pg-trio b { font-size: 26px; }
 }

@@ -2,8 +2,13 @@
 app-about { display: block; background: #f3f7fd; }
 app-about ul { list-style: none; }
 app-about h2 { font-size: 32px; line-height: 40px; font-weight: 700; }
-.a-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.a-banner { position: relative; }
 .a-hero { display: block; width: 100%; height: auto; }
+/* The text sits where the design had it; the shade keeps it readable on the photo. */
+.a-banner > div { position: absolute; inset: auto 0 0; padding: 90px 16px 36px max(16px, 11.1%); color: #fff; background: linear-gradient(transparent, #071236b3 40%, #071236d9); text-shadow: 0 1px 8px #000a; }
+.a-banner .crumb { margin: 0; }
+.a-banner h1 { margin-top: 8px; font-size: clamp(28px, 3.1vw, 44px); line-height: 1.3; }
+.a-banner p { margin-top: 6px; }
 
 .a-story { display: grid; grid-template-columns: 560px 1fr; gap: 40px; padding-block: 56px 52px; }
 .a-eyebrow { font-size: 14px; font-weight: 700; color: #1b4f9c; }
@@ -43,8 +48,8 @@ app-about h2 { font-size: 32px; line-height: 40px; font-weight: 700; }
   .a-values ul { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  /* Keeps the baked headline readable on phones. */
-  .a-hero { height: 240px; object-fit: cover; object-position: 8% center; }
+  .a-hero { height: 260px; object-fit: cover; object-position: 8% center; }
+  .a-banner > div { padding-left: 16px; padding-bottom: 18px; }
   .a-numbers ul { grid-template-columns: 1fr; }
   app-about .a-values h2 { font-size: 26px; line-height: 34px; }
 }

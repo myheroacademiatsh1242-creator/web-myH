@@ -32,7 +32,7 @@
       @for (p of shown(); track p.code) {
         <article class="pg-card pg-partner" [attr.data-code]="p.code">
           <header><b [style.color]="p.color" [style.background]="p.bg">{{ p.code }}</b><span [style.color]="p.color" [style.background]="p.bg">{{ p.tag }}</span></header>
-          <h4>{{ p.name }}</h4>
+          <h3 class="sub">{{ p.name }}</h3>
           <small>{{ p.role }}</small>
           <p>{{ p.text }}</p>
           <div class="pg-row split"><strong>{{ p.program }}</strong><button type="button" class="link" (click)="partner.set(p)">Details →</button></div>

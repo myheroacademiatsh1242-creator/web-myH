@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>myH: 3 phương án nút sáng / tối</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1360px; padding: 48px; font: 400 14px/22px "Be Vietnam Pro", sans-serif; background: #e9edf5; color: #0b1b3f; }
+h1 { font-size: 28px; line-height: 36px; }
+h2 { font-size: 19px; }
+header p, .head p { color: #46557a; }
+section { margin-top: 32px; }
+.head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 12px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 16px; overflow: hidden; }
+.side { padding: 20px 28px 22px; background: #fff; }
+.side.night { background: #0d1530; color: #cbd6f2; }
+.big { display: flex; justify-content: center; align-items: center; height: 148px; }
+.big .sw { zoom: 3; }
+.states { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+figure { display: grid; justify-items: center; gap: 8px; width: 100px; font-size: 12px; line-height: 16px; text-align: center; }
+figure .box { display: grid; place-items: center; width: 100px; height: 60px; }
+figure .box .sw { zoom: 1.4; }
+figure .box.real .sw { zoom: 1; }
+
+/* Shared: a real button, the state is aria-pressed (true = dark). */
+.sw { position: relative; display: block; flex: none; width: 72px; height: 36px; border: 0; background: none; cursor: pointer; --t: .42s cubic-bezier(.3, .7, .15, 1); }
+.sw:focus { outline: none; }
+.sw:focus-visible, .sw.focus { outline: 2px solid #2563d9; outline-offset: 3px; }
+.night .sw:focus-visible, .night .sw.focus { outline-color: #93bbff; }
+
+/* A. Eclipse: the thumb's disc is the sun; a second disc slides over it and leaves the moon. */
+.a { border-radius: 18px; background: #e4eaf6; box-shadow: inset 0 0 0 1px #c3cee6, inset 0 2px 3px #0b1b3f1f; transition: background var(--t), box-shadow var(--t); }
+.a .th { position: absolute; top: 3px; left: 3px; width: 30px; height: 30px; border-radius: 15px; background: #fff; box-shadow: 0 1px 1px #0b1b3f2e, 0 3px 6px -1px #0b1b3f3d; transition: translate var(--t), width .18s, background var(--t); }
+.a .disc { position: absolute; top: 8px; right: 8px; width: 14px; height: 14px; border-radius: 50%; background: #e89400; overflow: hidden; transition: background var(--t); }
+.a .disc::after { content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%; background: #fff; translate: 14px -14px; transition: translate var(--t), background var(--t); }
+.a[aria-pressed="true"] { background: #070d20; box-shadow: inset 0 0 0 1px #34457a, inset 0 2px 3px #0007; }
+.a[aria-pressed="true"] .th { translate: 36px 0; background: #25366a; box-shadow: inset 0 1px 0 #ffffff24, 0 3px 6px -1px #000a; }
+.a[aria-pressed="true"] .disc { background: #f1f5ff; }
+.a[aria-pressed="true"] .disc::after { translate: 5px -4px; background: #25366a; }
+.a:is(:hover, .hover):not(.press) .disc { scale: 1.12; }
+.a:is(:active, .press) .th { width: 34px; }
+.a[aria-pressed="true"]:is(:active, .press) .th { translate: 32px 0; }
+
+/* B. Key: a keycap slides in a recessed slot; the free side shows what you would switch to. */
+.b { border-radius: 10px; background: #dde4f2; box-shadow: inset 0 0 0 1px #bfcae2, inset 0 2px 4px #0b1b3f26; transition: background var(--t), box-shadow var(--t); }
+.b svg { position: absolute; top: 10px; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.b .sun { left: 11px; } .b .moon { right: 11px; }
+.b .th { position: absolute; top: 3px; left: 3px; width: 32px; height: 28px; border-radius: 7px; background: #fff; box-shadow: 0 2px 0 #a9b7d6, 0 4px 6px -2px #0b1b3f40, inset 0 1px 0 #fff; transition: translate var(--t), box-shadow .15s, background var(--t); }
+.b .sun, .b .moon { z-index: 1; color: #0b1b3f; transition: color var(--t), translate var(--t); }
+.b .moon { color: #6b7899; }
+.b[aria-pressed="true"] { background: #070d20; box-shadow: inset 0 0 0 1px #34457a, inset 0 2px 4px #0008; }
+.b[aria-pressed="true"] .th { translate: 34px 0; background: #2a3b70; box-shadow: 0 2px 0 #131d40, 0 4px 6px -2px #000c, inset 0 1px 0 #ffffff2b; }
+.b[aria-pressed="true"] .sun { color: #8292bd; }
+.b[aria-pressed="true"] .moon { color: #fbb11c; }
+.b:is(:active, .press) .th { translate: 0 2px; box-shadow: 0 0 0 #a9b7d6, inset 0 1px 2px #0b1b3f1f; }
+.b[aria-pressed="true"]:is(:active, .press) .th { translate: 34px 2px; box-shadow: inset 0 1px 2px #0006; }
+.b:is(:active, .press)[aria-pressed="false"] .sun, .b[aria-pressed="true"]:is(:active, .press) .moon { translate: 0 2px; }
+.b:is(:hover, .hover)[aria-pressed="false"] .moon { color: #0b1b3f; }
+.b:is(:hover, .hover)[aria-pressed="true"] .sun { color: #f1f5ff; }
+
+/* C. Hexagon: myH's own shape, as slot and thumb. */
+.c { width: 76px; border-radius: 8px; }
+.c svg { display: block; width: 76px; height: 36px; overflow: visible; stroke-linejoin: round; }
+.c .slot { fill: #e4eaf6; stroke: #b9c6e3; stroke-width: 1; transition: fill var(--t), stroke var(--t); }
+.c .th { transition: translate var(--t); }
+.c .cap { fill: #0b1b3f; filter: drop-shadow(0 2px 2px #0b1b3f4d); transition: fill var(--t); }
+.c .lip { fill: none; stroke: #ffffff3d; stroke-width: 1; }
+.c .glyph { transform-box: fill-box; transform-origin: center; transition: scale var(--t); }
+.c .core { fill: #fbb11c; transition: fill var(--t); }
+.c .bite { fill: #0b1b3f; translate: 13px -11px; transition: translate var(--t), fill var(--t); }
+.c[aria-pressed="true"] .slot { fill: #070d20; stroke: #3a4b80; }
+.c[aria-pressed="true"] .th { translate: 36px 0; }
+.c[aria-pressed="true"] .cap { fill: #fbb11c; filter: drop-shadow(0 2px 2px #000b); }
+.c[aria-pressed="true"] .core { fill: #0b1b3f; }
+.c[aria-pressed="true"] .glyph { scale: 1.15; }
+.c[aria-pressed="true"] .bite { fill: #fbb11c; translate: 5px -3.5px; }
+.c:is(:hover, .hover):not(.press) .glyph { scale: 1.18; }
+.c[aria-pressed="true"]:is(:hover, .hover):not(.press) .glyph { scale: 1.28; }
+.c:is(:active, .press) .th { translate: 3px 0; }
+.c[aria-pressed="true"]:is(:active, .press) .th { translate: 33px 0; }
+
+@media (prefers-reduced-motion: reduce) { .sw, .sw * { transition: none !important; } }
+</style>
+
+<header>
+  <h1>Nút chuyển sáng / tối cho myH</h1>
+  <p>Ba phương án, mỗi phương án là một component duy nhất ở hai trạng thái. Nền hai bên là màu header thật của web. Bấm vào nút lớn để xem chuyển động.</p>
+</header>
+<main></main>
+
+<template id="a"><button class="sw a" type="button"><span class="th"><span class="disc"></span></span></button></template>
+<template id="b"><button class="sw b" type="button"><span class="th"></span>
+  <svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.600M8 13.400V15M1 8h1.600M13.400 8H15M3 3l1.100 1.100M11.900 11.900 13 13M13 3l-1.100 1.100M4.100 11.900 3 13"/></svg>
+  <svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.500 9.800A5.800 5.800 0 0 1 6.200 2.500a5.800 5.800 0 1 0 7.300 7.300z"/></svg></button></template>
+<template id="c"><button class="sw c" type="button"><svg viewBox="0 0 76 36" aria-hidden="true">
+  <path class="slot" d="M13 .500H63Q65 .500 66 2.200L75 16.200Q76 18 75 19.800L66 33.800Q65 35.500 63 35.500H13Q11 35.500 10 33.800L1 19.800Q0 18 1 16.200L10 2.200Q11 .500 13 .500Z"/>
+  <g class="th">
+    <path class="cap" d="M13 4H27Q28.500 4 29.300 5.300L36 16.700Q36.800 18 36 19.300L29.300 30.700Q28.500 32 27 32H13Q11.500 32 10.700 30.700L4 19.300Q3.200 18 4 16.700L10.700 5.300Q11.500 4 13 4Z"/>
+    <path class="lip" d="M5 17.300 11.500 6Q12 5 13.200 5H26.800Q28 5 28.500 6L35 17.300"/>
+    <clipPath id="CLIP"><path d="M16.500 11h7l3.500 7-3.500 7h-7L13 18z"/></clipPath>
+    <g class="glyph"><path class="core" d="M16.500 11h7l3.500 7-3.500 7h-7L13 18z"/>
+    <g clip-path="url(#CLIP)"><path class="bite" d="M16.500 11h7l3.500 7-3.500 7h-7L13 18z"/></g></g>
+  </g></svg></button></template>
+
+<script>
+const concepts = [
+  ['a', 'A. Nhật thực', 'Viên tròn trên thumb là mặt trời. Khi gạt sang, một đĩa khác trượt vào che một phần, còn lại là trăng khuyết.'],
+  ['b', 'B. Phím gạt', 'Phím nổi trượt trong rãnh chìm, bo góc theo nút VI / EN. Bên còn trống cho thấy chế độ sẽ chuyển sang.'],
+  ['c', 'C. Lục giác', 'Rãnh và thumb là lục giác của myH. Lõi hổ phách là ngày; khi sang đêm hai màu đổi chỗ và lõi bị khuyết.'],
+];
+let n = 0;
+const make = (id, dark, state) => {
+  const el = document.getElementById(id).content.firstElementChild.cloneNode(true);
+  el.innerHTML = el.innerHTML.replaceAll('CLIP', 'clip' + ++n);
+  el.setAttribute('aria-pressed', dark);
+  el.setAttribute('aria-label', 'Chế độ tối');
+  if (state) el.classList.add(state);
+  return el;
+};
+for (const [id, name, idea] of concepts) {
+  const section = document.createElement('section');
+  section.id = 'concept-' + id;
+  section.innerHTML = `<div class="head"><h2>${name}</h2><p>${idea}</p></div><div class="row"></div>`;
+  for (const dark of [false, true]) {
+    const side = document.createElement('div');
+    side.className = 'side' + (dark ? ' night' : '');
+    side.innerHTML = '<div class="big"></div><div class="states"></div>';
+    const big = make(id, dark);
+    big.onclick = () => big.setAttribute('aria-pressed', big.getAttribute('aria-pressed') !== 'true');
+    side.firstChild.append(big);
+    for (const [label, state, real] of [[dark ? 'Tối: thumb bên phải' : 'Sáng: thumb bên trái', ''], ['Rê chuột', 'hover'], ['Nhấn giữ', 'press'], ['Chọn bằng bàn phím', 'focus'], ['Cỡ thật', '', true]]) {
+      const figure = document.createElement('figure');
+      figure.innerHTML = `<div class="box${real ? ' real' : ''}"></div><figcaption>${label}</figcaption>`;
+      figure.firstChild.append(make(id, dark, state));
+      side.lastChild.append(figure);
+    }
+    section.lastChild.append(side);
+  }
+  document.querySelector('main').append(section);
+}
+</script>
+</html>

@@ -1,5 +1,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font: 400 16px/24px Montserrat, sans-serif; color: #0b1b3f; background: #fff; }
+body { font: 400 16px/24px "Be Vietnam Pro", sans-serif; color: #0b1b3f; background: #fff; }
+h1, h2, h3 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
 a { color: inherit; text-decoration: none; }
 svg { display: block; flex: none; }
 .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
@@ -17,9 +19,9 @@ header nav::after { content: ""; position: absolute; left: 0; bottom: 2px; width
 header nav.line-ready::after { transition: translate .45s cubic-bezier(.22, 1, .36, 1), width .45s cubic-bezier(.22, 1, .36, 1); }
 .cta { margin-left: auto; width: 157px; height: 44px; border-radius: 22px; display: grid; place-items: center; color: #0b1b3f; font-weight: 700; white-space: nowrap;
        background: linear-gradient(#ffab2e, #ff8a14); position: relative; isolation: isolate; overflow: hidden; }
-.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fbbd2c; opacity: 0; animation: glow 2s ease-in-out infinite alternate; }
+.cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fbbd2c; opacity: 0; animation: glow 2s ease-in-out 2 alternate; }  /* glows once and fades: 4s, under the 5s WCAG 2.2.2 limit */
 @keyframes glow { to { opacity: .9; } }
-.lang { display: grid; place-items: center; margin-left: 16px; width: 86px; height: 36px; border: 0; border-radius: 8px; color: #0b1b3f; font: 700 14px Montserrat, sans-serif; background: linear-gradient(#ffab2e, #ff8a14); cursor: pointer; }
+.lang { display: grid; place-items: center; margin-left: 16px; width: 86px; height: 36px; border: 0; border-radius: 8px; color: #0b1b3f; font: 700 14px "Be Vietnam Pro", sans-serif; background: linear-gradient(#ffab2e, #ff8a14); cursor: pointer; }
 
 app-contact { display: block; background: #f3f7fd; }
 .hero { height: 288px; padding-top: 56px; background: #16469b; color: #fff; }
@@ -46,7 +48,7 @@ label.strong, label.strong b { font-weight: 700; }
 input, textarea { display: block; width: 100%; height: 48px; padding: 0 16px; border: 1px solid #b4c2dc; border-radius: 8px; font: inherit; color: #0b1b3f; }
 textarea { height: 66px; padding-block: 20px 0; resize: vertical; }
 ::placeholder { color: #4d5b79; opacity: 1; }
-.send { display: flex; align-items: center; justify-content: center; gap: 12px; width: 192px; height: 52px; margin-top: 16px; border: 0; border-radius: 8px; background: #fdb21d; color: #0b1b3f; font: 500 16px Montserrat, sans-serif; cursor: pointer; }
+.send { display: flex; align-items: center; justify-content: center; gap: 12px; width: 192px; height: 52px; margin-top: 16px; border: 0; border-radius: 8px; background: #fdb21d; color: #0b1b3f; font: 500 16px "Be Vietnam Pro", sans-serif; cursor: pointer; }
 .send:hover { filter: brightness(1.06); }
 .status { display: block; font-size: 14px; color: #b3261e; }
 .status:not(:empty) { margin-top: 12px; }
@@ -79,21 +81,6 @@ address a:hover { text-decoration: underline; }
 .legal span:first-child { margin-left: 129px; }
 
 .burger { display: none; }
-/* One capsule, sun and moon: the colour of the mode in use floods all of it, from its own side. */
-.theme { flex: none; position: relative; display: grid; grid-template-columns: 1fr 1fr; place-items: center; margin-left: 10px; width: 92px; height: 36px; padding: 2px; border: 0; border-radius: 18px; background: #ffe7ac; overflow: hidden; cursor: pointer; transition: box-shadow .25s, scale .2s; }
-.theme::before { content: ""; position: absolute; inset: 0; background: #2c4278; clip-path: circle(0 at 75% 50%); transition: clip-path .55s ease-in-out; }
-:where(html.dark) .theme::before { clip-path: circle(100% at 75% 50%); }
-.theme img { position: relative; transition: rotate .55s cubic-bezier(.34, 1.56, .64, 1), scale .3s, opacity .3s, filter .3s; }
-:where(html:not(.dark)) .theme .moon, :where(html.dark) .theme .sun { opacity: 0; scale: .2; rotate: -120deg; }
-:where(html.dark) .theme .moon { rotate: -15deg; }
-.theme:hover { box-shadow: 0 0 0 3px #fbb11c66; }
-.theme:active { scale: .94; }
-@media (prefers-reduced-motion: no-preference) {
-  :where(html:not(.dark)) .theme:hover .sun { rotate: 90deg; }
-  :where(html.dark) .theme:hover .moon { animation: theme-swing .9s ease-in-out infinite alternate; }
-}
-@media (prefers-reduced-motion: reduce) { .theme, .theme::before, .theme img { transition: none; } }
-@keyframes theme-swing { from { rotate: -14deg; } to { rotate: 14deg; } }
 
 @media (max-width: 1399px) {
   .bar { padding: 0 16px; }
@@ -116,8 +103,6 @@ address a:hover { text-decoration: underline; }
   .bar > a:first-child img { width: 88px; margin: 0; }
   .cta { width: auto; height: 42px; padding: 0 14px; font-size: 14px; }
   .lang { margin: 0; width: 46px; font-size: 12px; }
-  .theme { margin: 0; width: 64px; height: 30px; }
-  .theme img { width: 19px; height: 19px; }
   .burger { display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; color: #0b1b3f; cursor: pointer; }
   header nav { display: none; order: 1; width: 100%; margin: 0; padding: 4px 0 0; flex-direction: column; gap: 0; font-size: 15px; }
   header .bar.open nav { display: flex; }
@@ -143,15 +128,13 @@ address a:hover { text-decoration: underline; }
   .bar > a:first-child img { width: 72px; }
   .cta { padding: 0 9px; font-size: 12.5px; }
   .lang { width: 42px; }
-  .theme { width: 54px; height: 28px; }
-  .theme img { width: 17px; height: 17px; }
   .burger { width: 32px; }
 }
 @media (max-width: 340px) {
   .bar { gap: 4px; padding-inline: 6px; }
   .bar > a:first-child img { width: 56px; }
   .cta { padding: 0 6px; font-size: 12px; }
-  .lang { width: 40px; font-size: 10.5px; white-space: nowrap; }
+  .lang { width: 44px; font-size: 10px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cta::before { animation: none; }
@@ -189,13 +172,13 @@ dialog.modal[open] { animation: modal-in .25s cubic-bezier(.22, 1, .36, 1); }
 .modal .program { margin-top: 12px; font-size: 18px; font-weight: 600; color: #1a4fbd; }
 .modal > strong { display: block; margin-top: 10px; font-size: 15px; }
 .modal .tag { color: #0b1b3f; }
-.modal .close { margin-top: 18px; padding: 10px 16px; border: 0; border-radius: 8px; background: #10244b; color: #fff; font: 700 15px Montserrat, sans-serif; cursor: pointer; }
+.modal .close { margin-top: 18px; padding: 10px 16px; border: 0; border-radius: 8px; background: #10244b; color: #fff; font: 700 15px "Be Vietnam Pro", sans-serif; cursor: pointer; }
 .modal .close.blue { min-width: 96px; background: #2563eb; }
 dialog.modal.dark { width: min(430px, 100% - 32px); min-height: 180px; border: 1px solid #5b9cf0; background: #0b1f52; color: #fff; }
 .modal.dark .head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .modal.dark h2 { margin: 0; }
 .modal.dark p { margin-top: 18px; color: #dbe6fa; }
-.modal.dark .x { border: 0; background: none; color: #fbb11c; font: 700 14px Montserrat, sans-serif; cursor: pointer; }
+.modal.dark .x { border: 0; background: none; color: #fbb11c; font: 700 14px "Be Vietnam Pro", sans-serif; cursor: pointer; }
 
 /* Mouse-over effects (the "· Hover" components of the design). */
 :is(.pg-card, .pg-step, .pg-project, .pg-article, .pg-event-grid article, .t-cards li, .a-numbers li) { transition: translate .25s ease, box-shadow .25s, border-color .25s; }
@@ -236,7 +219,7 @@ app-connect { display: block; }
 .h-connect form > p:not(.status) { font-size: 14px; line-height: 20px; color: #37456a; }
 .h-connect label { margin: 0; font-size: 13px; font-weight: 700; color: #12305e; }
 .h-connect input { margin-top: 7px; border-color: #bfdcf5; border-radius: 14px; font-size: 13.5px; font-weight: 400; }
-.h-connect button { justify-self: start; height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: linear-gradient(100deg, #ffd43b, #fb9f1d); color: #0b1b3f; font: 700 14px Montserrat, sans-serif; cursor: pointer; }
+.h-connect button { justify-self: start; height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: linear-gradient(100deg, #ffd43b, #fb9f1d); color: #0b1b3f; font: 700 14px "Be Vietnam Pro", sans-serif; cursor: pointer; }
 .h-connect button:disabled { opacity: .6; cursor: wait; }
 .h-connect .status:empty { margin-top: -16px; }
 .h-connect h1 { grid-column: 1 / -1; margin: 0; font-size: 28px; line-height: 44px; color: #1b4398; }
@@ -256,6 +239,3 @@ app-connect { display: block; }
 @keyframes reveal { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: 0 0; } }
 @media print { .reveal { opacity: 1; } }
 
-/* Theme switch: no page-change animation, the new colours are clipped to a growing circle by app.ts. */
-html.theming > body > app-root > header { view-transition-name: none; }
-html.theming::view-transition-old(root), html.theming::view-transition-new(root) { animation: none; }

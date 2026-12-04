@@ -1,0 +1,43 @@
+You are a team of an Art Director, a senior UI Designer and a Motion Designer. Design a premium light/dark THEME TOGGLE for MYH Academy, a Vietnamese technology-education company. Deliver a design concept board for this one component only. No website mockup.
+
+CREATIVE DIRECTION
+Vibrant, magical, celestial, futuristic: a tiny window into a living sky. Light mode is a "Sunlight Realm", dark mode is a "Cosmic Night". Rich colour depth, luminous gradients, aurora, refined highlights. Colourful but not gaudy, vivid but not busy, magical but not childish, futuristic but not neon-everywhere.
+
+COMPONENT SPECIFICATION
+- Horizontal toggle switch, aspect ratio 2:1, designed for 80x40 px on desktop and still readable at 56x28 px.
+- Two parts, clearly legible: a TRACK (the sky/world) and a THUMB (the celestial object), thumb about 80% of the track height with even inner padding.
+- Light state: thumb on the LEFT. Dark state: thumb on the RIGHT. Same geometry, same size, same construction in both states; only light, colour and the celestial object transform.
+- Layering from back to front: outer rim, inner recess shadow, sky gradient, atmosphere (aurora or sun rays), a few particles, thumb, glass highlight.
+
+BRAND ANCHORS
+Navy #0B1B3F, blue #16469B, amber #FBB11C, orange #FF8A14. The hexagon is a recurring brand shape. The light state will sit on a white header (#FFFFFF), the dark state on a deep navy header (#0D1530).
+
+LIGHT MODE PALETTE - Sunlight Realm
+Golden yellow, amber, orange, with coral and peach as support. Warm layered gradients (radial from the sun, plus a soft linear sky), a sunburst, luminous reflections, a crisp rim. The thumb is a miniature sun, energy core or radiant celestial body with real volume: hot centre, warm edge, specular highlight.
+
+DARK MODE PALETTE - Cosmic Night
+Deep indigo, midnight blue, electric violet, cyan, lavender, celestial silver. Aurora ribbons, 3 to 7 deliberate star particles, soft moonlight. The thumb is a moon, cosmic crystal or luminous body with real volume: craters or facets, terminator shading, cool rim light.
+
+ICONOGRAPHY
+The thumb itself IS the icon. Sun and moon must be recognisable by SHAPE, not only by colour. Custom-drawn, sculpted, with depth.
+
+MATERIAL, DEPTH, LIGHT
+Polished glass, enamel or crystal. One consistent light source from the top left. Contact shadow under the thumb, inner shadow in the track, one specular highlight. Glow stays tight and mostly INSIDE the component so edges remain sharp. Thumb against track must have strong contrast (at least 3:1).
+
+CREATE 4 GENUINELY DIFFERENT CONCEPTS (different shape logic and mechanism, not four colourways):
+1. SOLAR CORE: a glass capsule holding an energy orb; a molten sun core that cools and crystallises into a lunar gem.
+2. HORIZON: the track is a miniature layered landscape of sky; the sun sets behind the horizon and the moon rises, with aurora ribbons replacing sun rays.
+3. ORBIT: the thumb is a planet with a thin tilted ring and the track carries its orbit path; the ring's tilt and light change between day and night.
+4. HEX PRISM: a faceted hexagonal gem thumb in a chamfered track; facets refract warm light by day and aurora light by night.
+
+FEASIBILITY
+It will be rebuilt by hand in Angular with plain CSS and small inline SVG. Use only what that can reproduce: linear, radial and conic gradients, layered box shadows, simple vector shapes, clip paths, a handful of dots. No photorealistic textures, no smoke or fluid simulation, no 3D renders that need an image.
+
+BOARD LAYOUT
+Portrait 3:4, very high resolution. Four rows, one per concept. Each row shows two large toggles side by side: LIGHT on the left on a white panel, DARK on the right on a #0D1530 panel. Straight front view, no perspective, nothing cropped or overlapping, generous space around each toggle, all eight toggles at exactly the same size. The only text allowed is the digits 1, 2, 3, 4 beside the rows.
+
+DO NOT
+- No dull minimalism, no pale grey track, no plain white thumb with a coloured dot.
+- No emoji sun or moon, no default OS switch, no copy of Apple's toggle.
+- No meaningless rainbow gradients, no blurry over-glow, no decoration without a purpose.
+- No fake text, logos, watermarks, hands, devices or website UI.

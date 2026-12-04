@@ -4,6 +4,80 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
+## 04/12/2026 (sáng) — logo tiếng Anh; ĐANG DỞ: chữ trong slide hero (CHƯA COMMIT)
+
+**Đã xong**
+- Logo bản EN, slogan "Technology education - Guiding the future" (chữ Montserrat 600, màu `#1f4397`, căn phải như slogan Việt; biểu tượng và chữ myH giữ nguyên lớp gốc): `public/img/logo-en.png`, `public/img/logo-footer-en.png`, `public/img/splash/slogan-en.png`. Tạo bằng Chrome ẩn + PIL, nguồn HTML ở thư mục tạm (không giữ).
+- Gắn vào: `app.html` (logo header và chân trang đổi theo `en()`), `home-en.html` (logo phần mở đầu và logo trong hình vẽ), `index.html` (script đổi slogan màn chờ khi đường dẫn bắt đầu bằng `/en`). Đã xem trên Chrome ở `/en`. Test 29/29, build thành công.
+- Sửa thêm nút theme: hiệu ứng nở hiện ngay lúc đổi theme (trước đó trễ khoảng 1,2s). Đo trên Chrome: theme đổi và hiệu ứng nở xuất hiện cùng lúc ở 350ms, xong ở khoảng 2,03s.
+- Dev server 4200 đã được khởi động lại (bản cũ không đọc `theme-toggle.css` mới thêm vào `angular.json`). Đổi `angular.json` thì phải chạy lại `ng serve`.
+
+**Đang dở — người dùng phải chọn trước khi làm tiếp**
+Slide hero 1, 2, 4 (`public/img/home/slide-*.jpg`, 1920×947) có chữ Việt in sẵn; slide 3 đã là tiếng Anh. Định làm bản `slide-N-en.jpg` bằng Nano Banana Pro trong AI Studio (chỉ thay chữ, giữ bố cục), rồi cho `home-en` dùng ảnh EN. Chữ dự kiến:
+- 1: Together with myH / expanding potential / spreading value
+- 2: A NEW LOOK, A NEW AMBITION; dòng mô tả "Renewing our brand, strengthening our identity, looking toward the future of technology education."; Modern / Refined / Dynamic; "Technology education - Guiding the future"
+- 4: 2027 / PIONEERING STEADILY / AIMING HIGHER
+
+Vướng: tải ảnh lên AI Studio phải đồng ý điều khoản (ảnh tải lên có thể được Google dùng). Claude đã bấm Hủy, **chưa gửi ảnh nào**. Đã hỏi người dùng 3 cách: (1) cho Claude bấm đồng ý, (2) người dùng tự bấm đồng ý rồi báo, (3) không gửi ảnh, phủ chữ Anh lên ảnh như `.baked` ở thẻ dự án. **Chưa có câu trả lời.**
+
+**Ghi nhận, chưa làm**
+- Ảnh tường mở đầu `img/wall/bo-nhiem.jpg` là ảnh sự kiện thật có phông chữ Việt: giữ nguyên.
+- Ảnh tin 4, 5, 7, 8 và ảnh dự án vẫn có chữ Việt in sẵn.
+- Màn chờ EN tải thừa `slogan.png` (khoảng 9 KB) trước khi đổi sang bản tiếng Anh.
+- Nút "Liên hệ ngay" (`.cta::before`) nhấp nháy vô hạn, cũng vướng WCAG 2.2.2.
+- Toàn bộ phần sau commit `039e9e7` vẫn chưa commit, chưa push. Phần Supabase / Vercel (T1) vẫn chờ người dùng như mục 03/12.
+
+---
+
+## 04/12/2026 — nút theme "Đường chân trời" (đã làm, CHƯA COMMIT)
+
+Concept 2 do Nano Banana Pro vẽ, ảnh mẫu `thiet-ke/theme-toggle-horizon-concept.jpg` (đã cho vào `.gitignore`). Brief: `thiet-ke/chuyen-theme-brief.md`.
+- Toàn bộ logic nằm trong `shared/theme-toggle.ts` (+ `.html` SVG, `.spec.ts` 9 test). `setTheme(đích)` là chỗ duy nhất đổi theme; bấm dồn bị bỏ qua (`aria-disabled`); có hạn chót để không kẹt khóa. Chuỗi hiệu ứng: tích 350ms → đổi theme, cùng lúc đó hiệu ứng nở (cực quang / tia nắng + 12 hạt, 1,6s) xuất hiện và lan theo vòng tròn 850ms (View Transition, mặt nạ mép mềm + vòng sáng). Xong sau khoảng 2s. Không có View Transition thì dùng lớp phủ. Reduced motion thì đổi ngay.
+- Chuyển động tự chạy tối đa 5 giây (WCAG 2.2.2), chạy lại khi hover / focus / đổi theme.
+- CSS ở `src/theme-toggle.css` (khai trong `angular.json`, **không** đi qua `gen-dark.py`). Luật `.theme` cũ đã xóa khỏi `styles.css`, đã chạy lại `gen-dark.py`.
+- `index.html` đặt class `dark` trước khi vẽ; màn chờ có bản tối (trước đây luôn sáng nên bị chớp).
+- Đã kiểm: 29/29 test, build; Chrome: bấm dồn, Enter/Space, không có View Transition, tải lại, khổ 340/360/390. Chưa kiểm Firefox, Safari, điện thoại thật, và chưa xem reduced motion trên trình duyệt (chỉ test đơn vị).
+- Sao lưu trước khi sửa: `sao-luu/truoc-nut-chan-troi/`.
+
+---
+
+## 03/12/2026 (đêm, cuối) — nút sáng / tối mới
+
+Người dùng chọn phương án **A "Nhật thực"** (72×36, thuần CSS: viên tròn hổ phách, sang tối bị che thành trăng). Sửa `app.html` và `styles.css`, chạy lại `gen-dark.py`. Bảng 3 phương án: `thiet-ke/nut-sang-toi.html` và `.png`. `img/sun.png`, `img/moon.png` **không còn dùng** (xóa được, khi đó khỏi cần ghi nguồn Flaticon — việc T4). **Chưa commit.** Test 20/20, build thành công.
+
+---
+
+## 03/12/2026 (đêm, sau nữa) — ảnh đầu trang Giới thiệu
+
+Chữ Việt in trong `img/about/hero.jpg` làm bản EN hiện tiếng Việt: đã **xóa chữ khỏi ảnh** (và dải mờ sau chữ), đặt tiêu đề bằng HTML ở cả `about.html` và `about-en.html`. Ảnh cũ: `sao-luu/truoc-sua-hero/`. Còn vệt mờ nhẹ ở chỗ chữ cũ (lớp phủ tối che gần hết); có ảnh gốc không chữ thì thay. Nới nút VI / EN trên điện thoại nhỏ. **Chưa commit.** Còn chữ Việt in trong ảnh: slide Trang chủ 1, 2, 4 và ảnh tin 4, 5, 7, 8.
+
+---
+
+## 03/12/2026 (đêm, sau) — người dùng chốt sửa luôn các mục "gu"
+
+**Chưa commit.** Bản trước đợt này: `sao-luu/truoc-sua-gu/src/`. Web giờ **khác Figma** ở: font Be Vietnam Pro (thay Montserrat), công tắc theme không nảy, 2 dải logo đứng yên, chữ khẩu hiệu mở đầu một màu vàng, logo mở đầu bỏ viền sáng xanh, 4 thẻ quy trình ở Giải pháp bỏ ô icon, `text-wrap` balance / pretty. Sửa kèm: tràn ngang 360px ở Giải pháp và Dự án (EN) do font mới. Quét Impeccable còn 3 mục (clip-path Trang chủ 2, dòng dài ở Dự án 1). Test 20/20, build thành công.
+
+Gọi Gemini: `agy -p` chạy trên bản sao, qua một agent phụ của Claude để hiện trong Pixel Agents (Pixel Agents chỉ hỗ trợ Claude Code).
+
+---
+
+## 03/12/2026 (đêm) — quét bằng Impeccable
+
+`npx impeccable detect <url>` (thêm `--viewport 390x844` cho điện thoại). **Chưa commit.** Đã sửa: số 01–03 khu quy trình Trang chủ (vàng trên xanh nhạt, 1,1:1) sang xanh đậm; chip "FPT" ở Dự án sang chữ đậm; tiêu đề nhảy h2 → h4 đổi thành `h3.sub` (kiểu chữ không đổi, đã so 80 tiêu đề); giãn dòng thẻ Sự kiện. Còn lại là chuyện gu theo Figma (font Montserrat, hiệu ứng nảy, dải logo chạy, chữ gradient, ô icon, ngắt dòng), chờ người dùng quyết.
+
+---
+
+## 03/12/2026 (khuya) — T0, T1 (phần code), T2
+
+- **T0:** đã commit trên máy (`039e9e7`), **chưa push**. Kho nối sẵn 2 dự án Vercel (`frontend`, `backend`) nên push là tự triển khai.
+- **T1, code xong, chưa commit:** form lưu vào Supabase qua hàm `submit_contact` (giới hạn 5 lần / 10 phút mỗi IP, chỉ lưu mã băm IP); không có biến môi trường thì máy cá nhân vẫn ghi file, trên Vercel thì báo lỗi. Sửa `vercel.json` (JSON hỏng, lý do khả nghi làm `frontend` triển khai thất bại). Backend 1 + 11 e2e, frontend 20 test, build thành công. **Chưa thử với Supabase thật.**
+- **T1, còn lại:** (1) chạy `backend/supabase.sql` trong Supabase; (2) đặt `SUPABASE_URL`, `SUPABASE_SECRET_KEY` ở dự án Vercel `backend`; (3) thêm vào `vercel.json`, trước rewrite hiện có: `/api/:path*` → `https://<tên miền backend>/api/:path*`; (4) push; (5) gửi thử từ 2 mạng khác nhau, xem `ip_hash` có khác nhau không (chưa rõ backend nhận IP khách hay IP của proxy).
+- **T2 xong** (Agy soát trên bản sao; chạy được với `--mode accept-edits --sandbox --add-dir` và dặn không chạy lệnh shell). Đã sửa 2 lỗi gõ ở `fields.ts`. Chờ người dùng quyết: 3 đoạn dự án trang Lĩnh vực bị cắt cụt (`fields.ts`); bài viết ghi "Lục Giác" thay vì myH (`stories.ts`); số đối tác lệch (200+ / 120+ / 100+ / 65+); Sứ mệnh, Giá trị cốt lõi khác nhau giữa Giới thiệu và trang con; trang Sự kiện để một ngày giả 30/10/2026.
+- **99,9%:** Trang chủ bản Việt đã dùng dấu phẩy (`orbit.ts`). Chưa commit.
+- **T5:** `npm audit fix` không giảm được lỗ hổng nào (frontend 11, backend 19, đều ở công cụ dev; gói production 0). Không dùng `--force`.
+
+---
+
 ## 03/12/2026 (khuya) — đổi số điện thoại
 
 Người dùng chốt số công ty là **070 390 9333**. Đã thay cả ba số cũ (096 810 3333, 096 446 0333, 028 1234 5678) ở chân trang, Trang chủ, Liên hệ, Lĩnh vực, Dự án, cả VI và EN. **Chưa commit.** Số điện thoại ghi ở các mục cũ bên dưới không còn đúng.

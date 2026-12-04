@@ -30,8 +30,6 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .card { border: 1px solid #2e3d66b0; background: #243256d1; }
 :where(html.dark) .social a { color: #fff; }
 :where(html.dark) .legal { color: #fff; }
-:where(html.dark) .theme { border: 0; background: #372e15; }
-:where(html.dark) .theme::before { background: #223154; }
 @media (max-width: 760px) {
 :where(html.dark) .burger { border: 0; background: none; color: #cbd6f2; }
 :where(html.dark) header nav a { border-top: 1px solid #2e3d66; }
@@ -83,7 +81,7 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .h-steps header { background: linear-gradient(120deg, #204394, #152c6b); }
 :where(html.dark) .h-steps header::after { background: #5b9cf0; }
 :where(html.dark) .h-steps h3 { color: #fff; }
-:where(html.dark) .h-steps b { background: #5fd4ff; color: #fbb11c; }
+:where(html.dark) .h-steps b { background: #5fd4ff; color: #0b1b3f; }
 :where(html.dark) .h-steps b::before { background: #0e1d46; }
 :where(html.dark) .h-steps p { color: #fff; }
 :where(html.dark) .h-assess { color: #fff; background: linear-gradient(100deg, #08153f, #193976); }
@@ -128,6 +126,7 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .h-cine .stage { background: radial-gradient(circle at 50% 40%, #182f63, #060d24 70%); }
 :where(html.dark) .h-cine .mark { background: #0f1830f2; }
 :where(html.dark) .h-cine .claim { color: #fff; }
+:where(html.dark) .h-cine .claim b { color: #fdb21d; }
 @supports (animation-timeline: view()) {
 @media (prefers-reduced-motion: no-preference) {
 :where(html.dark) .h-cine .hint { color: #cfe0ff; }
@@ -136,6 +135,7 @@ html.dark { color-scheme: dark; }
 }
 :where(html.dark) .h-grid figure.baked figcaption { background: linear-gradient(#0a163000, #0a1630 18%); }
 :where(html.dark) app-about { background: #0f1830; }
+:where(html.dark) .a-banner > div { color: #fff; background: linear-gradient(transparent, #071236b3 40%, #071236d9); }
 :where(html.dark) .a-eyebrow { color: #93bbff; }
 :where(html.dark) .a-story h2 ~ p { color: #cbd6f2; }
 :where(html.dark) .a-numbers { background: #0f1830; }
@@ -188,7 +188,7 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .pg-foot a { color: #cbd6f2; }
 :where(html.dark) .pg-dots li { color: #cbd6f2; }
 :where(html.dark) .pg-dots li::before { color: #fbb11c; }
-:where(html.dark) .pg-card.glass h4 { color: #ffd166; }
+:where(html.dark) .pg-card.glass h3.sub { color: #ffd166; }
 :where(html.dark) .pg-banner i { background: #fdb21d; color: #0b1b3f; }
 :where(html.dark) .pg-banner p { color: #c9d6ee; }
 :where(html.dark) .pg-banner small { color: #ffd166; }
@@ -258,7 +258,7 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .pg-ring { background: conic-gradient(#fbb11c calc(var(--p) * 1%), #3a4d75 0); }
 :where(html.dark) .pg-chips li { background: #192d4c; }
 :where(html.dark) .pg-chips li:nth-child(2) { background: #214794; }
-:where(html.dark) .pg-chips li:nth-child(3) { background: #fbb11c; }
+:where(html.dark) .pg-chips li:nth-child(3) { background: #fbb11c; color: #0b1b3f; }
 :where(html.dark) app-events { background: #0f1830; }
 :where(html.dark) .pg-event-grid article { border: 1px solid #2e3d66; background: #17223f; }
 :where(html.dark) .pg-event-grid img { background: #0a1428; }
@@ -288,5 +288,6 @@ html.dark .h-cine .mark { background: #eef9ff; }
 :where(html.dark) ::placeholder { color: #aab9de; }
 html.dark .h-filters button[aria-pressed="true"] { color: #0b1b3f; }
 /* Accent colours that come from page data are picked for light cards; lift them. */
-html.dark :is(.pg-module, .pg-step strong, .pg-row .link, .pg-project footer > span) { filter: brightness(1.75); }
+html.dark :is(.pg-module, .pg-step strong, .pg-step i, .pg-row .link, .pg-project footer > span) { filter: brightness(1.75); }
 html.dark .pg-step:last-child strong { color: #f1f5ff !important; filter: none; }
+html.dark .pg-step:last-child i { color: #f1f5ff !important; filter: none; }

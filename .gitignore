@@ -15,3 +15,6 @@ anh-moi/
 .claude/
 tools/profile*/
 skills_da_cai.txt
+
+# Design reference image (2 MB), not used by the site
+thiet-ke/theme-toggle-horizon-concept.jpg

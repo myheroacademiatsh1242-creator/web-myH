@@ -16,7 +16,10 @@ describe('Orbit', () => {
       return [...el.querySelectorAll('dt [aria-hidden]')].map((n) => n.textContent);
     };
 
-    expect(await at(0)).toEqual(['0+', '0+', '0.0%', '0/7']);
-    expect(await at(1)).toEqual(['10+', '200+', '99.9%', '24/7']);
+    expect(await at(0)).toEqual(['0+', '0+', '0,0%', '0/7']);
+    expect(await at(1)).toEqual(['10+', '200+', '99,9%', '24/7']);
+
+    fixture.componentRef.setInput('en', true);
+    expect((await at(1))[2]).toBe('99.9%');
   });
 });

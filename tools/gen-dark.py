@@ -77,6 +77,7 @@ html.dark .h-cine .mark {{ background: #eef9ff; }}
 :where(html.dark) ::placeholder {{ color: {TEXT3}; }}
 html.dark .h-filters button[aria-pressed="true"] {{ color: #0b1b3f; }}
 /* Accent colours that come from page data are picked for light cards; lift them. */
-html.dark :is(.pg-module, .pg-step strong, .pg-row .link, .pg-project footer > span) {{ filter: brightness(1.75); }}
+html.dark :is(.pg-module, .pg-step strong, .pg-step i, .pg-row .link, .pg-project footer > span) {{ filter: brightness(1.75); }}
 html.dark .pg-step:last-child strong {{ color: {TEXT} !important; filter: none; }}
+html.dark .pg-step:last-child i {{ color: {TEXT} !important; filter: none; }}
 ''')

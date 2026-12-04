@@ -7,7 +7,7 @@
         <img [src]="tile" alt="">
       }
     </div>
-    <div class="mark"><img src="img/logo.png" width="608" height="264" alt=""></div>
+    <div class="mark"><img src="img/logo-en.png" width="608" height="264" alt=""></div>
     <p class="claim">Expanding potential <b>spreading value</b></p>
     <span class="hint" aria-hidden="true">Scroll to explore</span>
   </div>
@@ -17,23 +17,28 @@
 <div class="h-frame">
 <section class="h-slider" data-3d="hero" aria-label="Featured news" aria-roledescription="carousel"
   (mouseenter)="paused.set(true)" (mouseleave)="paused.set(false)" (focusin)="paused.set(true)" (focusout)="paused.set(false)">
+  <!-- Slides 1, 2 and 4 had Vietnamese wording in the picture: the -en copies have it removed and the English is laid on top. -->
   @for (text of slides; track text; let i = $index) {
-    <img [src]="'img/home/slide-' + (i + 1) + '.jpg'" [alt]="text" [class.on]="slide() === i" [attr.aria-hidden]="slide() !== i">
+    <img [src]="'img/home/slide-' + (i + 1) + (i === 2 ? '' : '-en') + '.jpg'" [alt]="text" [class.on]="slide() === i" [attr.aria-hidden]="slide() !== i">
   }
+  <div class="h-cap s1" aria-hidden="true" [class.on]="slide() === 0"><b>Together with myH</b><i>expanding potential</i><em>spreading value</em></div>
+  <div class="h-cap s2" aria-hidden="true" [class.on]="slide() === 1">
+    <small>Technology education - Guiding the future</small><b>A NEW LOOK,</b><em>A NEW AMBITION</em>
+    <p>Renewing our brand, strengthening our identity,<br>looking toward the future of technology education.</p>
+    <span>Modern</span><span>Refined</span><span>Dynamic</span>
+  </div>
+  <div class="h-cap s4" aria-hidden="true" [class.on]="slide() === 3"><b>PIONEERING STEADILY</b><em>AIMING HIGHER</em></div>
   <button type="button" class="prev" aria-label="Previous slide" (click)="move(-1)">‹</button>
   <button type="button" class="next" aria-label="Next slide" (click)="move(1)">›</button>
 </section>
 </div>
 
 <div class="h-brands">
-  <!-- Two copies side by side make the loop seamless. -->
-  @for (copy of [0, 1]; track copy) {
-    <ul [attr.aria-label]="copy ? null : 'Technology partners'" [attr.aria-hidden]="copy ? true : null">
-      @for (p of partners; track p.name) {
-        <li><img decoding="async" width="150" height="90" [src]="p.image" [alt]="p.name"></li>
-      }
-    </ul>
-  }
+  <ul aria-label="Technology partners">
+    @for (p of partners; track p.name) {
+      <li><img decoding="async" width="150" height="90" [src]="p.image" [alt]="p.name"></li>
+    }
+  </ul>
 </div>
 
 <ul class="h-highlights">
@@ -94,7 +99,7 @@
           </g>
         </g>
         <path d="M894 808h62l31 54-31 54h-62l-31-54z" fill="#eef9ff" />
-        <image href="img/logo.png" x="881" y="841" width="88" height="42" />
+        <image href="img/logo-en.png" x="881" y="841" width="88" height="42" />
         @for (p of pills; track p.label) {
           <path [attr.d]="p.line" stroke="#9fe3ff" />
           <circle [attr.cx]="p.end[0]" [attr.cy]="p.end[1]" r="4" fill="#5fd4ff" />
@@ -178,11 +183,7 @@
       <p>The admissions office gives free advice on applications and scholarships.</p>
     </div>
     <figure>
-      <!-- Two copies side by side make the loop seamless. -->
-      <div class="h-marquee">
-        <img decoding="async" width="1100" height="108" src="img/home/partners.jpg" alt="Au Lac Kindergarten, Van Hien University, VES, Au Lac College Hue, Van Hanh Medical and Pharmacy College, Binh Minh Saigon College">
-        <img decoding="async" width="1100" height="108" src="img/home/partners.jpg" alt="">
-      </div>
+      <img decoding="async" width="1100" height="108" src="img/home/partners.jpg" alt="Au Lac Kindergarten, Van Hien University, VES, Au Lac College Hue, Van Hanh Medical and Pharmacy College, Binh Minh Saigon College">
       <figcaption>WORKING WITH OUR PARTNERS</figcaption>
     </figure>
   </div>
