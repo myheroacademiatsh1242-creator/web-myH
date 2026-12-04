@@ -7,9 +7,9 @@
       <a class="pg-btn" routerLink="/en/giai-phap" fragment="dang-ky">Request a consultation →</a>
       <a class="pg-btn dark start">⭳ Download the PDF brochure</a>
       <dl class="pg-stats">
-        <div><dt>99.4%</dt><dd>Testing accuracy</dd></div>
-        <div><dt style="color:#fbb11c">180K+</dt><dd>Learners benefiting</dd></div>
-        <div><dt style="color:#6cc0ff">65+</dt><dd>Training partners</dd></div>
+        <div><dt appCount>99.4%</dt><dd>Testing accuracy</dd></div>
+        <div><dt appCount style="color:#fbb11c">180K+</dt><dd>Learners benefiting</dd></div>
+        <div><dt appCount style="color:#6cc0ff">65+</dt><dd>Training partners</dd></div>
       </dl>
     </div>
     <figure>
@@ -84,7 +84,7 @@
               <li>{{ point }}</li>
             }
           </ul>
-          <a>{{ a.link }}</a>
+          <a [routerLink]="a.to">{{ a.link }}</a>
         </article>
       }
     </div>

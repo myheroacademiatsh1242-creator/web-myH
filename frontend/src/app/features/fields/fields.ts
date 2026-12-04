@@ -1,16 +1,19 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../../shared/icon';
-import { Modal } from '../../shared/modal';
+
+export const fieldProjects = [
+  { tag: 'Nghiên cứu & AI Lab', image: 'img/home/program-5.jpg', partner: 'Hợp tác Bộ Khoa học & Công nghệ', title: 'Nền tảng Thị giác máy tính nhận diện sản phẩm công nghiệp AI-Vision', text: 'Ứng dụng mô hình deep learning siêu nhẹ để phát hiện khuyết tật dây chuyền chế tạo vi mạch với độ chính xác đạt 99.4%, giảm thiểu 40% chi phí kiểm tra chất lượng thủ công.', state: 'Đã thương mại hóa', color: '#047857' },
+  { tag: 'Chuyển đổi số', image: 'img/home/program-1.jpg', partner: 'Hệ thống giáo dục Đại học', title: 'Smart Campus 4.0: Số hóa hệ sinh thái học tập và đào tạo trực tuyến', text: 'Tích hợp nền tảng quản trị người học LMS thích ứng cùng trợ lý ảo sinh viên MYH-Bot, phục vụ trên 35.000 sinh viên tại 3 cụm cơ sở đại học liên kết.', state: 'Vận hành ổn định', color: '#2563d9' },
+  { tag: 'Liên kết quốc tế', image: 'img/home/program-4.jpg', partner: 'MYH & University of Technology Sydney', title: 'Chương trình Cử nhân Khoa học Máy tính Song bằng Toàn cầu', text: 'Chuyển tiếp giai đoạn 2 năm tại Melbourne/Sydney, cam kết 100% học viên hoàn thành đồ án tốt nghiệp cùng các kỹ sư cao cấp tại doanh nghiệp đối tác.', state: 'Đang tuyển sinh khóa VI', color: '#b45309' },
+];
 
 @Component({
   selector: 'app-fields',
-  imports: [RouterLink, Icon, Modal],
+  imports: [RouterLink, Icon],
   templateUrl: './fields.html',
 })
 export class Fields {
-  /** Index of the project shown in the preview. */
-  protected readonly preview = signal<number | null>(null);
   protected readonly majors = [
     ['CNTT & Phần mềm', 'Kỹ thuật & AI'],
     ['Quản trị kinh doanh', 'Quốc tế & MarTech'],
@@ -36,11 +39,8 @@ export class Fields {
     { icon: 'handshake' as const, ring: 92, value: '100+', title: 'Đối tác chiến lược toàn cầu', text: 'Hợp tác mật thiết với các tập đoàn công nghệ Fortune 500, ngân hàng thương mại và viện hàn lâm uy tín trong và ngoài nước.' },
     { icon: 'rocket' as const, ring: 60, value: '30+', title: 'Đề tài ứng dụng thực tiễn', text: 'Chuyển giao công nghệ trực tiếp vào sản xuất công nghiệp, y tế số, logistics thông minh và nông nghiệp công nghệ cao.' },
   ];
-  protected readonly projects = [
-    { tag: 'Nghiên cứu & AI Lab', image: 'img/home/program-5.jpg', partner: 'Hợp tác Bộ Khoa học & Công nghệ', title: 'Nền tảng Thị giác máy tính nhận diện sản phẩm công nghiệp AI-Vision', text: 'Ứng dụng mô hình deep learning siêu nhẹ để phát hiện khuyết tật dây chuyền chế tạo vi mạch với độ chính xác đạt 99.4%, giảm thiểu 40% chi phí kiểm tra chất lượng thủ công.', state: 'Đã thương mại hóa', color: '#047857' },
-    { tag: 'Chuyển đổi số', image: 'img/home/program-1.jpg', partner: 'Hệ thống giáo dục Đại học', title: 'Smart Campus 4.0: Số hóa hệ sinh thái học tập và đào tạo trực tuyến', text: 'Tích hợp nền tảng quản trị người học LMS thích ứng cùng trợ lý ảo sinh viên MYH-Bot, phục vụ trên 35.000 sinh viên tại 3 cụm cơ sở đại học liên kết.', state: 'Vận hành ổn định', color: '#2563d9' },
-    { tag: 'Liên kết quốc tế', image: 'img/home/program-4.jpg', partner: 'MYH & University of Technology Sydney', title: 'Chương trình Cử nhân Khoa học Máy tính Song bằng Toàn cầu', text: 'Chuyển tiếp giai đoạn 2 năm tại Melbourne/Sydney, cam kết 100% học viên hoàn thành đồ án tốt nghiệp cùng các kỹ sư cao cấp tại doanh nghiệp đối tác.', state: 'Đang tuyển sinh khóa VI', color: '#b45309' },
-  ];
+  protected readonly projects = fieldProjects;
+  protected readonly slugs = ['ai-vision', 'smart-campus', 'song-bang'];
   protected readonly promises = [
     ['Phản hồi 24h', 'Đội ngũ chuyên viên tư vấn tiếp nhận tức thì'],
     ['Cam kết bảo mật', 'Ký kết thỏa thuận NDA bảo vệ dữ liệu dự án'],

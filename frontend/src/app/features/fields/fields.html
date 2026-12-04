@@ -8,8 +8,8 @@
       <a class="pg-btn dark" routerLink="/lien-he">Liên kết hợp tác</a>
     </div>
     <figure>
-      <img src="img/pages/field-hero.jpg" width="534" height="280" alt="Sinh viên nghiên cứu trong phòng lab robot">
-      <figcaption>Ảnh minh họa không gian học tập và nghiên cứu</figcaption>
+      <img src="img/pages/field-hero.jpg" width="534" height="280" alt="Đội ngũ làm việc trên laptop tại phòng họp myH">
+      <figcaption>Không gian học tập và làm việc tại myH</figcaption>
       <div class="pg-note with-icon"><app-icon class="pg-icon metric" name="badge" /><small>MÔ HÌNH TÍCH HỢP</small><strong>Giáo dục – Viện nghiên cứu – Doanh nghiệp</strong></div>
     </figure>
   </div>
@@ -81,7 +81,7 @@
   </div>
 </section>
 
-<section class="pg-sec center">
+<section class="pg-sec center" id="thanh-tuu">
   <div class="wrap">
     <p class="pg-eyebrow gold">THÀNH TỰU TRIỂN KHAI</p>
     <h2>Dự án tiêu biểu gần đây</h2>
@@ -95,7 +95,7 @@
           <strong>{{ p.partner }}</strong>
           <h3>{{ p.title }}</h3>
           <div>{{ p.text }}</div>
-          <footer><span [style.color]="p.color">● {{ p.state }}</span><button type="button" class="link" (click)="preview.set($index)">Xem chi tiết ↗</button></footer>
+          <footer><span [style.color]="p.color">● {{ p.state }}</span><a class="link" [routerLink]="['/linh-vuc', slugs[$index]]">Xem chi tiết ↗</a></footer>
         </article>
       }
     </div>
@@ -119,12 +119,3 @@
   </div>
 </section>
 
-@if (preview() !== null) {
-  @let p = projects[preview()!];
-  <dialog appModal #box="modal" (close)="preview.set(null)" aria-labelledby="preview-title">
-    <small class="plain">{{ p.partner }}</small>
-    <h2 id="preview-title">{{ p.title }}</h2>
-    <p>{{ p.text }}</p>
-    <button type="button" class="close" (click)="box.close()">Đóng</button>
-  </dialog>
-}

@@ -1,0 +1,15 @@
+<div class="wrap">
+  <a class="aud-btn" [routerLink]="en ? '/en/giai-phap' : '/giai-phap'">{{ en ? '← Technology solutions' : '← Giải pháp công nghệ' }}</a>
+
+  <h1>{{ audience.title }}</h1>
+  <p class="aud-lead">{{ audience.lead }}</p>
+
+  <h2>{{ en ? 'Solution areas' : 'Hạng mục giải pháp' }}</h2>
+  <ul>
+    @for (item of audience.items; track item) {
+      <li><strong>{{ item }}</strong></li>
+    }
+  </ul>
+
+  <a class="aud-btn" [routerLink]="en ? '/en/lien-he' : '/lien-he'" fragment="form">{{ en ? 'Contact for advice' : 'Liên hệ tư vấn' }}</a>
+</div>

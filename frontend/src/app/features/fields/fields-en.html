@@ -8,8 +8,8 @@
       <a class="pg-btn dark" routerLink="/en/lien-he">Partner with us</a>
     </div>
     <figure>
-      <img src="img/pages/field-hero.jpg" width="534" height="280" alt="Students doing research in a robotics lab">
-      <figcaption>Illustration of a learning and research space</figcaption>
+      <img src="img/pages/field-hero.jpg" width="534" height="280" alt="The team working on laptops in a myH meeting room">
+      <figcaption>Learning and working space at myH</figcaption>
       <div class="pg-note with-icon"><app-icon class="pg-icon metric" name="badge" /><small>INTEGRATED MODEL</small><strong>Education, research and industry</strong></div>
     </figure>
   </div>
@@ -81,7 +81,7 @@
   </div>
 </section>
 
-<section class="pg-sec center">
+<section class="pg-sec center" id="thanh-tuu">
   <div class="wrap">
     <p class="pg-eyebrow gold">PROJECT HIGHLIGHTS</p>
     <h2>Recent featured projects</h2>
@@ -95,7 +95,7 @@
           <strong>{{ p.partner }}</strong>
           <h3>{{ p.title }}</h3>
           <div>{{ p.text }}</div>
-          <footer><span [style.color]="p.color">● {{ p.state }}</span><button type="button" class="link" (click)="preview.set($index)">View details ↗</button></footer>
+          <footer><span [style.color]="p.color">● {{ p.state }}</span><a class="link" [routerLink]="['/en/linh-vuc', slugs[$index]]">View details ↗</a></footer>
         </article>
       }
     </div>
@@ -119,12 +119,3 @@
   </div>
 </section>
 
-@if (preview() !== null) {
-  @let p = projects[preview()!];
-  <dialog appModal #box="modal" (close)="preview.set(null)" aria-labelledby="preview-title">
-    <small class="plain">{{ p.partner }}</small>
-    <h2 id="preview-title">{{ p.title }}</h2>
-    <p>{{ p.text }}</p>
-    <button type="button" class="close" (click)="box.close()">Close</button>
-  </dialog>
-}

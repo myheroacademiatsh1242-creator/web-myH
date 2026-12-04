@@ -69,6 +69,9 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .h-frame { background: #060d24; }
 :where(html.dark) .h-slider button { border: 0; background: #16264a; color: #fff; }
 :where(html.dark) .h-brands li { border: 1px solid #1b2d63; background: #17223f; }
+:where(html.dark) .h-highlights a { border: 1px solid #2e3d66; background: #17223f; }
+:where(html.dark) .h-highlights a:is(:hover, :focus-visible) { border-color: #2e3d66; }
+:where(html.dark) .h-highlights em { color: #93bbff; }
 :where(html.dark) .h-highlights a:hover strong { color: #93bbff; }
 :where(html.dark) .h-highlights span { color: #aab9de; }
 :where(html.dark) .h-stats { border-top: 1px solid #2e3d66; }
@@ -81,7 +84,7 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .h-steps header { background: linear-gradient(120deg, #204394, #152c6b); }
 :where(html.dark) .h-steps header::after { background: #5b9cf0; }
 :where(html.dark) .h-steps h3 { color: #fff; }
-:where(html.dark) .h-steps b { background: #5fd4ff; color: #0b1b3f; }
+:where(html.dark) .h-steps b { background: #5fd4ff; color: #fbb11c; }
 :where(html.dark) .h-steps b::before { background: #0e1d46; }
 :where(html.dark) .h-steps p { color: #fff; }
 :where(html.dark) .h-assess { color: #fff; background: linear-gradient(100deg, #08153f, #193976); }
@@ -201,7 +204,7 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .pg-cta > p:not(.pg-badge) { color: #c9d6ee; }
 :where(html.dark) .pg-cta li { color: #c3d2f2; }
 :where(html.dark) .pg-cta li strong { color: #fff; }
-:where(html.dark) .pg-step { background: #0f1830; }
+:where(html.dark) .pg-step { background: #17223f; }
 :where(html.dark) .pg-step p { color: #cbd6f2; }
 :where(html.dark) .pg-card.pg-audience > .pg-tag { background: #1d3455; color: #8ccaff; }
 :where(html.dark) .pg-audience > a { background: #142f5a; color: #fbb11c; }
@@ -278,6 +281,32 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .t-next aside { background: #15346b; color: #fff; }
 :where(html.dark) .t-next aside p { color: #cdd9f2; }
 :where(html.dark) .t-next aside a { background: #f58a00; color: #0b1b3f; }
+:where(html.dark) app-audience { background: #0f1830; }
+:where(html.dark) app-audience .aud-btn { background: #224694; color: #fff; }
+:where(html.dark) app-audience h1 { color: #cbd6f2; }
+:where(html.dark) app-audience .aud-lead { color: #cbd6f2; }
+:where(html.dark) app-audience h2 { color: #cbd6f2; }
+:where(html.dark) app-audience li { background: #17223f; color: #cbd6f2; }
+:where(html.dark) .app-detail { background: #0f1830; color: #cbd6f2; }
+:where(html.dark) .dt-back { color: #93bbff; }
+:where(html.dark) .dt-card { background: #17223f; }
+:where(html.dark) .dt-tag { color: #93bbff; }
+:where(html.dark) .dt-card time { color: #aab9de; }
+:where(html.dark) .dt-lead { background: #0f1830; color: #aab9de; }
+:where(html.dark) .dt-text { color: #cbd6f2; }
+:where(html.dark) .dt-side a { background: #0f1830; color: #93bbff; }
+:where(html.dark) .dt-side a:is(:hover, :focus-visible) { background: #372f15; color: #cbd6f2; }
+:where(html.dark) .dt-related li { background: #17223f; }
+:where(html.dark) .dt-related a { color: #93bbff; }
+:where(html.dark) .ai-pill { background: #243256; color: #93bbff; }
+:where(html.dark) .ai-hero { background: #0a2a5c; color: #fff; }
+:where(html.dark) .ai-crumb, :where(html.dark) .ai-tags { color: #ffc93c; }
+:where(html.dark) .ai-lead { color: #dbe6fb; }
+:where(html.dark) .ai-cols > * { background: #17223f; }
+:where(html.dark) .ai-cols h3 { color: #93bbff; }
+:where(html.dark) .ai-cols p { color: #aab9de; }
+:where(html.dark) .ai-cols .ai-big { color: #93bbff; }
+:where(html.dark) .ai-cols .ai-goals { color: #cbd6f2; }
 :where(html.dark) body { background: #0a1022; color: #f1f5ff; }
 html.dark app-root > header { background: #0d1530; box-shadow: 0 1px 0 #2e3d66, 0 8px 24px #0006; }
 /* The logos are dark blue: keep a light plate behind them. */

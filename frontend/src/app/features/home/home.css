@@ -38,13 +38,19 @@ app-home .h-eyebrow { color: #1a4fbd; font-size: 14px; font-weight: 700; }
 .h-cap.s4 em { top: 57%; font-size: 5.6cqw; color: rgb(170 240 255); text-shadow: 0 0 .35em rgb(60 160 255 / .9); }
 
 /* Partner logos. */
-.h-brands { max-width: 1202px; margin: auto; }
-.h-brands ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; padding-block: 14px 8px; list-style: none; }
+.h-brands { display: flex; max-width: 1202px; margin: auto; overflow: hidden; }
+.h-brands ul { display: flex; flex: none; gap: 38px; padding: 14px 38px 8px 0; animation: h-marquee 22s linear infinite; }
 .h-brands li { border: 1px solid #1b2d63; border-radius: 10px; overflow: hidden; background: #fff; }
 .h-brands img { display: block; width: 150px; height: 90px; }
+.h-brands:hover ul { animation-play-state: paused; }
 
-.h-highlights { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; max-width: 1120px; margin: auto; padding: 22px 9px; }
-.h-highlights a { display: flex; align-items: center; gap: 10px; }
+.h-highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1140px; margin: auto; padding: 22px 9px; }
+.h-highlights a { display: flex; align-items: center; gap: 12px; height: 100%; padding: 14px 12px; border: 1px solid #d6e0f2; border-radius: 16px; background: #fff; box-shadow: 0 8px 20px #10244b1f; transition: translate .25s, box-shadow .25s, border-color .25s; }
+.h-highlights a:is(:hover, :focus-visible) { translate: 0 -5px; border-color: #f59e0b; box-shadow: 0 16px 30px #10244b2e; }
+.h-highlights i { flex: none; }
+.h-highlights em { display: block; margin-top: 4px; font-size: 13px; line-height: 18px; font-style: normal; font-weight: 700; color: #1a4fbd; }
+.h-highlights em b { display: inline-block; transition: translate .25s; }
+.h-highlights a:is(:hover, :focus-visible) em b { translate: 4px 0; }
 .h-highlights a:hover strong { color: #1a4fbd; }
 .h-highlights i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; }
 .h-highlights strong { display: block; font-size: 15px; line-height: 20px; }
@@ -80,7 +86,7 @@ app-home .h-eyebrow { color: #1a4fbd; font-size: 14px; font-weight: 700; }
 .h-steps header { position: relative; height: 140px; padding: 87px 22px 0; background: linear-gradient(120deg, #2459d6, #163a9c); }
 .h-steps header::after { content: ""; position: absolute; left: 23px; right: 23px; bottom: 0; height: 1px; background: #5b9cf0; }
 .h-steps h3 { font-size: 20px; color: #fff; }
-.h-steps b { position: absolute; isolation: isolate; top: 29px; right: 18px; display: grid; place-items: center; width: 60px; height: 48px; background: #5fd4ff; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); font-size: 24px; color: #0b1b3f; }
+.h-steps b { position: absolute; isolation: isolate; top: 29px; right: 18px; display: grid; place-items: center; width: 60px; height: 48px; background: #5fd4ff; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); font-size: 24px; color: #fbb11c; }  /* sits on the navy ::before, not on the light blue edge */
 .h-steps b::before { content: ""; position: absolute; inset: 1.5px; z-index: -1; background: #0f2766; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); }
 .h-steps p { padding: 23px 22px 11px; color: #fff; font-weight: 500; }
 .h-steps li { padding: 0 22px 11px; }
@@ -170,6 +176,10 @@ app-home .h-eyebrow { color: #1a4fbd; font-size: 14px; font-weight: 700; }
 .h-join figure { grid-column: 1 / -1; border: 1px solid #ffffff18; text-align: center; }
 .h-join img { display: block; width: 100%; height: auto; }
 .h-join figcaption { padding-bottom: 4px; font-size: 14px; font-weight: 700; color: #c3d2f2; }
+.h-marquee { display: flex; overflow: hidden; }
+.h-join .h-marquee img { flex: none; width: 100%; animation: h-marquee 18s linear infinite; }
+.h-marquee:hover img { animation-play-state: paused; }
+@keyframes h-marquee { to { transform: translateX(-100%); } }
 
 @media (max-width: 1160px) {
   .h-highlights { grid-template-columns: 1fr 1fr; gap: 16px; padding-inline: 16px; }
@@ -204,7 +214,10 @@ app-home .h-eyebrow { color: #1a4fbd; font-size: 14px; font-weight: 700; }
 }
 @media (prefers-reduced-motion: reduce) {
   .h-slider img, .h-cap, .h-ring, .h-dot, .h-steps article, .h-grid > * { transition: none; }
+  .h-join .h-marquee img, .h-brands ul { animation: none; }
+  .h-brands { overflow-x: auto; }
   .h-orbit .spin, .h-feature .slide { animation: none; }
+  .h-highlights a, .h-highlights em b { transition: none; }
 }
 
 /* Opening scene. Without scroll timelines it is a still wall of photos. */

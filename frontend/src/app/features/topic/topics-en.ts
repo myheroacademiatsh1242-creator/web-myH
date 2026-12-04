@@ -13,7 +13,7 @@ const words: Record<string, Omit<Topic, 'path' | 'image'>> = {
     eyebrow: 'TRAINING QUALITY',
     lead: 'Learn to understand deeply. Practise to get things done.',
     text: 'Centered on the learner’s ability, we link foundational knowledge with hands-on experience and feedback throughout the course.',
-    alt: 'An instructor guiding a group of students working at computers',
+    alt: 'Opening ceremony: receiving certificates of programme quality accreditation',
     cardsTitle: 'Quality starts with the learning experience',
     cards: [
       { title: 'Knowledge with direction', text: 'Content is organized around clear goals, so learners know what they are learning and how to apply it.' },
@@ -30,7 +30,7 @@ const words: Record<string, Omit<Topic, 'path' | 'image'>> = {
     eyebrow: 'PEOPLE BESIDE YOU',
     lead: 'Passing on knowledge, unlocking potential',
     text: 'We aim to build a team that combines expertise, teaching method and real-world experience to stay alongside learners.',
-    alt: 'A group of instructors talking around a work table',
+    alt: 'Students attending a lecture in a classroom',
     cardsTitle: 'Perspectives that complement each other',
     cards: [
       { title: 'Subject instructors', text: 'Help learners build a foundation, understand the essence of a problem and develop problem-solving thinking.' },
@@ -47,7 +47,7 @@ const words: Record<string, Omit<Topic, 'path' | 'image'>> = {
     eyebrow: 'SPACE TO GROW',
     lead: 'An environment to learn and connect',
     text: 'An open learning space that encourages discussion, practice and developing new ideas with the community.',
-    alt: 'A green learning campus',
+    alt: 'A group of students chatting in front of a campus building',
     cardsTitle: 'Explore the learning spaces',
     cards: [
       { title: 'Technology practice rooms', text: 'A space to try programming exercises, data work and group technology projects.' },
@@ -80,7 +80,7 @@ const words: Record<string, Omit<Topic, 'path' | 'image'>> = {
     eyebrow: 'DIRECTION FOR THE FUTURE',
     lead: 'Building a community that never stops learning',
     text: 'Towards an educational environment where knowledge, technology and initiative help everyone grow with confidence on their own journey.',
-    alt: 'Students researching together in a robotics lab',
+    alt: 'People forming the letters myH on a lawn, seen from above',
     cardsTitle: 'Three directions of growth',
     cards: [
       { title: 'Open and flexible learning', text: 'Widening how knowledge is approached, respecting differences in starting points and learning goals.' },

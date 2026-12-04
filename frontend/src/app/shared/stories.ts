@@ -1,5 +1,8 @@
 // The eight stories of the design, shown on the Tin tức page and in the Home carousel.
 // shortcut: hard-coded; load them from the backend once someone needs to publish news.
+const SLUGS = ['ket-noi-tri-thuc', 'gan-ket-cong-dong', 'cung-truong-thanh', 'cmc-telecom', 'ai-chip-nho', 'hoi-thao', 'giai-thuong', 'samsung-horion'];
+const files = (i: number) => ({ slug: SLUGS[i], image: `img/pages/news-${i + 1}.jpg`, photo: `img/pages/story-${i + 1}.jpg` });
+
 export const stories = [
   { tag: 'NỘI DUNG GỢI Ý', title: 'Kết nối tri thức với thực tiễn', text: 'Không gian gặp gỡ và trao đổi ý tưởng giữa cộng đồng học tập với những người làm nghề.' },
   { tag: 'NỘI DUNG GỢI Ý', title: 'Gắn kết cộng đồng học tập', text: 'Lan tỏa tinh thần chia sẻ và tạo thêm cơ hội kết nối giữa các thế hệ người học.' },
@@ -9,7 +12,7 @@ export const stories = [
   { tag: 'Sự kiện', title: 'Tinh thần đoàn kết tại Hội thao', text: 'Văn hóa doanh nghiệp không chỉ nằm ở những dòng code mà còn ở tinh thần đoàn kết.' },
   { tag: 'Sự kiện', title: 'Chúc mừng các đơn vị đã xuất sắc giành những giải thưởng cao quý', text: 'Những thành tích này là minh chứng cho tinh thần “làm hết sức, chơi hết mình”.' },
   { tag: 'Sự kiện', title: 'Lục Giác thảo luận với đối tác Samsung & Horion về phòng học', text: 'Chúng tôi bảo vệ giá trị doanh nghiệp để khách hàng an tâm tập trung.' },
-].map((s, i) => ({ ...s, image: `img/pages/news-${i + 1}.jpg` }));
+].map((s, i) => ({ ...s, ...files(i) }));
 
 // English wording of the same eight stories, in the same order.
 export const storiesEn = [
@@ -21,4 +24,4 @@ export const storiesEn = [
   { tag: 'Events', title: 'A team spirit at the Sports Festival', text: 'Corporate culture lives not only in lines of code but also in a spirit of solidarity.' },
   { tag: 'Events', title: 'Congratulations to the units that won distinguished awards', text: 'These achievements prove our spirit of “giving everything at work and at play”.' },
   { tag: 'Events', title: 'Luc Giac talks classroom solutions with Samsung & Horion', text: 'We protect business value so customers can focus with confidence.' },
-].map((s, i) => ({ ...s, image: `img/pages/news-${i + 1}.jpg` }));
+].map((s, i) => ({ ...s, ...files(i) }));

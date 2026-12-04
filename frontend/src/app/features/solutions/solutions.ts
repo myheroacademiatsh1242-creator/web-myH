@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Count } from '../../shared/count';
 import { Icon } from '../../shared/icon';
 import { leadForm, toLead } from '../../shared/lead-form';
 import { Modal } from '../../shared/modal';
@@ -20,7 +21,7 @@ export const baseSteps = [
 
 @Component({
   selector: 'app-solutions',
-  imports: [RouterLink, Icon, Modal],
+  imports: [RouterLink, Count, Icon, Modal],
   templateUrl: './solutions.html',
 })
 export class Solutions {
@@ -33,9 +34,9 @@ export class Solutions {
   protected readonly modules = baseModules;
   protected readonly steps = baseSteps;
   protected readonly audiences = [
-    { tag: 'HỌC THUẬT & ĐÀO TẠO', title: 'Trường Đại học - Cao đẳng', text: 'Chuyển đổi giảng đường truyền thống sang mô hình Blended Learning. Nâng cao xếp hạng đại học với hệ thống khảo thí minh bạch và số hóa dữ liệu đồ án tốt nghiệp.', points: ['Quản trị tập trung hàng chục nghìn sinh viên', 'Tích hợp tín chỉ chuẩn quốc tế', 'Hệ thống thư viện số liên kết mở'], link: 'Khám phá giải pháp cho Viện - Trường →' },
-    { tag: 'TỔ CHỨC TƯ THỤC & K12', title: 'Tổ chức Giáo dục & Học viện', text: 'Tối ưu chi phí vận hành chi nhánh, số hóa toàn bộ lộ trình kiểm tra bài giảng, cung cấp cổng thông tin kết nối phụ huynh - học sinh - giáo viên theo thời gian thực.', points: ['Ứng dụng Gamification tạo hứng thú học tập', 'Quản lý tuyển sinh và chăm sóc học viên đa kênh', 'Kiểm soát đồng đều chất lượng giữa các chi nhánh'], link: 'Khám phá giải pháp cho Tổ chức →' },
-    { tag: 'DOANH NGHIỆP & TẬP ĐOÀN', title: 'Trung tâm Đào tạo Doanh nghiệp', text: 'Chuẩn hóa quy trình Onboarding nhân sự mới, đào tạo nâng cao kỹ năng (Upskilling/Reskilling) với hệ thống Microlearning ngắn gọn, đo lường ROI năng suất thực tế.', points: ['Tích hợp khung năng lực chuyên môn từng phòng ban', 'Báo cáo tự động chỉ số hoàn thành khóa học', 'Bảo mật dữ liệu tài liệu nội bộ tuyệt đối'], link: 'Khám phá giải pháp Doanh nghiệp →' },
+    { tag: 'HỌC THUẬT & ĐÀO TẠO', title: 'Trường Đại học - Cao đẳng', text: 'Chuyển đổi giảng đường truyền thống sang mô hình Blended Learning. Nâng cao xếp hạng đại học với hệ thống khảo thí minh bạch và số hóa dữ liệu đồ án tốt nghiệp.', points: ['Quản trị tập trung hàng chục nghìn sinh viên', 'Tích hợp tín chỉ chuẩn quốc tế', 'Hệ thống thư viện số liên kết mở'], link: 'Khám phá giải pháp cho Viện - Trường →', to: '/giai-phap/vien-truong' },
+    { tag: 'TỔ CHỨC TƯ THỤC & K12', title: 'Tổ chức Giáo dục & Học viện', text: 'Tối ưu chi phí vận hành chi nhánh, số hóa toàn bộ lộ trình kiểm tra bài giảng, cung cấp cổng thông tin kết nối phụ huynh - học sinh - giáo viên theo thời gian thực.', points: ['Ứng dụng Gamification tạo hứng thú học tập', 'Quản lý tuyển sinh và chăm sóc học viên đa kênh', 'Kiểm soát đồng đều chất lượng giữa các chi nhánh'], link: 'Khám phá giải pháp cho Tổ chức →', to: '/giai-phap/to-chuc' },
+    { tag: 'DOANH NGHIỆP & TẬP ĐOÀN', title: 'Trung tâm Đào tạo Doanh nghiệp', text: 'Chuẩn hóa quy trình Onboarding nhân sự mới, đào tạo nâng cao kỹ năng (Upskilling/Reskilling) với hệ thống Microlearning ngắn gọn, đo lường ROI năng suất thực tế.', points: ['Tích hợp khung năng lực chuyên môn từng phòng ban', 'Báo cáo tự động chỉ số hoàn thành khóa học', 'Bảo mật dữ liệu tài liệu nội bộ tuyệt đối'], link: 'Khám phá giải pháp Doanh nghiệp →', to: '/giai-phap/doanh-nghiep' },
   ];
   protected readonly needs = ['Hệ thống LMS & E-learning', 'Phòng thực hành ảo VR/AI', 'Đào tạo chuẩn doanh nghiệp (WIL)', 'Hệ thống khảo thí chuẩn hóa'];
 

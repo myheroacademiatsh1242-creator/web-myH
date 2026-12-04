@@ -1,0 +1,22 @@
+@if (page.item(); as c) {
+  <div class="wrap">
+    <a class="dt-back" [routerLink]="page.base + '/linh-vuc'" fragment="thanh-tuu">← {{ page.en ? 'Back to our achievements' : 'Quay lại Thành tựu triển khai' }}</a>
+    <article class="dt-card">
+      <p class="dt-tag">{{ c.tag }}</p>
+      <h1>{{ c.title }}</h1>
+      <p class="dt-lead">{{ c.lead }}</p>
+      <img class="dt-wide" width="1072" height="576" [src]="c.image" alt="">
+      <p class="dt-text">{{ c.more }}</p>
+    </article>
+    <h2 class="dt-more">{{ page.en ? 'Related projects' : 'Dự án liên quan' }}</h2>
+    <ul class="dt-related">
+      @for (o of page.others(); track o.slug) {
+        <li>
+          <img loading="lazy" decoding="async" width="230" height="130" [src]="o.image" alt="">
+          <h3>{{ o.short }}</h3>
+          <a [routerLink]="[page.base + '/linh-vuc', o.slug]" [attr.aria-label]="(page.en ? 'Read more: ' : 'Đọc tiếp: ') + o.short">{{ page.en ? 'Read more' : 'Đọc tiếp' }} →</a>
+        </li>
+      }
+    </ul>
+  </div>
+}

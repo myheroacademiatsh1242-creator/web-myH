@@ -1,6 +1,9 @@
 import { Routes } from '@angular/router';
 
 const topic = () => import('./features/topic/topic').then((m) => m.TopicPage);
+const eventDetail = () => import('./features/detail/detail').then((m) => m.EventDetail);
+const caseDetail = () => import('./features/detail/detail').then((m) => m.CaseDetail);
+const audience = () => import('./features/audience/audience').then((m) => m.AudiencePage);
 
 // Every Vietnamese page has an English twin at the same path under /en; the language switch relies on that.
 export const routes: Routes = [
@@ -20,6 +23,12 @@ export const routes: Routes = [
   { path: 'tam-nhin', loadComponent: topic, title: 'Tầm nhìn - myH' },
   { path: 'su-menh', loadComponent: topic, title: 'Sứ mệnh - myH' },
   { path: 'gia-tri-cot-loi', loadComponent: topic, title: 'Giá trị cốt lõi - myH' },
+  { path: 'giai-phap/vien-truong', loadComponent: audience, title: 'Giải pháp cho Viện và Trường - myH' },
+  { path: 'giai-phap/to-chuc', loadComponent: audience, title: 'Giải pháp cho Tổ chức - myH' },
+  { path: 'giai-phap/doanh-nghiep', loadComponent: audience, title: 'Giải pháp cho Doanh nghiệp - myH' },
+  { path: 'du-an/phong-lab-ai', loadComponent: () => import('./features/projects/ai-lab').then((m) => m.AiLab), title: 'Phòng Lab AI Thế Hệ Mới - myH' },
+  { path: 'su-kien/:slug', loadComponent: eventDetail, title: 'Sự kiện - myH' },
+  { path: 'linh-vuc/:slug', loadComponent: caseDetail, title: 'Dự án tiêu biểu - myH' },
 
   { path: 'en', loadComponent: () => import('./features/home/home-en').then((m) => m.HomeEn), title: 'MYH Academy - Home' },
   { path: 'en/gioi-thieu', loadComponent: () => import('./features/about/about-en').then((m) => m.AboutEn), title: 'About myH' },
@@ -37,5 +46,11 @@ export const routes: Routes = [
   { path: 'en/tam-nhin', loadComponent: topic, title: 'Vision - myH' },
   { path: 'en/su-menh', loadComponent: topic, title: 'Mission - myH' },
   { path: 'en/gia-tri-cot-loi', loadComponent: topic, title: 'Core values - myH' },
+  { path: 'en/giai-phap/vien-truong', loadComponent: audience, title: 'Solutions for institutes and schools - myH' },
+  { path: 'en/giai-phap/to-chuc', loadComponent: audience, title: 'Solutions for organizations - myH' },
+  { path: 'en/giai-phap/doanh-nghiep', loadComponent: audience, title: 'Solutions for businesses - myH' },
+  { path: 'en/du-an/phong-lab-ai', loadComponent: () => import('./features/projects/ai-lab').then((m) => m.AiLab), title: 'Next-Generation AI Lab - myH' },
+  { path: 'en/su-kien/:slug', loadComponent: eventDetail, title: 'Events - myH' },
+  { path: 'en/linh-vuc/:slug', loadComponent: caseDetail, title: 'Featured project - myH' },
   { path: '**', redirectTo: '' },
 ];

@@ -28,7 +28,7 @@ export const topics: Topic[] = [
     lead: 'Học để hiểu sâu. Thực hành để làm được.',
     text: 'Lấy năng lực người học làm trung tâm, kết nối kiến thức nền tảng với trải nghiệm thực hành và phản hồi trong suốt quá trình học.',
     image: 'img/topics/chat-luong.jpg',
-    alt: 'Giảng viên hướng dẫn nhóm sinh viên làm bài trên máy tính',
+    alt: 'Lễ khai giảng: nhận giấy chứng nhận đạt chuẩn kiểm định chất lượng chương trình đào tạo',
     cardsTitle: 'Chất lượng bắt đầu từ trải nghiệm học',
     cards: [
       { title: 'Kiến thức có định hướng', text: 'Nội dung học được tổ chức theo mục tiêu rõ ràng, giúp người học biết mình đang học gì và vận dụng như thế nào.' },
@@ -47,7 +47,7 @@ export const topics: Topic[] = [
     lead: 'Truyền kiến thức, khơi mở tiềm năng',
     text: 'Định hướng xây dựng đội ngũ kết hợp chuyên môn, phương pháp sư phạm và trải nghiệm thực tiễn để đồng hành cùng người học.',
     image: 'img/topics/doi-ngu.jpg',
-    alt: 'Nhóm giảng viên trao đổi quanh bàn làm việc',
+    alt: 'Sinh viên chăm chú nghe giảng trong phòng học',
     cardsTitle: 'Những góc nhìn bổ trợ cho nhau',
     cards: [
       { title: 'Giảng viên chuyên môn', text: 'Giúp người học xây nền tảng, hiểu bản chất vấn đề và hình thành tư duy giải quyết bài toán.' },
@@ -65,8 +65,8 @@ export const topics: Topic[] = [
     eyebrow: 'KHÔNG GIAN PHÁT TRIỂN',
     lead: 'Một môi trường để học hỏi và kết nối',
     text: 'Không gian học tập cởi mở, khuyến khích trao đổi, thực hành và phát triển những ý tưởng mới cùng cộng đồng.',
-    image: 'img/home/campus.jpg',
-    alt: 'Khuôn viên học tập nhiều cây xanh',
+    image: 'img/topics/moi-truong.jpg',
+    alt: 'Nhóm sinh viên trò chuyện trước tòa nhà học',
     cardsTitle: 'Khám phá không gian học tập',
     cards: [
       { title: 'Phòng thực hành công nghệ', text: 'Không gian trải nghiệm các bài tập lập trình, dữ liệu và dự án công nghệ theo nhóm.', image: 'img/topics/moi-truong-1.jpg' },
@@ -102,8 +102,8 @@ export const topics: Topic[] = [
     eyebrow: 'ĐỊNH HƯỚNG TƯƠNG LAI',
     lead: 'Kiến tạo một cộng đồng học tập không ngừng',
     text: 'Hướng tới môi trường giáo dục nơi tri thức, công nghệ và tinh thần chủ động giúp mỗi người tự tin phát triển trên hành trình riêng.',
-    image: 'img/pages/field-hero.jpg',
-    alt: 'Sinh viên cùng nghiên cứu trong phòng lab robot',
+    image: 'img/topics/tam-nhin.jpg',
+    alt: 'Tập thể xếp thành chữ myH trên bãi cỏ, nhìn từ trên cao',
     cardsTitle: 'Ba hướng phát triển',
     cards: [
       { title: 'Học tập mở và linh hoạt', text: 'Mở rộng cách tiếp cận kiến thức, tôn trọng sự khác biệt về xuất phát điểm và mục tiêu học tập.' },

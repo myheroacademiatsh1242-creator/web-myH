@@ -7,9 +7,9 @@
       <a class="pg-btn" routerLink="/giai-phap" fragment="dang-ky">Đăng ký nhận tư vấn →</a>
       <a class="pg-btn dark start">⭳ Tải Brochure PDF</a>
       <dl class="pg-stats">
-        <div><dt>99.4%</dt><dd>Độ chính xác khảo thí</dd></div>
-        <div><dt style="color:#fbb11c">180K+</dt><dd>Người học hưởng lợi</dd></div>
-        <div><dt style="color:#6cc0ff">65+</dt><dd>Đối tác đào tạo</dd></div>
+        <div><dt appCount>99.4%</dt><dd>Độ chính xác khảo thí</dd></div>
+        <div><dt appCount style="color:#fbb11c">180K+</dt><dd>Người học hưởng lợi</dd></div>
+        <div><dt appCount style="color:#6cc0ff">65+</dt><dd>Đối tác đào tạo</dd></div>
       </dl>
     </div>
     <figure>
@@ -84,7 +84,7 @@
               <li>{{ point }}</li>
             }
           </ul>
-          <a>{{ a.link }}</a>
+          <a [routerLink]="a.to">{{ a.link }}</a>
         </article>
       }
     </div>

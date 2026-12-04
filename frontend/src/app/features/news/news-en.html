@@ -15,7 +15,7 @@
         <small>{{ s.tag }}</small>
         <h3>{{ s.title }}</h3>
         <p>{{ s.text }}</p>
-        <a routerLink="/en/su-kien">View the Events page →</a>
+        <a [routerLink]="['/en/su-kien', s.slug]">Read the story →</a>
       </article>
     }
   </div>

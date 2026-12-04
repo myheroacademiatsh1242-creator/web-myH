@@ -1,0 +1,32 @@
+<div class="wrap">
+  <a class="ai-pill" [routerLink]="en ? '/en/du-an' : '/du-an'">← {{ t.back }}</a>
+  <article class="ai-hero">
+    <div>
+      <p class="ai-crumb">{{ t.crumb }}</p>
+      <h1>{{ t.title }}</h1>
+      <p class="ai-code">MYH-AILab</p>
+      <p class="ai-lead">{{ t.lead }}</p>
+      <ul class="ai-tags">@for (tag of t.tags; track tag) { <li>{{ tag }}</li> }</ul>
+    </div>
+    <img width="240" height="240" src="img/pages/lab.jpg" [alt]="t.alt">
+  </article>
+  <div class="ai-cols">
+    <section>
+      <h2>{{ t.practice }}</h2>
+      @for (topic of t.topics; track topic[0]) {
+        <h3>{{ topic[0] }}</h3>
+        <p>{{ topic[1] }}</p>
+      }
+    </section>
+    <aside>
+      <h2>{{ t.info }}</h2>
+      @for (fact of t.facts; track fact[0]) {
+        <p class="ai-big">{{ fact[0] }}</p>
+        <p>{{ fact[1] }}</p>
+      }
+      <p class="ai-goals">{{ t.goals }}</p>
+      <p class="ai-note">{{ t.note }}</p>
+    </aside>
+  </div>
+  <a class="ai-pill" href="https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/" target="_blank" rel="noopener">{{ t.doc }} →</a>
+</div>

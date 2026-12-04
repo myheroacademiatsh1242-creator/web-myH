@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Count } from '../../shared/count';
 import { Icon } from '../../shared/icon';
 import { Modal } from '../../shared/modal';
 import { Solutions, baseModules, baseSteps } from './solutions';
@@ -7,7 +8,7 @@ import { Solutions, baseModules, baseSteps } from './solutions';
 @Component({
   selector: 'app-solutions',
   host: { lang: 'en' },
-  imports: [RouterLink, Icon, Modal],
+  imports: [RouterLink, Count, Icon, Modal],
   templateUrl: './solutions-en.html',
 })
 export class SolutionsEn extends Solutions {
@@ -26,9 +27,9 @@ export class SolutionsEn extends Solutions {
     { ...baseSteps[3], title: 'Handover & support', text: 'We train instructors in advanced operation, hand over technical documents and provide long-term 24/7 support.', time: 'Support for life' },
   ];
   protected override readonly audiences = [
-    { tag: 'ACADEMIA & TRAINING', title: 'Universities & colleges', text: 'Move traditional lecture halls to a Blended Learning model. Raise university rankings with transparent testing and digitized thesis data.', points: ['Centralized management of tens of thousands of students', 'Integrated international credit standards', 'Open, linked digital library system'], link: 'Explore solutions for institutes & schools →' },
-    { tag: 'PRIVATE & K12 ORGANIZATIONS', title: 'Educational organizations & academies', text: 'Cut branch operating costs, digitize the whole lesson-checking process and provide a portal that connects parents, students and teachers in real time.', points: ['Gamification to make learning engaging', 'Admissions and multi-channel learner care', 'Consistent quality across branches'], link: 'Explore solutions for organizations →' },
-    { tag: 'BUSINESSES & CORPORATIONS', title: 'Corporate training centers', text: 'Standardize onboarding for new staff and upskill or reskill with concise Microlearning, measuring the real ROI on productivity.', points: ['Competency frameworks for each department', 'Automated course-completion reports', 'Absolute security for internal documents'], link: 'Explore solutions for businesses →' },
+    { tag: 'ACADEMIA & TRAINING', title: 'Universities & colleges', text: 'Move traditional lecture halls to a Blended Learning model. Raise university rankings with transparent testing and digitized thesis data.', points: ['Centralized management of tens of thousands of students', 'Integrated international credit standards', 'Open, linked digital library system'], link: 'Explore solutions for institutes & schools →', to: '/en/giai-phap/vien-truong' },
+    { tag: 'PRIVATE & K12 ORGANIZATIONS', title: 'Educational organizations & academies', text: 'Cut branch operating costs, digitize the whole lesson-checking process and provide a portal that connects parents, students and teachers in real time.', points: ['Gamification to make learning engaging', 'Admissions and multi-channel learner care', 'Consistent quality across branches'], link: 'Explore solutions for organizations →', to: '/en/giai-phap/to-chuc' },
+    { tag: 'BUSINESSES & CORPORATIONS', title: 'Corporate training centers', text: 'Standardize onboarding for new staff and upskill or reskill with concise Microlearning, measuring the real ROI on productivity.', points: ['Competency frameworks for each department', 'Automated course-completion reports', 'Absolute security for internal documents'], link: 'Explore solutions for businesses →', to: '/en/giai-phap/doanh-nghiep' },
   ];
   protected override readonly needs = ['LMS & E-learning system', 'VR/AI virtual labs', 'Corporate-standard training (WIL)', 'Standardized testing system'];
 }

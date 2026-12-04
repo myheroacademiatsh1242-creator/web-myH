@@ -1,5 +1,5 @@
 /* Lĩnh vực, Giải pháp, Dự án, Tin tức. Loaded globally from angular.json; classes are prefixed pg-. */
-app-fields, app-solutions, app-projects, app-news, app-events, app-topic { display: block; }
+app-fields, app-solutions, app-projects, app-news, app-events, app-topic, app-audience { display: block; }
 app-news { background: #f3f7fd; }
 :is(app-fields, app-solutions, app-projects, app-news) :is(ul, ol) { list-style: none; }
 :is(app-fields, app-solutions, app-projects) h2 { font-size: 36px; line-height: 50px; font-weight: 700; }
@@ -93,7 +93,7 @@ app-projects .pg-sec.soft { background: #f3f7fd; }
 
 .pg-api { margin-top: 20px; padding-bottom: 24px; }
 .pg-api h3 { margin-top: 10px; }
-.pg-step { display: flex; flex-direction: column; padding: 24px 16px 20px; border-radius: 16px; background: #f3f7fd; }
+.pg-step { display: flex; flex-direction: column; padding: 24px 16px 20px; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px #1b4b900d; }
 .pg-step b { font-size: 44px; line-height: 56px; }
 .pg-step i { display: grid; place-items: center; }
 .pg-step h3.sub { min-height: 76px; }
@@ -331,4 +331,80 @@ app-topic ol { list-style: none; }
   .pg-trio { gap: 8px; }
   .pg-trio li { padding-inline: 4px; }
   .pg-trio b { font-size: 26px; }
+}
+
+/* Audience sub-pages (features/audience). */
+app-audience { padding-block: 56px 64px; background: #f2f7fb; }
+app-audience .aud-btn { display: inline-block; padding: 10px 20px; border-radius: 8px; background: #265ed7; color: #fff; font-size: 15px; font-weight: 700; }
+app-audience h1 { margin: 24px 0 12px; font-size: 40px; line-height: 52px; font-weight: 700; color: #0b1b3f; }
+app-audience .aud-lead { font-size: 18px; line-height: 28px; color: #37456a; }
+app-audience h2 { margin-top: 36px; font-size: 24px; line-height: 34px; font-weight: 700; color: #0b1b3f; }
+app-audience ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 20px 0 36px; list-style: none; }
+app-audience li { padding: 22px; border-radius: 12px; background: #fff; box-shadow: 0 2px 10px #1b4b900d; font-size: 17px; line-height: 24px; font-weight: 700; color: #0b1b3f; }
+@media (max-width: 760px) {
+  app-audience { padding-block: 32px 48px; }
+  app-audience h1 { font-size: 30px; line-height: 40px; }
+  app-audience ul { grid-template-columns: 1fr; }
+}
+
+/* Story and project pages (features/detail). */
+.app-detail { display: block; padding-block: 48px 56px; background: #f2f7fb; color: #0b1b3f; }
+.app-detail ul { list-style: none; }
+.dt-back { display: inline-block; margin-bottom: 24px; color: #265ed7; font-size: 15px; font-weight: 700; }
+.dt-top { display: grid; grid-template-columns: minmax(0, 1fr) 322px; gap: 24px; align-items: start; }
+.dt-card { padding: 24px; border-radius: 14px; background: #fff; }
+.dt-tag { color: #265ed7; font-size: 12px; font-weight: 700; }
+.app-detail h1 { margin-top: 18px; font-size: 34px; line-height: 42px; font-weight: 700; }
+.dt-card time { display: block; margin-top: 14px; font-size: 13px; color: #4a5878; }
+.dt-lead { max-width: 694px; margin-top: 16px; padding: 20px; border-radius: 12px; background: #f2f7fb; color: #4a5878; line-height: 20px; }
+.dt-photo { display: block; max-width: 100%; max-height: 350px; width: auto; height: auto; margin: 20px auto 0; }
+.dt-wide { display: block; width: 100%; height: auto; margin-top: 20px; border-radius: 10px; }
+.dt-text { margin-top: 18px; color: #37456a; }
+.dt-side { padding: 20px; }
+.dt-side h2 { font-size: 19px; font-weight: 700; }
+.dt-side li { margin-top: 8px; }
+.dt-side a { display: flex; align-items: center; min-height: 54px; padding: 8px 12px; border-radius: 8px; background: #f3f6fd; color: #265ed7; font-size: 14px; line-height: 17px; font-weight: 700; transition: background-color .2s, color .2s; }
+.dt-side a:is(:hover, :focus-visible) { background: #fff1c9; color: #0b1b3f; }
+.dt-more { margin: 26px 0 18px; font-size: 24px; font-weight: 700; }
+.dt-related { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; }
+.dt-related li { padding: 16px; border-radius: 12px; background: #fff; }
+.dt-related img { display: block; width: 100%; height: 130px; object-fit: cover; border-radius: 8px; }
+.dt-related img.whole { object-fit: contain; }
+.dt-related h3 { margin-top: 14px; font-size: 15px; line-height: 18px; font-weight: 700; }
+.dt-related a { display: inline-block; margin-top: 12px; color: #265ed7; font-size: 13px; font-weight: 700; }
+.pg-event-grid h2 a { color: inherit; }
+.pg-event-grid h2 a:is(:hover, :focus-visible) { text-decoration: underline; }
+@media (max-width: 900px) {
+  .dt-top { grid-template-columns: minmax(0, 1fr); }
+  .dt-related { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .app-detail { padding-block: 28px 40px; }
+  .app-detail h1 { font-size: 26px; line-height: 34px; }
+  .dt-card { padding: 16px; }
+  .dt-related { grid-template-columns: 1fr; }
+}
+
+/* Chi tiết dự án MYH-AILab */
+.ai-pill { display: inline-block; min-width: 300px; padding: 9px 16px; border-radius: 8px; background: #e8f1fd; color: #0a4a9f; font-size: 14px; font-weight: 700; }
+.ai-hero { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 40px; align-items: center; margin-top: 20px; padding: 36px 40px; border-radius: 16px; background: #0a2a5c; color: #fff; }
+.ai-crumb, .ai-tags { color: #ffc93c; font-size: 13px; font-weight: 700; }
+.app-detail .ai-hero h1 { margin-top: 10px; font-size: 44px; line-height: 56px; }
+.ai-code { font-size: 28px; line-height: 40px; font-weight: 700; }
+.ai-lead { max-width: 720px; margin-top: 16px; color: #dbe6fb; }
+.app-detail .ai-tags { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 20px; list-style: disc inside; }
+.ai-hero img { width: 240px; height: 240px; object-fit: cover; border-radius: 10px; }
+.ai-cols { display: grid; grid-template-columns: minmax(0, 693fr) minmax(0, 403fr); gap: 24px; margin-block: 28px 24px; }
+.ai-cols > * { padding: 24px 28px; border-radius: 16px; background: #fff; }
+.ai-cols h2 { font-size: 24px; line-height: 34px; font-weight: 700; }
+.ai-cols h3 { margin-top: 22px; color: #0a4a9f; font-size: 18px; font-weight: 700; }
+.ai-cols p { margin-top: 6px; color: #4a5878; font-size: 15px; }
+.ai-cols .ai-big { margin-top: 22px; color: #0a4a9f; font-size: 26px; line-height: 34px; font-weight: 700; }
+.ai-cols .ai-goals { margin-top: 20px; color: #0b1b3f; font-weight: 700; }
+.ai-cols .ai-note { margin-top: 28px; font-size: 13px; }
+@media (max-width: 760px) {
+  .ai-hero, .ai-cols { grid-template-columns: minmax(0, 1fr); }
+  .ai-hero { gap: 24px; padding: 24px 20px; }
+  .app-detail .ai-hero h1 { font-size: 30px; line-height: 40px; }
+  .ai-hero img { width: 100%; }
 }

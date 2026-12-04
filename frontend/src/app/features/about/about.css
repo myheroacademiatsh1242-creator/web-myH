@@ -4,6 +4,8 @@ app-about ul { list-style: none; }
 app-about h2 { font-size: 32px; line-height: 40px; font-weight: 700; }
 .a-banner { position: relative; }
 .a-hero { display: block; width: 100%; height: auto; }
+/* Closer crop on wide screens; scaled from near the top so the speaker's head stays in. */
+@media (min-width: 761px) { .a-banner { overflow: hidden; } .a-hero { scale: 1.15; transform-origin: 62% 4%; } }
 /* The text sits where the design had it; the shade keeps it readable on the photo. */
 .a-banner > div { position: absolute; inset: auto 0 0; padding: 90px 16px 36px max(16px, 11.1%); color: #fff; background: linear-gradient(transparent, #071236b3 40%, #071236d9); text-shadow: 0 1px 8px #000a; }
 .a-banner .crumb { margin: 0; }

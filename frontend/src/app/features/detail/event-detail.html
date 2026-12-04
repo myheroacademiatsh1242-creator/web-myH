@@ -1,0 +1,35 @@
+@if (page.item(); as s) {
+  <div class="wrap">
+    <a class="dt-back" [routerLink]="page.base + '/tin-tuc'">← {{ page.en ? 'News & Events' : 'Tin tức & Sự kiện' }}</a>
+    <div class="dt-top">
+      <article class="dt-card">
+        <p class="dt-tag">{{ s.tag }}</p>
+        <h1>{{ s.title }}</h1>
+        <!-- As on the events page: the design shows one placeholder date, on event stories only. -->
+        @if (s.tag === 'Sự kiện' || s.tag === 'Events') {
+          <time datetime="2026-10-30">30/10/2026</time>
+        }
+        <p class="dt-lead">{{ s.text }}</p>
+        <img class="dt-photo" [src]="s.photo" [alt]="s.title">
+      </article>
+      <aside class="dt-card dt-side">
+        <h2>{{ page.en ? 'Featured news' : 'Tin tức nổi bật' }}</h2>
+        <ul>
+          @for (o of page.others().slice(0, 5); track o.slug) {
+            <li><a [routerLink]="[page.base + '/su-kien', o.slug]">{{ o.title }}</a></li>
+          }
+        </ul>
+      </aside>
+    </div>
+    <h2 class="dt-more">{{ page.en ? 'More in this section' : 'Bài viết cùng chuyên mục' }}</h2>
+    <ul class="dt-related">
+      @for (o of page.others().slice(0, 4); track o.slug) {
+        <li>
+          <img class="whole" loading="lazy" decoding="async" width="230" height="130" [src]="o.photo" alt="">
+          <h3>{{ o.title }}</h3>
+          <a [routerLink]="[page.base + '/su-kien', o.slug]" [attr.aria-label]="(page.en ? 'Read more: ' : 'Đọc tiếp: ') + o.title">{{ page.en ? 'Read more' : 'Đọc tiếp' }} →</a>
+        </li>
+      }
+    </ul>
+  </div>
+}

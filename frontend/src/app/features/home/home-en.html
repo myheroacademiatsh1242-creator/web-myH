@@ -34,11 +34,14 @@
 </div>
 
 <div class="h-brands">
-  <ul aria-label="Technology partners">
-    @for (p of partners; track p.name) {
-      <li><img decoding="async" width="150" height="90" [src]="p.image" [alt]="p.name"></li>
-    }
-  </ul>
+  <!-- Two copies side by side make the loop seamless. -->
+  @for (copy of [0, 1]; track copy) {
+    <ul [attr.aria-label]="copy ? null : 'Technology partners'" [attr.aria-hidden]="copy ? true : null">
+      @for (p of partners; track p.name) {
+        <li><img decoding="async" width="150" height="90" [src]="p.image" [alt]="p.name"></li>
+      }
+    </ul>
+  }
 </div>
 
 <ul class="h-highlights">
@@ -47,7 +50,7 @@
       <i [style.background]="h.bg">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" [attr.stroke]="h.color" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="h.icon" /></svg>
       </i>
-      <div><strong>{{ h.title }}</strong><span>{{ h.text }}</span></div>
+      <div><strong>{{ h.title }}</strong><span>{{ h.text }}</span><em>View details <b aria-hidden="true">→</b></em></div>
     </a></li>
   }
 </ul>
@@ -183,7 +186,11 @@
       <p>The admissions office gives free advice on applications and scholarships.</p>
     </div>
     <figure>
-      <img decoding="async" width="1100" height="108" src="img/home/partners.jpg" alt="Au Lac Kindergarten, Van Hien University, VES, Au Lac College Hue, Van Hanh Medical and Pharmacy College, Binh Minh Saigon College">
+      <!-- Two copies side by side make the loop seamless. -->
+      <div class="h-marquee">
+        <img decoding="async" width="1100" height="108" src="img/home/partners.jpg" alt="Au Lac Kindergarten, Van Hien University, VES, Au Lac College Hue, Van Hanh Medical and Pharmacy College, Binh Minh Saigon College">
+        <img decoding="async" width="1100" height="108" src="img/home/partners.jpg" alt="">
+      </div>
       <figcaption>WORKING WITH OUR PARTNERS</figcaption>
     </figure>
   </div>
