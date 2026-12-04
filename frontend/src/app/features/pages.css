@@ -82,7 +82,7 @@ app-projects .pg-sec.soft { background: #f3f7fd; }
 .pg-project > small { margin-top: 8px; color: #37456a; font-size: 13px; }
 .pg-project > strong { margin-top: 8px; font-size: 14px; color: #37456a; }
 .pg-project h3 { margin-top: 10px; font-size: 24px; line-height: 36px; }
-.pg-project > div { margin-block: 10px 20px; color: #37456a; }
+.pg-project > div { margin-block: 10px 20px; color: #37456a; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }  /* the full text is in the "Xem chi tiết" dialog */
 .pg-project footer { display: grid; gap: 8px; margin-top: auto; padding: 18px 11px; border-top: 1px solid #d6e0f2; font-size: 14px; font-weight: 700; }
 .pg-cta { padding: 40px 20px; border-radius: 16px; background: linear-gradient(110deg, #10244b, #1b3a70); color: #fff; box-shadow: 0 16px 36px #10244b33; }
 .pg-cta h2 { margin-block: 20px; max-width: 1060px; font-size: 44px; line-height: 65px; }

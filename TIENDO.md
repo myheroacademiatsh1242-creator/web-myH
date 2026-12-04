@@ -4,7 +4,23 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
-## 04/12/2026 (sáng) — logo tiếng Anh; ĐANG DỞ: chữ trong slide hero (CHƯA COMMIT)
+## 04/12/2026 (trưa) — chữ slide hero EN, nút Liên hệ, màn chờ; ĐÃ PUSH `8f5c4fd`
+
+**Đã xong**
+- Toàn bộ việc trước đó đã commit + push (`8f5c4fd`). Vercel tự triển khai; form liên hệ trên Vercel **sẽ báo lỗi** cho tới khi làm xong T1.
+- Slide hero EN (người dùng chọn cách 3, không gửi ảnh đi đâu): `img/home/slide-{1,2,4}-en.jpg` là ảnh gốc đã xóa chữ (OpenCV inpaint cho slide 1, 4; nội suy mép khung cho slide 2), chữ Anh đặt bằng HTML `.h-cap` trong `home-en.html`, CSS ở `home.css` (đơn vị `cqw`, màu viết `rgb()` để `gen-dark.py` bỏ qua). Script tạo ảnh để ở thư mục tạm, không giữ. Logo nhỏ trong ảnh và chữ Việt trên bộ nhận diện ở slide 2 vẫn giữ.
+- Nút "Liên hệ ngay": sáng 2 lượt (4s) rồi dừng (WCAG 2.2.2).
+- Màn chờ: `src` của slogan đặt bằng script nên bản EN không tải `slogan.png` nữa (đã đo trên Chrome).
+- T2 người dùng chốt: **giữ** "Lục Giác", **giữ** các số đối tác (khác loại), **giữ** ngày 30/10/2026. Đoạn cụt trang Lĩnh vực: đã viết nốt câu, thẻ hiện 3 dòng, đọc đủ ở hộp thoại "Xem chi tiết". Chưa commit phần này.
+
+**Còn lại**
+- T1 Supabase / Vercel: các bước ở mục 03/12 (khuya).
+- T2: Sứ mệnh, Giá trị cốt lõi khác nhau giữa Giới thiệu và trang con: chưa hỏi.
+- `frontend/src/app/features/home/home.css.orig` là bản sao cũ, chưa commit, xóa được.
+
+---
+
+## 04/12/2026 (sáng) — logo tiếng Anh; ĐANG DỞ (đã xử lý ở mục trên): chữ trong slide hero (CHƯA COMMIT)
 
 **Đã xong**
 - Logo bản EN, slogan "Technology education - Guiding the future" (chữ Montserrat 600, màu `#1f4397`, căn phải như slogan Việt; biểu tượng và chữ myH giữ nguyên lớp gốc): `public/img/logo-en.png`, `public/img/logo-footer-en.png`, `public/img/splash/slogan-en.png`. Tạo bằng Chrome ẩn + PIL, nguồn HTML ở thư mục tạm (không giữ).
