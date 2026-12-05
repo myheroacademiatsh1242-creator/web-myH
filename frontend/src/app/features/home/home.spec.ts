@@ -79,10 +79,17 @@ describe('Home', () => {
 
   it('filters projects by category', async () => {
     const { el, click } = await render();
-    expect(el.querySelectorAll('.h-grid img').length).toBe(6);
+    expect(el.querySelectorAll('.h-grid img').length).toBe(7);
     await click('.h-filters button', 'Chuyển đổi số');
     expect(el.querySelectorAll('.h-grid img').length).toBe(2);
     await click('.h-filters button', 'Tất cả');
-    expect(el.querySelectorAll('.h-grid img').length).toBe(6);
+    expect(el.querySelectorAll('.h-grid img').length).toBe(7);
+  });
+
+  it('opens each project card on its own detail page', async () => {
+    const { el } = await render();
+    const links = [...el.querySelectorAll('.h-grid a')].map((a) => a.getAttribute('href'));
+    expect(links[0]).toBe('/du-an/chuyen-doi-so-ai');
+    expect(links[6]).toBe('/du-an/ket-noi-hop-tac');
   });
 });

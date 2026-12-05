@@ -111,7 +111,7 @@
   </div>
 </section>
 
-<section class="h-projects" data-3d="sheet">
+<section class="h-projects" id="du-an" data-3d="sheet">
   <div class="wrap">
     <h2 class="h-title" data-3d="title">Dự án của chúng tôi</h2>
     <p class="h-sub">Khám phá các dự án và giải pháp công nghệ theo từng lĩnh vực.</p>
@@ -121,15 +121,13 @@
       }
     </div>
     <div class="h-grid" data-3d="tilt">
-      @for (p of shownProjects(); track p.title) {
-        @if (p.text) {
-          <figure [class.big]="p.big">
-            <img loading="lazy" decoding="async" width="372" height="408" [src]="p.image" alt="">
-            <figcaption><small>{{ p.category }}</small><strong>{{ p.title }}</strong><span>{{ p.text }}</span></figcaption>
+      @for (p of shownProjects(); track p.slug) {
+        <a [class.big]="p.big" [routerLink]="['/du-an', p.slug]">
+          <figure>
+            <img loading="lazy" decoding="async" [attr.width]="p.big ? 372 : 230" [attr.height]="p.big ? 408 : 195" [src]="p.image" alt="">
+            <figcaption><small>{{ p.tag }}</small><strong>{{ p.title }}</strong><span>{{ p.text }}</span></figcaption>
           </figure>
-        } @else {
-          <img loading="lazy" decoding="async" [attr.width]="p.big ? 372 : 230" [attr.height]="p.big ? 408 : 195" [class.big]="p.big" [src]="p.image" [alt]="p.category + ': ' + p.title">
-        }
+        </a>
       }
     </div>
     <a class="h-all" routerLink="/du-an">Xem tất cả dự án →</a>

@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Connect } from '../../shared/connect';
 import { Modal } from '../../shared/modal';
 import { stories } from '../../shared/stories';
+import { projects } from '../detail/projects';
 import { Orbit } from './orbit';
 
 export const baseHighlights = [
@@ -81,17 +82,10 @@ export class Home {
 
   protected readonly categories = ['Tất cả', 'Văn phòng số', 'Hạ tầng số', 'Chuyển đổi số', 'Phần mềm', 'Công nghệ giáo dục'];
   protected readonly category = signal('Tất cả');
-  // shortcut: cards without `text` have their wording baked into the picture; give each one `text` when its real photo arrives.
-  protected readonly projects = [
-    { category: 'Chuyển đổi số', title: 'Chuyển đổi số và ứng dụng AI', text: 'Ứng dụng công nghệ để số hóa quy trình và nâng cao hiệu quả vận hành.' },
-    { category: 'Hạ tầng số', title: 'Hệ thống camera an ninh' },
-    { category: 'Công nghệ giáo dục', title: 'Đồng hành cùng Ngày hội sinh viên VHU' },
-    { category: 'Văn phòng số', title: 'Giải pháp văn phòng số' },
-    { category: 'Phần mềm', title: 'Nền tảng thương mại điện tử' },
-    { category: 'Chuyển đổi số', title: 'Giải pháp giải trí số' },
-  ].map((p, i) => ({ ...p, image: `img/home/project-${i + 1}.jpg`, big: i === 0, baked: false }));
+  // The cards share their words and photos with the detail pages they open.
+  protected readonly projects = projects.map((p, i) => ({ ...p, big: i === 0 }));
   protected readonly shownProjects = computed(() =>
-    this.projects.filter((p) => this.category() === this.categories[0] || p.category === this.category()),
+    this.projects.filter((p) => this.category() === this.categories[0] || p.tag === this.category()),
   );
 
   // As in the design: each level moves the white dots one stop out from the hexagon to the labels.

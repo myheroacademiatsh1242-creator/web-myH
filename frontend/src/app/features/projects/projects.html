@@ -35,7 +35,7 @@
           <h3 class="sub">{{ p.name }}</h3>
           <small>{{ p.role }}</small>
           <p>{{ p.text }}</p>
-          <div class="pg-row split"><strong>{{ p.program }}</strong><button type="button" class="link" (click)="partner.set(p)">Chi tiết →</button></div>
+          <div class="pg-row split"><strong>{{ p.program }}</strong><a class="link" [href]="p.url" target="_blank" rel="noopener" [attr.aria-label]="'Chi tiết về ' + p.name + ' (mở tab mới)'">Chi tiết →</a></div>
         </article>
       } @empty {
         <p>Chưa có đối tác trong nhóm này.</p>
@@ -140,13 +140,3 @@
     </form>
   </div>
 </section>
-
-@if (partner(); as p) {
-  <dialog appModal #box="modal" (close)="partner.set(null)" aria-labelledby="partner-title">
-    <h2 id="partner-title">{{ p.name }}</h2>
-    <p class="program">{{ p.program }}</p>
-    <strong>{{ p.role }}</strong>
-    <p>{{ p.text }}</p>
-    <button type="button" class="close blue" (click)="box.close()">Đóng</button>
-  </dialog>
-}

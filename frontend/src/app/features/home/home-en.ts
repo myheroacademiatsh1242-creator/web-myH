@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ConnectEn } from '../../shared/connect-en';
 import { Modal } from '../../shared/modal';
 import { storiesEn } from '../../shared/stories';
+import { projectsEn } from '../detail/projects';
 import { Home, baseHighlights, basePills } from './home';
 import { Orbit } from './orbit';
 
@@ -58,15 +59,7 @@ export class HomeEn extends Home {
   ];
 
   protected override readonly categories = ['All', 'Digital office', 'Digital infrastructure', 'Digital transformation', 'Software', 'Education technology'];
-  // The photos of cards 2-6 have their Vietnamese wording baked in, so the English text is laid over them (see .baked).
-  protected override readonly projects = [
-    { category: 'Digital transformation', title: 'Digital transformation and AI', text: 'Using technology to digitize processes and raise operating efficiency.' },
-    { category: 'Digital infrastructure', title: 'Security camera systems', text: 'Centralized monitoring and stronger safety.' },
-    { category: 'Education technology', title: 'Supporting the VHU Student Festival', text: 'Connecting students with technology and career opportunities.' },
-    { category: 'Digital office', title: 'Digital office solutions', text: 'Aligning processes and the workspace.' },
-    { category: 'Software', title: 'E-commerce platform', text: 'Connecting products with customers on a digital platform.' },
-    { category: 'Digital transformation', title: 'Digital entertainment solutions', text: 'Developing entertainment experiences in the digital space.' },
-  ].map((p, i) => ({ ...p, image: `img/home/project-${i + 1}.jpg`, big: i === 0, baked: i > 0 }));
+  protected override readonly projects = projectsEn.map((p, i) => ({ ...p, big: i === 0 }));
 
   constructor() {
     super();

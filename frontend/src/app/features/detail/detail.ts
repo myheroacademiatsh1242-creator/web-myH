@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { stories, storiesEn } from '../../shared/stories';
 import { cases, casesEn } from './cases';
+import { projects, projectsEn } from './projects';
 
 /** The item named by the address, among a list that depends on the language; an unknown name goes back to `list`. */
 function picked<T extends { slug: string }>(vi: T[], en: T[], list: string) {
@@ -37,4 +38,14 @@ export class EventDetail {
 })
 export class CaseDetail {
   protected readonly page = picked(cases, casesEn, '/linh-vuc');
+}
+
+@Component({
+  selector: 'app-project-detail',
+  host: { class: 'app-detail', '[attr.lang]': "page.en ? 'en' : null" },
+  imports: [RouterLink],
+  templateUrl: './project-detail.html',
+})
+export class ProjectDetail {
+  protected readonly page = picked(projects, projectsEn, '/');
 }

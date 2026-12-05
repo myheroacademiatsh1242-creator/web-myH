@@ -22,6 +22,15 @@ describe('detail pages', () => {
     expect(text(h, '.dt-related h3')).toEqual(['AI-Vision', 'Dual degree programme']);
   });
 
+  it('shows a home-page project with its three sections, and keeps the AI Lab page on its own route', async () => {
+    const h = await RouterTestingHarness.create('/du-an/ket-noi-hop-tac');
+    expect(text(h, 'h1')).toEqual(['Kết nối và hợp tác']);
+    expect(text(h, '.pd-body h2')).toEqual(['Tổng quan', 'Nội dung có thể trao đổi', 'Các bước đề xuất']);
+    expect(text(h, '.dt-related h3').length).toBe(6);
+    await h.navigateByUrl('/du-an/phong-lab-ai');
+    expect(h.routeNativeElement!.querySelector('.pd-hero')).toBeNull();
+  });
+
   it('sends an unknown name back to the list', async () => {
     const h = await RouterTestingHarness.create();
     await h.navigateByUrl('/su-kien/khong-co');

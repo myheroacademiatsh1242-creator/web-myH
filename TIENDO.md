@@ -4,6 +4,52 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
+## 05/12/2026 — 7 trang chi tiết dự án ở Trang chủ (CHƯA COMMIT)
+
+- Lưới "Dự án của chúng tôi" (VI + EN) nay có 7 thẻ, thêm "Kết nối và hợp tác"; mỗi thẻ là ảnh sạch + chữ HTML, bấm mở `/du-an/<slug>` (và `/en/du-an/<slug>`). Nút "Quay lại danh sách dự án" về `/#du-an`.
+- Dữ liệu chung ở `features/detail/projects.ts` (chữ VI chép nguyên từ Figma, đã đối chiếu; EN do Gemini dịch, Figma không có EN). Trang: `project-detail.html`, CSS `.pd-*` trong `pages.css`, đã chạy lại `gen-dark.py`.
+- Ảnh `img/home/project-1..7.jpg` là ảnh Figma đã cắt logo/dải HUNGHAU (mất ~10% phía trên); ảnh cũ có chữ in sẵn lưu ở `sao-luu/anh-du-an-cu/`. Báo cáo Figma: `sao-luu/figma-du-an/BAOCAO.md`.
+- Thẻ 7 có nhãn "Hoạt động myH", không thuộc nút lọc nào nên chỉ hiện ở "Tất cả".
+- Test 36/36, build OK. Cách làm: Sonnet đọc Figma, Gemini (agy) viết trang trên bản sao, Haiku soát chữ, Opus soát và ghép.
+- Trang Dự án, 9 thẻ đối tác (VI + EN): nút "Chi tiết →" mở link của đối tác ở tab mới (trường `url` trong `basePartners`), bỏ hộp thoại cũ. Chữ thẻ viết lại theo đúng nội dung trang được link: bỏ hết số liệu tự đặt (300+, $100,000, 30%, 2+2…) và câu "hợp tác ngay tại MYH"; NIC nay "trực thuộc Bộ Tài chính". Ghi chép đối chiếu: không lưu trong repo (bản nháp ở scratchpad).
+- Cảnh báo: vnic.nic.gov.vn có các mục "Về NIC" trỏ sang tên miền lạ (nghi bị chèn link). Web chỉ link trang chủ của NIC.
+- Cụm nút nổi góc phải mọi trang (`app.html`, CSS `.fab` trong `styles.css`): lên đầu trang (chỉ hiện khi đã cuộn quá 600px), Zalo `zalo.me/pc` (người dùng chọn, tạm thời), Messenger `m.me/myh.vn` (suy từ trang Facebook, chưa xác nhận), gọi `0703909333`.
+- Chờ quyết: chữ thẻ MSFT/ADBE/NIC vẫn nhỏ hơn (quy tắc cũ trong `pages.css`, chỉnh theo độ dài chữ cũ) — cho đều không?
+
+## 05/12/2026 — BÀN GIAO sang phiên mới (mục cũ, việc dự án ở trên đã làm)
+
+**Đang làm: dự án ở Trang chủ ("Dự án của chúng tôi")**
+Yêu cầu: sửa lưới thẻ theo Figma; 7 thẻ bấm mở trang chi tiết riêng; dùng thêm subagent và Gemini (CLI `agy`) hỗ trợ. **Chưa sửa code nào.**
+
+Kế hoạch đã trình người dùng:
+1. Lấy chữ, ảnh, bố cục lưới và 7 khung chi tiết từ Figma (subagent chạy dở, CHƯA trả báo cáo).
+2. Gemini viết dữ liệu + trang chi tiết VI/EN (một mẫu chung, theo `features/detail`): `agy -p` trên bản sao `frontend/src`, `--mode accept-edits --sandbox --add-dir`, dặn không chạy lệnh shell. Figma không có EN thì Gemini dịch.
+3. Sửa lưới `home.html` / `home.ts` / `home-en.ts`: thẻ thứ 7 "Hoạt động myH — Kết nối và hợp tác", ảnh sạch + chữ HTML thay chữ in trên ảnh, thẻ bấm được.
+4. Claude soát, sửa `home.spec.ts` (đang đếm 6 ảnh), test, build, chụp kiểm tra.
+5. Người dùng xem rồi mới commit.
+
+Khung Figma (file `wrej28ee8hI2kRIQY4zbX4`; Trang chủ `203-8370`), "Chi tiết · …":
+`1270-5597` Chuyển đổi số và ứng dụng AI · `1270-5620` Hệ thống camera an ninh · `1270-5643` Ngày hội sinh viên VHU · `1270-5666` Giải pháp văn phòng số · `1270-5689` Nền tảng thương mại điện tử · `1270-5712` Giải pháp giải trí số · `1291-5783` Kết nối và hợp tác.
+Ảnh chụp dở dang: `sao-luu/figma-du-an/` (chưa soát). Ảnh `img/home/project-2..6.jpg` hiện có chữ in sẵn, chưa dùng lại làm ảnh sạch được.
+Rà Figma theo tên khung: ngoài 7 trang này chỉ còn 3 màn Đăng nhập (`203-10583/10805/10837`) và khung điện thoại là chưa dựng.
+
+**Trạng thái web**
+- Web thật: https://myh-corporation.vercel.app — CHƯA PUSH commit `d23ffe1` nên còn bản cũ.
+- Chưa commit: tiêu đề tab đổi thành "myH Corporation" (`app.routes.ts`, `index.html`), TIENDO.md.
+- Máy chủ localhost:4200 và link cloudflared bật trong phiên cũ, có thể đã tắt. Chạy lại: `cd frontend && npx ng serve`; `cloudflared tunnel --url http://localhost:4200 --http-host-header localhost:4200` (địa chỉ mới mỗi lần).
+
+**Chờ người dùng quyết**
+- Push lên Vercel chưa?
+- Đăng nhập: làm thật (cần tài khoản), chỉ giao diện, hay bỏ?
+- Đổi hết "MYH Academy" thành "myH Corporation" không (logo cần file mới)?
+- Gỡ địa chỉ `myh-academy.vercel.app` không?
+- Việc cũ còn dở: xem mục "04/12/2026 — BÀN GIAO" bên dưới (link TikTok/YouTube, chữ trang Lab AI, khóa Supabase…).
+
+## 05/12/2026 — địa chỉ web mới
+
+- Web thật: https://myh-corporation.vercel.app (dự án Vercel `frontend`); myh-academy.vercel.app và frontend-kohl-gamma-31.vercel.app vẫn mở được. Domain backend giữ nguyên.
+- Commit `d23ffe1` CHƯA PUSH, web thật còn bản cũ.
+
 ## 04/12/2026 — bỏ nền xanh đậm ở giao diện sáng
 
 - Trang chủ (3 thẻ quy trình, Đánh giá hiện trạng, Gia nhập MYH), Lĩnh vực, Giải pháp, Dự án và các trang chủ đề: khối nền xanh đậm đổi sang nền sáng. Quy tắc nằm trong frontend/src/light.css (chỉ áp giao diện sáng, gen-dark.py không đọc nên giao diện tối giữ nguyên).

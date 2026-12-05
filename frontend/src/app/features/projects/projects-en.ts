@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Count } from '../../shared/count';
-import { Modal } from '../../shared/modal';
 import { Projects, basePartners } from './projects';
 
 const tech = 'Technology companies';
@@ -11,7 +10,7 @@ const gov = 'Government organizations';
 @Component({
   selector: 'app-projects',
   host: { lang: 'en' },
-  imports: [RouterLink, Count, Modal],
+  imports: [RouterLink, Count],
   templateUrl: './projects-en.html',
 })
 export class ProjectsEn extends Projects {
@@ -20,15 +19,15 @@ export class ProjectsEn extends Projects {
   protected override readonly groups = ['All', tech, uni, 'Research institutes', gov];
 
   protected override readonly partners = [
-    { ...basePartners[0], group: tech, tag: 'HIGH TECHNOLOGY', role: 'Research partner & embedded semiconductor engineer training', text: 'Developing the Samsung Innovation Campus (SIC) right at MYH, funding a virtual reality lab and awarding engineering talent scholarships to outstanding students.', program: 'SIC & Talent Pool project' },
-    { ...basePartners[1], group: tech, tag: 'CLOUD COMPUTING', role: 'Curriculum partner for AI & Cloud', text: 'Providing internationally recognized Azure Certified credentials and Azure cloud resources for more than 1,500 students working on Capstone Project research.', program: 'Azure AI Student Track' },
-    { ...basePartners[2], group: tech, tag: 'STRATEGIC RECRUITMENT', role: "'Fast-Track Engineer' partnership program", text: 'Committing to hire 300+ Software and Data Science students directly each year, with senior experts joining the curriculum review.', program: '100% job commitment' },
-    { ...basePartners[3], group: tech, tag: 'CHIPS & IOT', role: 'Equipment sponsorship & lab R&D', text: 'Jointly running the Intel Edge AI for Youth program and an automated test and measurement lab for Hardware Engineering students.', program: 'Edge AI Lab program' },
-    { ...basePartners[4], group: tech, tag: 'DIGITAL CREATIVITY', role: 'Standardizing the Graphic Design & UI/UX program', text: 'Providing full Creative Cloud licences for students and awarding the international Adobe Certified Professional credential on completing the course.', program: 'Digital Literacy Initiative' },
-    { ...basePartners[5], group: tech, tag: 'LARGE DATABASES', role: 'In-depth Data Architect & Enterprise Java training', text: 'Bringing Oracle Cloud Infrastructure (OCI) data architecture into the Management Information Systems and business analysis majors.', program: 'Database Mastery Track' },
-    { ...basePartners[6], group: tech, tag: 'BIG DATA & ML', role: 'AI/ML and BigQuery academic resources', text: 'Offering $100,000 in credits for MYH students’ AI startup incubation projects.', program: 'Google Cloud Ready Campus' },
-    { ...basePartners[7], group: uni, tag: 'INTERNATIONAL UNIVERSITY', role: '2+2 pathway & academic exchange in Australia', text: 'A dual-degree program for Business Administration and Information Technology students, with full credit recognition and a 30% pathway scholarship.', program: '2+2 study abroad pathway' },
-    { ...basePartners[8], group: gov, tag: 'GOVERNMENT AGENCY', name: 'National Innovation Center (NIC)', role: 'Policy support for digital startup incubation', text: 'Under the Ministry of Planning and Investment, it helps connect the technology ecosystem and provides workspace and early-stage funding for outstanding projects at MYH.', program: 'National Innovation' },
+    { ...basePartners[0], group: tech, tag: 'TECH TALENT', role: 'Samsung Innovation Campus technology talent program', text: 'Samsung Innovation Campus is Samsung’s technology talent development program for students and young people, with events such as SIC Tech Day. MYH helps students follow the program and prepare their applications.', program: 'Samsung Innovation Campus' },
+    { ...basePartners[1], group: tech, tag: 'CLOUD COMPUTING', role: 'Azure for Students program', text: 'Azure for Students gives students $100 in Azure credits for one year with no credit card, plus free access to select services such as virtual machines and Azure SQL Database. MYH guides students through signing up with their school email to practise Cloud skills.', program: 'Azure for Students' },
+    { ...basePartners[2], group: tech, tag: 'CAREER START', role: 'FPT Software Early Career program', text: 'Early Career opens Junior Fresher, OJT and internship roles for students and new tech graduates, working on real projects for global partners with expert mentors. MYH helps students prepare their profile and skills to apply.', program: 'FPT Software Early Career' },
+    { ...basePartners[3], group: tech, tag: 'AI & CHIPS', role: 'Intel AI, Edge AI and FPGA courses and certifications', text: 'Intel offers free self-paced AI courses with certifications, plus developer training on edge AI, oneAPI and FPGA for partners, students and the public. MYH suggests learning paths that suit Engineering students.', program: 'Intel Training & Certification' },
+    { ...basePartners[4], group: tech, tag: 'DIGITAL CREATIVITY', role: 'Adobe Creative Campus program for universities', text: 'Adobe Creative Campus helps universities bring Creative Cloud into teaching so students build digital creativity skills in design, video and UX. MYH points students toward using these tools in their studies.', program: 'Adobe Creative Campus' },
+    { ...basePartners[5], group: tech, tag: 'CLOUD & DATA', role: 'Oracle Cloud, AI and Database training and certifications', text: 'Oracle University offers free Foundations training and certifications in Oracle Cloud Infrastructure, Fusion Applications and AI, plus Java, MySQL and Oracle Database learning content through its subscriptions. MYH guides students in choosing a path and preparing for the exams.', program: 'Oracle Training & Certification' },
+    { ...basePartners[6], group: tech, tag: 'CLOUD & AI', role: 'Google Cloud learning program for students', text: 'Students receive 200 free Google Skills credits (valid for one year) for hands-on labs, skill badges, Google Cloud Certificates and the Skills Arcade. MYH guides students through signing up and building a learning path.', program: 'Google Skills for students' },
+    { ...basePartners[7], group: uni, tag: 'INTERNATIONAL UNIVERSITY', role: 'Orientation for international students at UQ', text: 'UQ guides international undergraduates in Business, Economics and Law through course enrolment, study plans, information sessions and academic English support. MYH helps students planning to study in Australia understand these steps before they start.', program: 'International student orientation' },
+    { ...basePartners[8], group: gov, tag: 'GOVERNMENT AGENCY', name: 'National Innovation Center (NIC)', role: 'National innovation and startup support', text: 'Under the Ministry of Finance, NIC runs the National Innovation Fund, the Hoa Lac incubation complex and incubation and acceleration programs for startups. MYH helps students with an idea learn about these programs.', program: 'NIC incubation & acceleration' },
   ];
 
   protected override readonly scholarship = [

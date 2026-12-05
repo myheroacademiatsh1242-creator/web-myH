@@ -3,11 +3,12 @@ import { Routes } from '@angular/router';
 const topic = () => import('./features/topic/topic').then((m) => m.TopicPage);
 const eventDetail = () => import('./features/detail/detail').then((m) => m.EventDetail);
 const caseDetail = () => import('./features/detail/detail').then((m) => m.CaseDetail);
+const projectDetail = () => import('./features/detail/detail').then((m) => m.ProjectDetail);
 const audience = () => import('./features/audience/audience').then((m) => m.AudiencePage);
 
 // Every Vietnamese page has an English twin at the same path under /en; the language switch relies on that.
 export const routes: Routes = [
-  { path: '', loadComponent: () => import('./features/home/home').then((m) => m.Home), title: 'MYH Academy - Trang chủ' },
+  { path: '', loadComponent: () => import('./features/home/home').then((m) => m.Home), title: 'myH Corporation - Trang chủ' },
   { path: 'gioi-thieu', loadComponent: () => import('./features/about/about').then((m) => m.About), title: 'Giới thiệu về myH' },
   { path: 'linh-vuc', loadComponent: () => import('./features/fields/fields').then((m) => m.Fields), title: 'Lĩnh vực hoạt động - myH' },
   { path: 'giai-phap', loadComponent: () => import('./features/solutions/solutions').then((m) => m.Solutions), title: 'Giải pháp giáo dục - myH' },
@@ -27,10 +28,11 @@ export const routes: Routes = [
   { path: 'giai-phap/to-chuc', loadComponent: audience, title: 'Giải pháp cho Tổ chức - myH' },
   { path: 'giai-phap/doanh-nghiep', loadComponent: audience, title: 'Giải pháp cho Doanh nghiệp - myH' },
   { path: 'du-an/phong-lab-ai', loadComponent: () => import('./features/projects/ai-lab').then((m) => m.AiLab), title: 'Phòng Lab AI Thế Hệ Mới - myH' },
+  { path: 'du-an/:slug', loadComponent: projectDetail, title: 'Dự án - myH' },
   { path: 'su-kien/:slug', loadComponent: eventDetail, title: 'Sự kiện - myH' },
   { path: 'linh-vuc/:slug', loadComponent: caseDetail, title: 'Dự án tiêu biểu - myH' },
 
-  { path: 'en', loadComponent: () => import('./features/home/home-en').then((m) => m.HomeEn), title: 'MYH Academy - Home' },
+  { path: 'en', loadComponent: () => import('./features/home/home-en').then((m) => m.HomeEn), title: 'myH Corporation - Home' },
   { path: 'en/gioi-thieu', loadComponent: () => import('./features/about/about-en').then((m) => m.AboutEn), title: 'About myH' },
   { path: 'en/linh-vuc', loadComponent: () => import('./features/fields/fields-en').then((m) => m.FieldsEn), title: 'Areas of activity - myH' },
   { path: 'en/giai-phap', loadComponent: () => import('./features/solutions/solutions-en').then((m) => m.SolutionsEn), title: 'Education Solutions - myH' },
@@ -50,6 +52,7 @@ export const routes: Routes = [
   { path: 'en/giai-phap/to-chuc', loadComponent: audience, title: 'Solutions for organizations - myH' },
   { path: 'en/giai-phap/doanh-nghiep', loadComponent: audience, title: 'Solutions for businesses - myH' },
   { path: 'en/du-an/phong-lab-ai', loadComponent: () => import('./features/projects/ai-lab').then((m) => m.AiLab), title: 'Next-Generation AI Lab - myH' },
+  { path: 'en/du-an/:slug', loadComponent: projectDetail, title: 'Projects - myH' },
   { path: 'en/su-kien/:slug', loadComponent: eventDetail, title: 'Events - myH' },
   { path: 'en/linh-vuc/:slug', loadComponent: caseDetail, title: 'Featured project - myH' },
   { path: '**', redirectTo: '' },

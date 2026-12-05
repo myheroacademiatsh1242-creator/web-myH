@@ -1,0 +1,40 @@
+@if (page.item(); as p) {
+  <div class="wrap">
+    <a class="dt-back" [routerLink]="page.base || '/'" fragment="du-an">← {{ page.en ? 'Back to project list' : 'Quay lại danh sách dự án' }}</a>
+    <article class="pd-hero">
+      <div class="pd-copy">
+        <p class="pd-tag">{{ p.tag }}</p>
+        <h1>{{ p.title }}</h1>
+        <p class="pd-lead">{{ p.lead }}</p>
+      </div>
+      <img width="450" height="310" [src]="p.image" [alt]="p.title">
+    </article>
+    <div class="pd-body">
+      @for (sec of p.sections; track sec.heading) {
+        <section>
+          <h2>{{ sec.heading }}</h2>
+          @for (para of sec.paras ?? []; track $index) {
+            <p>{{ para }}</p>
+          }
+          @if (sec.items?.length) {
+            <ul>
+              @for (item of sec.items; track $index) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+        </section>
+      }
+    </div>
+    <h2 class="dt-more">{{ page.en ? 'Other projects' : 'Dự án khác' }}</h2>
+    <ul class="dt-related">
+      @for (o of page.others(); track o.slug) {
+        <li>
+          <img loading="lazy" decoding="async" width="230" height="130" [src]="o.image" alt="">
+          <h3>{{ o.title }}</h3>
+          <a [routerLink]="[page.base + '/du-an', o.slug]" [attr.aria-label]="(page.en ? 'Read more: ' : 'Đọc tiếp: ') + o.title">{{ page.en ? 'Read more' : 'Đọc tiếp' }} →</a>
+        </li>
+      }
+    </ul>
+  </div>
+}

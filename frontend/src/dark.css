@@ -34,8 +34,13 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .burger { border: 0; background: none; color: #cbd6f2; }
 :where(html.dark) header nav a { border-top: 1px solid #2e3d66; }
 }
-:where(html.dark) button.link { border: 0; background: none; }
-:where(html.dark) .pg-row button.link { color: #93bbff; }
+:where(html.dark) .fab > * { border: 0; color: #fff; }
+:where(html.dark) .fab-top { background: #0e204c; }
+:where(html.dark) .fab-zalo { background: #094dae; }
+:where(html.dark) .fab-mess { background: #0a59b5; }
+:where(html.dark) .fab-call { background: #1a9d4a; }
+:where(html.dark) .link { border: 0; background: none; }
+:where(html.dark) .pg-row .link { color: #93bbff; }
 :where(html.dark) dialog.modal { border: 0; background: #17223f; color: #cbd6f2; }
 :where(html.dark) dialog.modal::backdrop { background: #0a1630a6; }
 :where(html.dark) .modal p { color: #cbd6f2; }
@@ -136,7 +141,6 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .h-cine .hint::after { color: #fdb21d; }
 }
 }
-:where(html.dark) .h-grid figure.baked figcaption { background: linear-gradient(#0a163000, #0a1630 18%); }
 :where(html.dark) app-about { background: #0f1830; }
 :where(html.dark) .a-banner > div { color: #fff; background: linear-gradient(transparent, #071236b3 40%, #071236d9); }
 :where(html.dark) .a-eyebrow { color: #93bbff; }
@@ -303,6 +307,13 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .dt-side a:is(:hover, :focus-visible) { background: #372f15; color: #cbd6f2; }
 :where(html.dark) .dt-related li { background: #17223f; }
 :where(html.dark) .dt-related a { color: #93bbff; }
+:where(html.dark) .pd-hero { background: #0b1f4d; color: #fff; }
+:where(html.dark) .pd-tag { color: #ffc93c; }
+:where(html.dark) .pd-lead { color: #dbe6fb; }
+:where(html.dark) .pd-body { background: #17223f; }
+:where(html.dark) .pd-body h2 { color: #93bbff; }
+:where(html.dark) .pd-body p { color: #cbd6f2; }
+:where(html.dark) .pd-body ul { color: #cbd6f2; }
 :where(html.dark) .ai-pill { background: #243256; color: #93bbff; }
 :where(html.dark) .ai-hero { background: #0a2a5c; color: #fff; }
 :where(html.dark) .ai-crumb, :where(html.dark) .ai-tags { color: #ffc93c; }

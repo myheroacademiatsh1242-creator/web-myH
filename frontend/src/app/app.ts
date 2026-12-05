@@ -24,10 +24,20 @@ const PRELOAD = [
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, NavLine, Reveal, ThemeToggle],
   templateUrl: './app.html',
+  host: { '(window:scroll)': 'onScroll()' },
 })
 export class App {
   /** The phone menu, opened by the three-bar button. */
   protected readonly menu = signal(false);
+  /** Far enough down the page to offer the way back up. */
+  protected readonly scrolled = signal(false);
+  protected onScroll() {
+    this.scrolled.set(window.scrollY > 600);
+  }
+  protected toTop() {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+  }
   private readonly html = inject(DOCUMENT).documentElement;
   private readonly router = inject(Router);
   private readonly url = toSignal(

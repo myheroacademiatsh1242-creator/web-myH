@@ -376,16 +376,33 @@ app-audience li { padding: 22px; border-radius: 12px; background: #fff; box-shad
 .dt-related img.whole { object-fit: contain; }
 .dt-related h3 { margin-top: 14px; font-size: 15px; line-height: 18px; font-weight: 700; }
 .dt-related a { display: inline-block; margin-top: 12px; color: #265ed7; font-size: 13px; font-weight: 700; }
+.pd-hero { display: grid; grid-template-columns: minmax(0, 1fr) 450px; gap: 40px; align-items: stretch; padding: 36px 40px; border-radius: 16px; background: #0b1f4d; color: #fff; }
+.pd-copy { display: flex; flex-direction: column; padding-block: 6px; }
+.pd-tag { color: #ffc93c; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.app-detail .pd-hero h1 { margin-top: 14px; font-size: 40px; line-height: 50px; }
+.pd-lead { margin-top: auto; padding-top: 28px; color: #dbe6fb; font-size: 17px; line-height: 26px; }
+.pd-hero img { display: block; width: 100%; height: 310px; border-radius: 14px; object-fit: cover; }
+.pd-body { margin-top: 28px; padding: 36px 40px; border-radius: 16px; background: #fff; }
+.pd-body section + section { margin-top: 32px; }
+.pd-body h2 { color: #0a4a9f; font-size: 20px; line-height: 28px; font-weight: 700; }
+.pd-body p { margin-top: 10px; color: #37456a; font-size: 16px; line-height: 25px; }
+.pd-body ul { margin-top: 10px; padding-left: 20px; list-style: disc; color: #37456a; }
+.pd-body li + li { margin-top: 6px; }
 .pg-event-grid h2 a { color: inherit; }
 .pg-event-grid h2 a:is(:hover, :focus-visible) { text-decoration: underline; }
 @media (max-width: 900px) {
   .dt-top { grid-template-columns: minmax(0, 1fr); }
   .dt-related { grid-template-columns: repeat(2, 1fr); }
+  .pd-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px; }
+  .pd-hero img { height: auto; aspect-ratio: 450 / 310; }
 }
 @media (max-width: 560px) {
   .app-detail { padding-block: 28px 40px; }
   .app-detail h1 { font-size: 26px; line-height: 34px; }
+  .app-detail .pd-hero h1 { font-size: 28px; line-height: 36px; }
   .dt-card { padding: 16px; }
+  .pd-hero, .pd-body { padding: 20px; }
+  .pd-body section + section { margin-top: 24px; }
   .dt-related { grid-template-columns: 1fr; }
 }
 
