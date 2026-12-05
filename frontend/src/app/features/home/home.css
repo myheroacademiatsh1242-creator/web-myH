@@ -214,7 +214,7 @@ app-home .h-eyebrow { color: #1a4fbd; font-size: 14px; font-weight: 700; }
   .h-grid .big { grid-column: 1 / -1; }
   /* Half-width cards are too narrow for the description; the detail page has it. */
   .h-grid a:not(.big) figcaption span { display: none; }
-  .h-grid figcaption small { font-size: 12px; }
+  .h-grid figcaption small, .h-grid figcaption span { font-size: 12px; }
   .h-grid figcaption strong { font-size: 14px; line-height: 1.35; }
   .h-actions { flex-direction: column; gap: 12px; }
   .h-actions a { width: 100%; }

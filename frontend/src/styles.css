@@ -183,6 +183,8 @@ address a:hover { text-decoration: underline; }
   .fab { right: 8px; bottom: 10px; gap: 8px; }
   .fab > * { box-shadow: 0 3px 10px #0a16303d; }
   .fab-more { display: grid; }
+  /* Room under the © line so the chat button never sits on it. */
+  app-root > footer { padding-bottom: 72px; }
   .fab:not(.open) > a { display: none; }
   .fab > * { width: 44px; height: 44px; }
 }
