@@ -63,6 +63,8 @@ textarea { height: 66px; padding-block: 20px 0; resize: vertical; }
 app-root > footer { height: 393px; padding-top: 32px; overflow: hidden; color: #16356b; position: relative;
          background: linear-gradient(90deg, #07205a, #0b3a8c 38%, #1250ae 72%, #1a63c4); }
 .waves { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+/* Screen edge to 12px under the card's left side (.wrap is 1120px wide, centred). */
+.waves-left { width: max(28px, calc(50% - 548px)); }
 .card { position: relative; display: grid; grid-template-columns: 308px 302px 1fr; height: 289px; border: 1px solid #ffffffb0; border-radius: 22px; background: #d3e6fbd1; box-shadow: 0 8px 24px #00123a30; }
 .card > div { padding-top: 14px; }
 .card img.logo { display: block; width: 192px; height: auto; margin: -1px 0 0 20px; }
@@ -92,7 +94,7 @@ address a:hover { text-decoration: underline; }
   .bar { flex-wrap: wrap; padding-block: 8px; }
   nav { order: 1; width: 100%; margin: 4px 0 0; overflow-x: auto; }
   app-root > footer { height: auto; padding-bottom: 24px; }
-  .card { grid-template-columns: 1fr 1fr; height: auto; padding-bottom: 20px; }
+  .card { grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; padding-bottom: 20px; }
   .loc { grid-column: 1 / -1; padding-inline: 20px; }
   .legal span:first-child { margin-left: 0; }
 }
@@ -110,12 +112,16 @@ address a:hover { text-decoration: underline; }
   header nav::after { display: none; }
   .hero { height: auto; padding-block: 32px; }
   h1 { font-size: 32px; line-height: 42px; }
-  .contact, .card { grid-template-columns: 1fr; }
+  /* minmax(0, …) lets the 465px map shrink instead of stretching the column past the card. */
+  .contact, .card { grid-template-columns: minmax(0, 1fr); }
   .cta, .lang { flex: none; }
   .card address, .card > div:nth-child(2) { padding-inline: 20px 12px; }
   .card > div:nth-child(2) address { padding: 0; }
   .route { padding-top: 56px; }
   .legal { flex-direction: column; gap: 4px; text-align: center; }
+  .place { margin-left: 0; }
+  .info li { height: auto; min-height: 90px; padding-block: 12px; }
+  textarea { height: 120px; }
 }
 @media (max-width: 375px) {
   .bar { gap: 6px; padding-inline: 8px; }
@@ -158,7 +164,8 @@ address a:hover { text-decoration: underline; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Quick contact buttons, bottom right on every page. */
-.fab { position: fixed; right: 20px; bottom: 20px; z-index: 900; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+/* width/margin/overflow undo the site-wide `nav` rules meant for the menu. */
+.fab { position: fixed; right: 20px; bottom: 20px; z-index: 900; width: auto; margin: 0; overflow: visible; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .fab > * { display: grid; place-items: center; width: 50px; height: 50px; border: 0; border-radius: 50%; color: #fff; cursor: pointer; box-shadow: 0 6px 16px #0a16303d; transition: scale .2s ease; }
 .fab > *:is(:hover, :focus-visible) { scale: 1.08; }
 .fab > *:focus-visible { outline: 3px solid #fdb21d; outline-offset: 3px; }
@@ -170,16 +177,20 @@ address a:hover { text-decoration: underline; }
 .fab .ring { animation: fab-ring 2s ease-out infinite; }
 .fab-zalo.ring { --ring: #0068ff38; }
 .fab-call.ring { --ring: #1a9d4a38; }
+.fab-more { display: none; background: #ff8a14; --ring: #ff8a1440; }
 @keyframes fab-ring { 0% { box-shadow: 0 0 0 0 var(--ring); } 70%, 100% { box-shadow: 0 0 0 12px #0000; } }
 @media (max-width: 560px) {
-  .fab { right: 12px; bottom: 12px; gap: 10px; }
+  .fab { right: 8px; bottom: 10px; gap: 8px; }
+  .fab > * { box-shadow: 0 3px 10px #0a16303d; }
+  .fab-more { display: grid; }
+  .fab:not(.open) > a { display: none; }
   .fab > * { width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fab .ring { animation: none; box-shadow: 0 0 0 8px var(--ring); }
 }
 .link { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
-.pg-row .link { color: #1a4fbd; }
+.pg-row .link { color: #1a4fbd; white-space: nowrap; }
 .link:hover { text-decoration: underline; }
 
 /* Popups (shared/modal). */

@@ -4,7 +4,14 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
-## 05/12/2026 — 7 trang chi tiết dự án ở Trang chủ (CHƯA COMMIT)
+## 05/12/2026 — hoàn thiện bản điện thoại
+
+- Hai Sonnet rà 20+ trang ở 390/360px (báo cáo trong scratchpad, không lưu repo): không trang nào cuộn ngang. Đã sửa: chân trang tràn bản đồ; cụm nút nổi trên điện thoại gộp vào 1 nút cam bấm mới bung Zalo/Messenger/Gọi; Liên hệ (huy hiệu, thẻ địa chỉ, ô nội dung 120px); chỉ số 3 cột Dự án/Giải pháp; dấu ● trang Lĩnh vực; thẻ dự án nhỏ ở trang chủ ẩn mô tả; ảnh "Dự án khác" không cắt dải; link Quay lại/Đọc tiếp dễ bấm; "Details →" không gãy dòng.
+- Cụm nút nổi: sửa lệch giữa ở màn hẹp (quy tắc `nav` chung), nút lên đầu trang hiện đúng sau khi tải lại.
+- Chân trang màn rộng (>1440px): sóng trái tách SVG riêng `.waves-left`, luôn chạy tới mép khung.
+- Chờ quyết: hiệu ứng cuộn dài trang chủ trên điện thoại (`.h-cine` 330vh, vòng số liệu 300vh) — rút ngắn/tắt không? Nút header (ba gạch 32px, EN/VI, sáng/tối) hơi nhỏ nhưng hết chỗ ở 360px.
+
+## 05/12/2026 — 7 trang chi tiết dự án ở Trang chủ (đã commit `2e138fe` và push cùng `d23ffe1`)
 
 - Lưới "Dự án của chúng tôi" (VI + EN) nay có 7 thẻ, thêm "Kết nối và hợp tác"; mỗi thẻ là ảnh sạch + chữ HTML, bấm mở `/du-an/<slug>` (và `/en/du-an/<slug>`). Nút "Quay lại danh sách dự án" về `/#du-an`.
 - Dữ liệu chung ở `features/detail/projects.ts` (chữ VI chép nguyên từ Figma, đã đối chiếu; EN do Gemini dịch, Figma không có EN). Trang: `project-detail.html`, CSS `.pd-*` trong `pages.css`, đã chạy lại `gen-dark.py`.

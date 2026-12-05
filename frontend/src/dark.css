@@ -39,6 +39,7 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .fab-zalo { background: #094dae; }
 :where(html.dark) .fab-mess { background: #0a59b5; }
 :where(html.dark) .fab-call { background: #1a9d4a; }
+:where(html.dark) .fab-more { background: #ff8a14; }
 :where(html.dark) .link { border: 0; background: none; }
 :where(html.dark) .pg-row .link { color: #93bbff; }
 :where(html.dark) dialog.modal { border: 0; background: #17223f; color: #cbd6f2; }

@@ -332,6 +332,13 @@ app-topic ol { list-style: none; }
   .pg-signup aside h2 { font-size: 24px; line-height: 34px; }
   .pg-form h2 { font-size: 24px !important; line-height: 34px !important; }
   .pg-stats dt { font-size: 24px; }
+  .pg-stats { column-gap: 12px; }
+  /* Keep the dot beside its title instead of alone on a line. */
+  .pg-dots li { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; }
+  .pg-dots li::before { grid-row: span 2; line-height: 32px; }
+  .pg-dots strong { margin-top: 4px; }
+  .pg-form textarea { height: 120px; }
+  .pg-article h3 { min-height: 0; }
   .pg-trio { gap: 8px; }
   .pg-trio li { padding-inline: 4px; }
   .pg-trio b { font-size: 26px; }
@@ -354,7 +361,7 @@ app-audience li { padding: 22px; border-radius: 12px; background: #fff; box-shad
 /* Story and project pages (features/detail). */
 .app-detail { display: block; padding-block: 48px 56px; background: #f2f7fb; color: #0b1b3f; }
 .app-detail ul { list-style: none; }
-.dt-back { display: inline-block; margin-bottom: 24px; color: #265ed7; font-size: 15px; font-weight: 700; }
+.dt-back { display: inline-block; margin-bottom: 16px; padding-block: 8px; color: #265ed7; font-size: 15px; font-weight: 700; }
 .dt-top { display: grid; grid-template-columns: minmax(0, 1fr) 322px; gap: 24px; align-items: start; }
 .dt-card { padding: 24px; border-radius: 14px; background: #fff; }
 .dt-tag { color: #265ed7; font-size: 12px; font-weight: 700; }
@@ -375,7 +382,7 @@ app-audience li { padding: 22px; border-radius: 12px; background: #fff; box-shad
 .dt-related img { display: block; width: 100%; height: 130px; object-fit: cover; border-radius: 8px; }
 .dt-related img.whole { object-fit: contain; }
 .dt-related h3 { margin-top: 14px; font-size: 15px; line-height: 18px; font-weight: 700; }
-.dt-related a { display: inline-block; margin-top: 12px; color: #265ed7; font-size: 13px; font-weight: 700; }
+.dt-related a { display: inline-block; margin-top: 2px; padding-block: 10px; color: #265ed7; font-size: 13px; font-weight: 700; }
 .pd-hero { display: grid; grid-template-columns: minmax(0, 1fr) 450px; gap: 40px; align-items: stretch; padding: 36px 40px; border-radius: 16px; background: #0b1f4d; color: #fff; }
 .pd-copy { display: flex; flex-direction: column; padding-block: 6px; }
 .pd-tag { color: #ffc93c; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
@@ -404,6 +411,8 @@ app-audience li { padding: 22px; border-radius: 12px; background: #fff; box-shad
   .pd-hero, .pd-body { padding: 20px; }
   .pd-body section + section { margin-top: 24px; }
   .dt-related { grid-template-columns: 1fr; }
+  /* One full-width column: a fixed 130px height would crop the photo to a strip. */
+  .dt-related img { height: auto; aspect-ratio: 16 / 10; }
 }
 
 /* Chi tiết dự án MYH-AILab */

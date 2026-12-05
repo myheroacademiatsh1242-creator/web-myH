@@ -199,6 +199,7 @@ app-home .h-eyebrow { color: #1a4fbd; font-size: 14px; font-weight: 700; }
 }
 @media (max-width: 760px) {
   app-home .h-title { font-size: 26px; line-height: 34px; }
+  .h-more { margin-left: 0; }
   .h-highlights, .h-feature { grid-template-columns: 1fr; }
   .h-controls .arrow + .dot { margin-left: 0; }
   .h-controls .dot { width: 24px; }
@@ -211,6 +212,10 @@ app-home .h-eyebrow { color: #1a4fbd; font-size: 14px; font-weight: 700; }
   .h-orbit.pinned .h-stats dl { row-gap: 8px; }
   .h-grid { grid-template-columns: 1fr 1fr; }
   .h-grid .big { grid-column: 1 / -1; }
+  /* Half-width cards are too narrow for the description; the detail page has it. */
+  .h-grid a:not(.big) figcaption span { display: none; }
+  .h-grid figcaption small { font-size: 12px; }
+  .h-grid figcaption strong { font-size: 14px; line-height: 1.35; }
   .h-actions { flex-direction: column; gap: 12px; }
   .h-actions a { width: 100%; }
 }

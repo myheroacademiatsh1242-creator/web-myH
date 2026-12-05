@@ -28,12 +28,17 @@
 
 <footer>
   <!-- shortcut: wave lines are hand-approximated; swap in the exported SVG from Figma when available -->
-  <svg class="waves" viewBox="0 0 1440 393" preserveAspectRatio="none" aria-hidden="true">
+  <!-- The left bundles run from the screen edge to the card, whatever the screen width. -->
+  <svg class="waves waves-left" viewBox="0 0 170 393" preserveAspectRatio="none" aria-hidden="true">
     <g stroke="#5b8fe0" stroke-opacity=".5">
       <path d="M0 22C50 105 90 135 170 150M0 42C50 120 90 145 170 157M0 62C50 135 90 156 170 164M0 82C50 148 90 167 170 171M0 102C50 161 90 178 170 178M0 122C50 172 90 188 170 185M0 142C50 184 90 194 170 192"/>
     </g>
     <g stroke="#e0a06a" stroke-opacity=".65">
       <path d="M0 200C50 204 100 196 170 193M0 218C50 214 100 201 170 198M0 236C50 222 100 205 170 202M0 254C50 230 100 209 170 207M0 272C50 238 100 214 170 211M0 292C50 246 100 218 170 216M0 312C50 258 100 224 170 220"/>
+    </g>
+  </svg>
+  <svg class="waves" viewBox="0 0 1440 393" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="#e0a06a" stroke-opacity=".65">
       <path d="M380 315c60 40 130 40 210 0M390 315c60 33 120 33 195 0M400 315c55 26 110 26 175 0"/>
       <path d="M940 320c100 110 340 80 500-90M955 320c100 98 330 72 485-70M970 320c100 86 320 62 470-50M985 320c100 74 310 52 455-32M1000 320c100 62 300 42 440-14"/>
     </g>
@@ -64,11 +69,18 @@
   <div class="wrap legal"><span>© 2026 MYH Academy. All rights reserved.</span><span>{{ en() ? 'Building knowledge, guiding the future' : 'Kiến tạo tri thức - Dẫn lối tương lai' }}</span></div>
 </footer>
 
-<nav class="fab" [attr.aria-label]="en() ? 'Quick contact' : 'Liên hệ nhanh'">
+<nav class="fab" [class.open]="contactOpen()" [attr.aria-label]="en() ? 'Quick contact' : 'Liên hệ nhanh'">
   @if (scrolled()) {
     <button type="button" class="fab-top" (click)="toTop()" [attr.aria-label]="en() ? 'Back to top' : 'Lên đầu trang'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
   }
   <a class="fab-zalo ring" href="https://zalo.me/pc" target="_blank" rel="noopener" [attr.aria-label]="en() ? 'Chat on Zalo (opens in a new tab)' : 'Nhắn Zalo (mở tab mới)'"><b aria-hidden="true">Zalo</b></a>
   <a class="fab-mess" href="https://m.me/myh.vn" target="_blank" rel="noopener" [attr.aria-label]="en() ? 'Chat on Messenger (opens in a new tab)' : 'Nhắn Messenger (mở tab mới)'"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2C6.4 2 2 6.1 2 11.3c0 2.9 1.4 5.4 3.7 7.1V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.2S17.6 2 12 2z"/><path fill="#0a7cff" d="m13.1 14.3-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7z"/></svg></a>
   <a class="fab-call ring" href="tel:0703909333" [attr.aria-label]="(en() ? 'Call ' : 'Gọi ') + '070 390 9333'"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M22 17v3a2 2 0 0 1-2 2A19 19 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 1.7l.7 3.3a2 2 0 0 1-.6 1.9L8 10a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 1.9-.6l3.3.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  <button type="button" class="fab-more ring" [attr.aria-expanded]="contactOpen()" (click)="contactOpen.update((o) => !o)" [attr.aria-label]="contactOpen() ? (en() ? 'Close contact options' : 'Đóng liên hệ') : (en() ? 'Contact options' : 'Mở liên hệ')">
+    @if (contactOpen()) {
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    } @else {
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.7 2 11.3c0 2.4 1.2 4.6 3.2 6.1L4.5 21l4-2.1c1.1.3 2.300.5 3.500.5 5.500 0 10-3.700 10-8.200S17.500 3 12 3zm-4 9.500a1.300 1.300 0 1 1 0-2.600 1.300 1.300 0 0 1 0 2.600zm4 0a1.300 1.300 0 1 1 0-2.600 1.300 1.300 0 0 1 0 2.600zm4 0a1.300 1.300 0 1 1 0-2.600 1.300 1.300 0 0 1 0 2.600z"/></svg>
+    }
+  </button>
 </nav>

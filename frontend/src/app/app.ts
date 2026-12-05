@@ -31,6 +31,8 @@ export class App {
   protected readonly menu = signal(false);
   /** Far enough down the page to offer the way back up. */
   protected readonly scrolled = signal(false);
+  /** Phones show the contact buttons only after tapping the chat button, so they cover less of the page. */
+  protected readonly contactOpen = signal(false);
   protected onScroll() {
     this.scrolled.set(window.scrollY > 600);
   }
@@ -65,6 +67,7 @@ export class App {
 
     // Fetch them while the visitor reads, so a slow network doesn't show blank boxes after a page change.
     afterNextRender(() => {
+      this.onScroll(); // a reload can restore the scroll position before the listener exists
       const load = () => PRELOAD.forEach((src) => (new Image().src = src));
       if ('requestIdleCallback' in window) requestIdleCallback(load);
       else setTimeout(load, 2000);
