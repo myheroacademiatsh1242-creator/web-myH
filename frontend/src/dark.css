@@ -232,10 +232,15 @@ html.dark { color-scheme: dark; }
 :where(html.dark) .pg-tabs.outline button { border: 1px solid #2e3d66; }
 :where(html.dark) .pg-tabs.outline button[aria-pressed="true"] { background: #15346b; }
 :where(html.dark) .pg-partner > small { color: #aab9de; }
-:where(html.dark) .pg-lab { background: #10244b; color: #fff; }
-:where(html.dark) .pg-lab > p:not(.pg-badge) { color: #dbe4f5; }
-:where(html.dark) .pg-lab > small { color: #c3d2f2; }
-:where(html.dark) .pg-lab > a { background: #214794; }
+:where(html.dark) .pg-lab { background: #17223f; color: #cbd6f2; }
+:where(html.dark) .pg-lab .pg-badge { background: #0f1830; color: #93bbff; }
+:where(html.dark) .pg-lab > p:not(.pg-badge) { color: #cbd6f2; }
+:where(html.dark) .pg-lab .pg-stats dd { color: #cbd6f2; }
+:where(html.dark) .pg-lab .pg-stats div:nth-child(1) dt { color: #ffc15c; }
+:where(html.dark) .pg-lab .pg-stats div:nth-child(2) dt { color: #93bbff; }
+:where(html.dark) .pg-lab .pg-stats div:nth-child(3) dt { color: #5ee2a8; }
+:where(html.dark) .pg-lab > small { color: #aab9de; }
+:where(html.dark) .pg-lab > a { background: #214794; color: #fff; }
 :where(html.dark) .pg-trio li { background: #17223f; }
 :where(html.dark) .pg-trio span { color: #cbd6f2; }
 :where(html.dark) .pg-wil > .pg-tag { background: #243256; color: #93bbff; }

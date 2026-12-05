@@ -1,0 +1,58 @@
+/* Light theme only: the navy blocks inside page bodies become pale. Not read by tools/gen-dark.py,
+   so the dark theme keeps its original colours. */
+
+/* Home */
+html:not(.dark) .h-steps article { background: #fff; color: #37456a; }
+html:not(.dark) .h-steps p { color: #0f1b3a; }
+html:not(.dark) .h-assess { background: #fff; color: #0f1b3a; }
+html:not(.dark) .h-assess p { color: #37456a; }
+html:not(.dark) .h-scale { background: #f3f7fd; border-color: #b9d0f5; }
+html:not(.dark) .h-scale li { color: #37456a; }
+html:not(.dark) .h-scale li.on { color: #8f4f06; }
+html:not(.dark) .h-assess svg > g:first-child { stroke: #2560d6; }
+html:not(.dark) .h-assess svg > path[fill="#eef9ff"] { stroke: #5b9cf0; stroke-width: 2px; }
+html:not(.dark) .h-assess svg > path[stroke="#9fe3ff"] { stroke: #5b9cf0; }
+html:not(.dark) .h-assess .h-dot { fill: #2560d6; }
+html:not(.dark) .h-pill:focus-visible rect { stroke: #fbb11c; }
+html:not(.dark) .h-join { background: #f3f7fd; color: #0f1b3a; }
+html:not(.dark) .h-actions a:not(.primary) { background: #fff; box-shadow: inset 0 0 0 1px #b9d0f5; }
+html:not(.dark) .h-hotline { background: #fff; box-shadow: 0 6px 18px #1b4b901f; }
+html:not(.dark) .h-hotline strong { color: #8f4f06; }
+html:not(.dark) .h-hotline p { color: #37456a; }
+html:not(.dark) .h-join figure { border-color: #d6e0f2; background: #fff; }
+html:not(.dark) .h-join figcaption { color: #37456a; }
+
+/* Fields, solutions, projects: the former navy and night bands */
+html:not(.dark) :is(.pg-sec.navy, .pg-sec.night) { background: #f3f7fd; color: #0f1b3a; }
+html:not(.dark) :is(.pg-sec.navy, .pg-sec.night) .pg-card:is(.glass, .pg-audience) { background: #fff; color: #0f1b3a; box-shadow: 0 6px 18px #1b4b901f; }
+html:not(.dark) :is(.navy, .night) .pg-sub { color: #37456a; }
+html:not(.dark) :is(.navy, .night) .pg-eyebrow.gold { color: #8f4f06; }
+html:not(.dark) .pg-card.glass > p { color: #37456a; }
+html:not(.dark) .pg-card.glass h3.sub { color: #8f4f06; }
+html:not(.dark) .pg-banner p { color: #37456a; }
+html:not(.dark) .pg-banner small { color: #8f4f06; }
+html:not(.dark) .pg-card.glass .pg-icon { background: #fff7e6; color: #8f4f06; }
+html:not(.dark) .pg-card.glass .pg-ring { background: conic-gradient(#fbb11c calc(var(--p) * 1%), #dbe4f5 0); }
+html:not(.dark) .pg-card.pg-audience > .pg-tag { background: #eaf1ff; color: #1a4fbd; }
+html:not(.dark) .pg-audience > a { background: #eaf1ff; color: #1a4fbd; }
+html:not(.dark) .pg-sec.navy .pg-checks li::before { color: #047857; }
+html:not(.dark) .pg-review > span { color: #b45309; }
+html:not(.dark) .pg-review blockquote { color: #37456a; }
+html:not(.dark) .pg-review small { color: #52618a; }
+
+/* Call-to-action and sign-up panels */
+html:not(.dark) .pg-cta { background: #fff; color: #0f1b3a; box-shadow: 0 12px 30px #1b4b901f; }
+html:not(.dark) .pg-signup aside { border-radius: 14px; background: #f3f7fd; color: #0f1b3a; }
+html:not(.dark) :is(.pg-cta, .pg-signup aside) > p:not(.pg-badge) { color: #37456a; }
+html:not(.dark) :is(.pg-cta, .pg-signup aside) :is(.pg-badge, .pg-btn.dark) { background: #eaf1ff; color: #1a4fbd; }
+html:not(.dark) .pg-cta li { color: #52618a; }
+html:not(.dark) .pg-cta li strong { color: #0f1b3a; }
+html:not(.dark) .pg-signup aside > small { color: #37456a; }
+html:not(.dark) .pg-signup aside li::before { color: #8f4f06; }
+html:not(.dark) .pg-signup aside li small { color: #52618a; }
+html:not(.dark) .pg-file { background: #fff; }
+html:not(.dark) .pg-file :is(span, small) { color: #52618a; }
+
+/* Topic sub-pages */
+html:not(.dark) .t-next aside { background: #eaf1ff; color: #0f1b3a; }
+html:not(.dark) .t-next aside p { color: #37456a; }

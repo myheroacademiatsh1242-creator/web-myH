@@ -50,29 +50,5 @@
   }</script>
   <noscript><style>#splash { display: none; }</style></noscript>
   <app-root></app-root>
-  <!-- Chế độ sửa, chỉ trên máy mình: chạy tools/sua-web.py rồi mở /?sua (tắt: /?sua=0). -->
-  <script>if (location.hostname === 'localhost') {
-    const q = new URLSearchParams(location.search).get('sua');
-    if (q !== null) localStorage.setItem('sua', q === '0' ? '' : '1');
-    const load = () => document.body.append(Object.assign(document.createElement('script'), {
-      src: 'http://localhost:4300/sua.js',
-      onerror() { this.remove(); alert('Chưa chạy công cụ sửa: bấm đúp sua-web.bat rồi thử lại.'); },
-    }));
-    if (localStorage.getItem('sua')) load();
-    // Bấm Y 4 lần liền để hiện / ẩn công cụ sửa. e.code: bộ gõ tiếng Việt không làm lệch phím.
-    let count = 0, last = 0;
-    addEventListener('keydown', (e) => {
-      if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
-      count = e.code !== 'KeyY' ? 0 : e.timeStamp - last < 800 ? count + 1 : 1;
-      last = e.timeStamp;
-      if (count < 4) return;
-      count = 0;
-      if (!localStorage.getItem('sua')) { localStorage.setItem('sua', '1'); load(); return; }
-      if (!document.getElementById('sua-web')) return load();
-      localStorage.setItem('sua', '');
-      localStorage.setItem('suaBat', '0');
-      location.replace(location.pathname);
-    });
-  }</script>
 </body>
 </html>

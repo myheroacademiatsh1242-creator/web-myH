@@ -4,84 +4,126 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
-## 04/12/2026 — sửa nội dung (CHƯA COMMIT)
+## 04/12/2026 — bỏ nền xanh đậm ở giao diện sáng
+
+- Trang chủ (3 thẻ quy trình, Đánh giá hiện trạng, Gia nhập MYH), Lĩnh vực, Giải pháp, Dự án và các trang chủ đề: khối nền xanh đậm đổi sang nền sáng. Quy tắc nằm trong frontend/src/light.css (chỉ áp giao diện sáng, gen-dark.py không đọc nên giao diện tối giữ nguyên).
+- Dải logo đối tác dùng img/home/partners.webp (đã tách nền xanh); partners.jpg cũ không còn dùng.
+- Còn giữ màu: banner đầu các trang, đầu trang Lab AI, khung ảnh "hoạt động mới nhất", chân trang.
+
+## 04/12/2026 — gỡ chế độ sửa
+
+- Đã xoá hẳn chế độ sửa theo yêu cầu: sua-web.bat, tools/sua-web.py, tools/sua-web.js và đoạn script cuối index.html. Các mục cũ nhắc tới chúng không còn dùng được. Bản sao lưu ảnh trong sao-luu/ vẫn giữ.
+
+## 04/12/2026 — sửa nội dung
+
+- Bỏ hộp thoại 'Chưa chạy công cụ sửa' ở localhost: chưa chạy sua-web.bat thì trang im lặng, chế độ sửa vẫn dùng như cũ.
+
+## 04/12/2026 — sửa nội dung
+
+- Trang Dự án: thẻ Phòng Lab AI ở giao diện sáng đổi từ nền xanh đậm sang nền trắng (cả bản tiếng Anh); đã chạy lại tools/gen-dark.py, giao diện tối nay dùng màu thẻ tối chung.
+
+## 04/12/2026 — BÀN GIAO sang phiên mới (đọc mục này trước)
+
+**Trạng thái:** toàn bộ việc ngày 04/12 đã commit và push (`623038e`), Vercel build thành công. Các mục dưới ghi "CHƯA COMMIT" là chữ cũ, thực ra đã lên web. Chỉ còn mục ghi chú này chưa commit. Test 34/34. Chưa mở web thật trên trình duyệt để soát từng trang.
+
+**Máy chủ trên máy đã tắt hết:** web `cd frontend && npx ng serve`; chế độ sửa `sua-web.bat`; link tạm cloudflared chạy lại khi cần.
+
+**Chờ người dùng quyết**
+- Link kênh TikTok và YouTube của myH (chân trang đang trỏ trang chủ chung).
+- Trang Lab AI (`/du-an/phong-lab-ai`) chép nguyên chữ Figma: "Chưa tìm thấy nguồn công khai xác nhận…", "trong bản thiết kế" — giữ, sửa hay bỏ? Thẻ ngoài lại ghi số như thật.
+- Chữ thẻ thứ 3 (Giải pháp, quy trình) và thẻ 01 (Môi trường) nhỏ hơn thẻ bên cạnh do theo Figma — có cho đều không?
+- Ảnh có thể lệch chữ: Đội ngũ (ảnh lớp toàn sinh viên), "Không gian sáng tạo" (bàn trưng bày basalte), thẻ "Đại học – Cao đẳng" (ảnh trường Trung cấp), ảnh Chất lượng ghi Đại học Văn Hiến.
+- Chữ chú thích cũ chưa khớp ảnh mới: khối chữ ở ảnh đầu trang Dự án, thẻ Lab AI, dòng "Nội dung đề xuất · Ảnh minh họa" ở các trang chủ đề.
+- Trang "Kết nối doanh nghiệp" và ảnh bài "Kết nối tri thức": có thay ảnh không?
+- Khung Mobile trên Figma (chờ từ 30/11).
+
+**Chưa làm**
+- Hiệu ứng rê chuột nút Trang chủ (`.h-button`, `.h-all`, `.h-more`, `.h-actions a`).
+- Nút "Tải Brochure PDF" và "Tìm hiểu thêm" ở Trang chủ chưa dẫn đi đâu.
+- Xóa dòng "TEST Claude" trong Supabase và kiểm tra `ip_hash`; chữ sứ mệnh / giá trị cốt lõi đang lệch nhau.
+- Chưa xem trên trình duyệt: bản tiếng Anh, giao diện tối, điện thoại cho các thay đổi cuối ngày.
+- `features/home/home.css.orig` là file thừa, đừng commit.
+
+---
+
+## 04/12/2026 — sửa nội dung
 
 - Nút Tìm hiểu thêm ở dự án Phòng Lab AI (trang Dự án) nay mở trang chi tiết /du-an/phong-lab-ai (và /en/...), làm theo khung Figma MYH-AILab · Chi tiết dự án; ảnh dùng chung với thẻ (lab.jpg).
 
-## 04/12/2026 — sửa nội dung (CHƯA COMMIT)
+## 04/12/2026 — sửa nội dung
 
 - Chân trang: gắn link Facebook, TikTok, YouTube, LinkedIn (mở tab mới). TikTok và YouTube mới là trang chủ chung, chờ link kênh myH.
 
-## 04/12/2026 — sửa nội dung (CHƯA COMMIT)
+## 04/12/2026 — sửa nội dung
 
 - Trang Môi trường: thay 3 ảnh thẻ (phòng máy, thư viện, bàn trưng bày) bằng ảnh thật đặt rời dưới khung Figma; ảnh trưng bày đã bỏ logo myH và dải HUNGHAU.
 
-## 04/12/2026 — sửa nội dung (CHƯA COMMIT)
+## 04/12/2026 — sửa nội dung
 
 - Trang Đội ngũ và Môi trường: thay ảnh chính bằng ảnh thật đặt rời trên khung Figma (Môi trường dùng file mới img/topics/moi-truong.jpg). Trang chủ: 4 ô điểm nổi bật thành thẻ nổi, có dòng Xem chi tiết →, rê chuột nhấc lên (VI + EN).
 
-## 04/12/2026 — sửa nội dung (CHƯA COMMIT)
+## 04/12/2026 — sửa nội dung
 
 - Trang Giải pháp: 4 thẻ quy trình bị chìm vì trùng màu nền khối — đổi sang nền trắng, bóng nhẹ (cả chế độ tối, đã chạy gen-dark.py).
 
-## 04/12/2026 — sửa nội dung (CHƯA COMMIT)
+## 04/12/2026 — sửa nội dung
 
 - Trang Chất lượng hàng đầu: thay ảnh bằng ảnh trao chứng nhận kiểm định trong Figma (đã bỏ logo myH và viền bo góc), sửa alt hai ngôn ngữ.
 
-## 04/12/2026 — sửa nội dung (CHƯA COMMIT)
+## 04/12/2026 — sửa nội dung
 
 - Trang Bài viết và sự kiện: cắt logo, watermark, dải HUNGHAU và khung viền khỏi 7 ảnh thẻ (news-2..8) và 8 ảnh trang chi tiết (story-1..8); bản gốc ở sao-luu/anh-truoc-cat-logo/. Lệnh xoa của tools/sua-web.py nay chép được nền đè lên logo (@dx,dy) và cắt 4 mép (--cat).
 
-## 04/12/2026 — sửa nội dung (CHƯA COMMIT)
+## 04/12/2026 — sửa nội dung
 
 - Trang Dự án: ảnh khối đào tạo theo đơn đặt hàng (`img/pages/wil.jpg`, VI + EN) thay ảnh AI bằng ảnh thật 3 người bên laptop (bản gốc trong `anh-moi/da-cat/`).
 
-## 04/12/2026 — sửa nội dung (CHƯA COMMIT)
+## 04/12/2026 — sửa nội dung
 
 - Trang Tầm nhìn dùng ảnh chụp từ trên cao đội hình chữ myH (`img/topics/tam-nhin.jpg`). Công cụ `tools/sua-web.py` có thêm lệnh dòng: `ds`, `anh`, `chu`, `hoan-tac`, `ghi` (xem `python tools/sua-web.py help`).
 
-## 04/12/2026 — ảnh khối "Kết nối hợp tác" (CHƯA COMMIT)
+## 04/12/2026 — ảnh khối "Kết nối hợp tác"
 
 - Trang chủ và `/hop-tac` (VI + EN) dùng `img/home/ket-noi-hop-tac.jpg` (nhóm sinh viên, ảnh rời Figma). `campus.jpg` giữ cho trang Môi trường. Đã hỏi: trang "Kết nối doanh nghiệp" có đổi theo không (chưa trả lời).
 
-## 04/12/2026 — trang chi tiết dự án dùng chung ảnh với thẻ (CHƯA COMMIT)
+## 04/12/2026 — trang chi tiết dự án dùng chung ảnh với thẻ
 
 - `features/detail/cases.ts` lấy `image` từ thẻ ở trang Lĩnh vực (`program-5/1/4.jpg`), thay một chỗ là đổi cả hai. Ảnh `case-*.jpg` cũ chuyển vào `sao-luu/anh-case-cu/`. (Các ghi chú trước nói trang chi tiết còn ảnh cũ: hết đúng.)
 
-## 04/12/2026 — ảnh thẻ Song bằng trang Lĩnh vực (CHƯA COMMIT)
+## 04/12/2026 — ảnh thẻ Song bằng trang Lĩnh vực
 
 - `img/home/program-4.jpg` = ảnh nhóm sinh viên trong thư viện (ảnh rời trong Figma), 934×503. Cả 3 thẻ dự án đã là ảnh thật; 3 trang chi tiết vẫn dùng `case-*.jpg` cũ.
 
-## 04/12/2026 — chế độ sửa web trên trình duyệt (CHƯA COMMIT)
+## 04/12/2026 — chế độ sửa web trên trình duyệt
 
 - Mở `sua-web.bat` (hoặc `python tools/sua-web.py` + `http://localhost:4200/?sua`; tắt `?sua=0`); hoặc bấm Y 4 lần liền để hiện / ẩn. Bấm chữ để sửa; bấm ảnh / kéo thả / Ctrl+V để thay (tự cắt khung, cắt dải HUNGHAU và logo); nút Hoàn tác. Bản cũ lưu ở `sao-luu/sua-web/`.
 - File: `tools/sua-web.py`, `tools/sua-web.js`, một đoạn script cuối `frontend/src/index.html` (chỉ chạy khi hostname là localhost). Tự kiểm: `python tools/sua-web.py --test`.
 - Không sửa được: chữ ghép từ biến (MODULE 01, lời nhận xét trong ngoặc kép), ảnh nền CSS, thêm/bớt khối. Khoảng 8/10 đoạn chữ sửa thẳng, phần lặp nhiều chỗ thì hỏi chỗ nào.
 
-## 04/12/2026 — ảnh thẻ Smart Campus trang Lĩnh vực (CHƯA COMMIT)
+## 04/12/2026 — ảnh thẻ Smart Campus trang Lĩnh vực
 
 - `img/home/program-1.jpg` = ảnh phòng máy tính (ảnh rời trong Figma), 825×444. Trang chi tiết `linh-vuc/smart-campus` vẫn dùng `case-smart-campus.jpg` cũ.
 
-## 04/12/2026 — ảnh thẻ AI-Vision trang Lĩnh vực (CHƯA COMMIT)
+## 04/12/2026 — ảnh thẻ AI-Vision trang Lĩnh vực
 
 - `img/home/program-5.jpg` = ảnh đeo kính VR (ảnh rời trong Figma), đã xóa logo myH và dải HungHau. Trang chi tiết `linh-vuc/ai-vision` vẫn dùng `case-ai-vision.jpg` cũ: chưa hỏi.
 
-## 04/12/2026 — 3 ảnh "Đối tượng áp dụng" trang Giải pháp (CHƯA COMMIT)
+## 04/12/2026 — 3 ảnh "Đối tượng áp dụng" trang Giải pháp
 
 - `audience-1` = Trường Trung cấp Vạn Tường (theo người dùng; ảnh rời `image 117` trong Figma, đã xóa nút ✕ và logo góc). `audience-2`, `audience-3` = ảnh theo Figma (subagent chụp: sân khấu kỷ niệm, khu xem thiết bị). Đều là bản chụp màn hình. Test 34/34.
 - Như vậy mục "ảnh thẻ đối tượng 2 và 3" ở phần rà Figma đã xong.
 
-## 04/12/2026 — ảnh thẻ Phòng Lab AI trang Dự án (CHƯA COMMIT)
+## 04/12/2026 — ảnh thẻ Phòng Lab AI trang Dự án
 
 - `img/pages/lab.jpg` = ảnh bắt tay trong phòng học thông minh (ảnh rời mới trong Figma, cạnh khung Dự án), đã cắt logo và dải HungHau. Bản chụp 748×596, có file gốc thì thay.
 
-## 04/12/2026 — rà toàn bộ Figma (CHƯA COMMIT)
+## 04/12/2026 — rà toàn bộ Figma
 
 - Khung trên Page 1 đã dựng đủ, trừ đăng nhập/đăng ký (đã bỏ theo quyết định) và nội dung khung Mobile (chờ quyết định từ 30/11). 2 trang Wireframe chỉ là phác thảo.
 - Sửa lỗi do mình: thay `field-hero.jpg` làm đổi luôn ảnh trang Tầm nhìn; nay Tầm nhìn dùng `img/topics/tam-nhin.jpg` (ảnh cũ).
 - Còn thiếu, chờ người dùng bảo làm: ảnh mới trong Figma ở thẻ đối tượng 2 và 3 (Giải pháp) và đầu trang Chất lượng hàng đầu; hover cho nút Trang chủ (`.h-button`, `.h-all`, `.h-more`, `.h-actions a`); 6 ảnh rời chưa dùng.
 
-## 04/12/2026 — số ở đầu trang Giải pháp đếm tăng dần (CHƯA COMMIT)
+## 04/12/2026 — số ở đầu trang Giải pháp đếm tăng dần
 
 - Gắn `appCount` (như trang Dự án) cho 99.4% / 180K+ / 65+, cả VI và EN. Test 34/34.
 
@@ -97,7 +139,7 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
-## 04/12/2026 (chiều) — số 01–03, dải logo (CHƯA COMMIT)
+## 04/12/2026 (chiều) — số 01–03, dải logo
 
 - Trang chủ khu quy trình: số 01–03 trả lại vàng `#fbb11c` (bản sửa theo Impeccable là báo nhầm, làm số chìm vào ô xanh đậm).
 - Người dùng muốn 2 dải logo (hãng công nghệ, trường đối tác) chạy lại như cũ: đã khôi phục từ `sao-luu/truoc-sua-gu/`, rê chuột thì dừng. Chấp nhận chưa đạt hẳn WCAG 2.2.2; đừng đổi lại theo Impeccable.
@@ -124,7 +166,7 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
-## 04/12/2026 (sáng) — logo tiếng Anh; ĐANG DỞ (đã xử lý ở mục trên): chữ trong slide hero (CHƯA COMMIT)
+## 04/12/2026 (sáng) — logo tiếng Anh; ĐANG DỞ (đã xử lý ở mục trên): chữ trong slide hero
 
 **Đã xong**
 - Logo bản EN, slogan "Technology education - Guiding the future" (chữ Montserrat 600, màu `#1f4397`, căn phải như slogan Việt; biểu tượng và chữ myH giữ nguyên lớp gốc): `public/img/logo-en.png`, `public/img/logo-footer-en.png`, `public/img/splash/slogan-en.png`. Tạo bằng Chrome ẩn + PIL, nguồn HTML ở thư mục tạm (không giữ).
