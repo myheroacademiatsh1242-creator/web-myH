@@ -4,6 +4,12 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
+## 14/12/2026 — canh form liên hệ (commit `74ef9dc`)
+
+- `GET /api/contact/health`: đọc thử bảng `contacts` trên Supabase (không ghi). Web thật trả `{"ok":true,"store":"supabase"}`.
+- `.github/workflows/ci.yml`: mỗi push chạy test backend + frontend; 8h sáng mỗi ngày gọi health trên myh-corporation.vercel.app, hỏng thì GitHub gửi email. Lần đọc hằng ngày cũng giữ Supabase miễn phí khỏi bị tạm dừng.
+- Lưu ý: GitHub tự tắt lịch chạy hằng ngày nếu repo 60 ngày không có commit — khi đó bật lại ở tab Actions.
+
 ## 05/12/2026 — hoàn thiện bản điện thoại
 
 - Hai Sonnet rà 20+ trang ở 390/360px (báo cáo trong scratchpad, không lưu repo): không trang nào cuộn ngang. Đã sửa: chân trang tràn bản đồ; cụm nút nổi trên điện thoại gộp vào 1 nút cam bấm mới bung Zalo/Messenger/Gọi; Liên hệ (huy hiệu, thẻ địa chỉ, ô nội dung 120px); chỉ số 3 cột Dự án/Giải pháp; dấu ● trang Lĩnh vực; thẻ dự án nhỏ ở trang chủ ẩn mô tả; ảnh "Dự án khác" không cắt dải; link Quay lại/Đọc tiếp dễ bấm; "Details →" không gãy dòng.
