@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   Headers,
   HttpException,
   Ip,
@@ -42,6 +43,30 @@ export class ContactController {
       await appendFile(file, JSON.stringify(row) + '\n', 'utf8');
     }
     return { ok: true };
+  }
+
+  /** For the daily check (.github/workflows/ci.yml): proves the form can save, without writing a row. */
+  @Get('health')
+  async health() {
+    const url = process.env.SUPABASE_URL;
+    const key = process.env.SUPABASE_SECRET_KEY;
+    if (!url || !key) {
+      if (process.env.VERCEL)
+        throw new ServiceUnavailableException('Supabase not configured');
+      return { ok: true, store: 'file' };
+    }
+    try {
+      // A real read, so it also counts as activity and keeps a free project from pausing.
+      const res = await fetch(`${url}/rest/v1/contacts?select=id&limit=1`, {
+        headers: { apikey: key },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!res.ok) throw new Error(`Supabase ${res.status}`);
+    } catch (error) {
+      this.log.error(String(error));
+      throw new ServiceUnavailableException('Supabase unreachable');
+    }
+    return { ok: true, store: 'supabase' };
   }
 
   /** Stores the message through submit_contact (backend/supabase.sql), which also applies the rate limit. */

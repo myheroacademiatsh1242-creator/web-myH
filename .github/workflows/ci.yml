@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 1 * * *' # 08:00 giờ Việt Nam
+  workflow_dispatch:
+
+jobs:
+  # Mỗi lần push: chạy test, hỏng form là GitHub gửi email báo.
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npm test && npm run test:e2e
+        working-directory: backend
+      - run: npm ci && npx ng test --watch=false
+        working-directory: frontend
+
+  # Mỗi sáng: hỏi web thật xem form còn lưu được vào Supabase không.
+  form-health:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl --fail-with-body --retry 3 --retry-delay 20 --retry-all-errors https://myh-corporation.vercel.app/api/contact/health

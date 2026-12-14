@@ -101,6 +101,21 @@ describe('Contact (e2e)', () => {
       await send().expect(503);
     });
 
+    it('health reads the table and fails loudly when Supabase is down', async () => {
+      const spy = answer(200, []);
+      await request(app.getHttpServer()).get('/contact/health').expect(200);
+      const [url, init] = spy.mock.calls[0] as [string, RequestInit];
+      expect(url).toBe(
+        'https://x.supabase.co/rest/v1/contacts?select=id&limit=1',
+      );
+      expect(init.headers).toMatchObject({ apikey: 'sb_secret_test' });
+      answer(401, { message: 'bad key' });
+      await request(app.getHttpServer()).get('/contact/health').expect(503);
+      delete process.env.SUPABASE_URL;
+      process.env.VERCEL = '1';
+      await request(app.getHttpServer()).get('/contact/health').expect(503);
+    });
+
     it('does not report success on Vercel without configuration', async () => {
       delete process.env.SUPABASE_URL;
       process.env.VERCEL = '1';
