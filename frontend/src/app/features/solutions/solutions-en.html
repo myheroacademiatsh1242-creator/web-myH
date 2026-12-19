@@ -52,7 +52,7 @@
     <p class="pg-sub">A lean delivery model that keeps digital transformation on schedule and measures results at every milestone.</p>
     <ol class="pg-grid four left">
       @for (s of steps; track s.title; let i = $index) {
-        <li class="pg-step">
+        <li class="pg-step" data-3d="path">
           <div class="pg-head split">
             <b>0{{ i + 1 }}</b>
             <i [style.color]="s.color">

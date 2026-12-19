@@ -26,7 +26,7 @@
     <h2>4 key figures</h2>
     <ul>
       @for (n of numbers; track n.title) {
-        <li><strong appCount>{{ n.value }}</strong><h3>{{ n.title }}</h3><p>{{ n.text }}</p></li>
+        <li data-3d="rise"><strong appCount>{{ n.value }}</strong><h3>{{ n.title }}</h3><p>{{ n.text }}</p></li>
       }
     </ul>
   </div>
@@ -37,7 +37,7 @@
     <h2>Vision - Mission - Core values</h2>
     <ul>
       @for (v of values; track v.title) {
-        <li>
+        <li data-3d="rise">
           <i [style.background]="v.bg">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" [attr.stroke]="v.color" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="v.icon" /></svg>
           </i>

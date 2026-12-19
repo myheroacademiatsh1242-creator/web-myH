@@ -52,7 +52,7 @@
     <p class="pg-sub">Mô hình thực thi tinh gọn, đảm bảo tiến độ chuyển đổi số nhanh chóng và đo lường hiệu quả cụ thể qua từng cột mốc.</p>
     <ol class="pg-grid four left">
       @for (s of steps; track s.title; let i = $index) {
-        <li class="pg-step">
+        <li class="pg-step" data-3d="path">
           <div class="pg-head split">
             <b>0{{ i + 1 }}</b>
             <i [style.color]="s.color">

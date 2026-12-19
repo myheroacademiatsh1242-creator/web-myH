@@ -4,9 +4,14 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
+## 19/12/2026 — 3D mức 2 (đã push)
+
+- Đã push mức 1 (`7748cdd`: Lenis, GSAP, Three.js, hero, orbit, banner, trụ cột, vòng logo). Mức 2 thêm bằng CSS cuộn trong `styles.css`: quy trình 4 bước Giải pháp bay vào lần lượt (`data-3d="path"`), 4 con số + giá trị cốt lõi ở Giới thiệu và 3 thẻ số liệu ở Lĩnh vực "đứng dậy" (`data-3d="rise"`), sóng chân trang nằm xuống rồi dựng lên.
+- Chỉ chạy trên màn rộng (>760px), chưa tắt khi giảm chuyển động thì giữ như cũ. Chưa thử trên máy GPU thật.
+
 ## 19/12/2026 — 3D: cuộn mượt, thẻ nghiêng, cảnh Three.js đầu trang chủ (CHƯA commit)
 
-- Làm tiếp theo kế hoạch mức 1: (1) banner các trang con: ảnh nghiêng theo chuột + huy hiệu nổi, banner nghiêng lùi khi cuộn (`styles.css`); (2) `orbit-scene.ts`: vòng số liệu trang chủ thành các lớp 3D bằng Three.js, chỉ tạo khi gần màn hình; (3) 4 trụ cột Lĩnh vực xoay phẳng khi cuộn (`data-3d="arc"`, `pages.css`); (4) vòng logo đối tác 3D ở trang chủ (`.h-brands`, CSS, 14 thẻ) — logo chỉ có ở trang chủ nên làm ở đó. Mức 2 chưa làm.
+- Làm tiếp theo kế hoạch mức 1: (1) banner các trang con: ảnh nghiêng theo chuột + huy hiệu nổi, banner nghiêng lùi khi cuộn (`styles.css`); (2) `orbit-scene.ts`: vòng số liệu trang chủ thành các lớp 3D bằng Three.js, chỉ tạo khi gần màn hình; (3) 4 trụ cột Lĩnh vực xoay phẳng khi cuộn (`data-3d="arc"`, `pages.css`); (4) vòng logo đối tác 3D ở trang chủ (`.h-brands`, CSS, 14 thẻ) — logo chỉ có ở trang chủ nên làm ở đó. Mức 2 làm ở lượt sau (xem mục trên cùng).
 
 - Cài `lenis`, `gsap`, `three`, `@types/three`, `@playwright/test` (frontend). `shared/motion.ts`: Lenis cuộn mượt toàn web + thẻ nghiêng 3D theo chuột (chỉ chuột, tắt khi giảm chuyển động).
 - `features/home/hero-scene.ts`: cảnh WebGL thay bức tường 8 ảnh đầu trang chủ (VI + EN), cùng ảnh/logo/chữ cũ, bay vào lưới theo thanh cuộn, camera nghiêng theo chuột. Không có WebGL/giảm chuyển động thì giữ bức tường CSS cũ (`.stage.gl` ẩn `.wall`).

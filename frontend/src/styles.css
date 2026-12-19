@@ -295,3 +295,36 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 @keyframes banner-away { to { transform: perspective(900px) translateZ(-140px) rotateX(10deg); opacity: .2; } }
+
+/* More 3D scroll scenes, driven by the scroll position like the others (data-3d tells Reveal not to fade them too). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+    /* The four steps arrive one after another, as if the camera were travelling down a road. */
+    [data-3d="path"] { animation: path-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    [data-3d="path"]:nth-child(2) { animation-range: entry 10% entry 72%; }
+    [data-3d="path"]:nth-child(3) { animation-range: entry 20% entry 84%; }
+    [data-3d="path"]:nth-child(4) { animation-range: entry 30% entry 96%; }
+
+    /* Cards stand up from the floor, left to right. */
+    [data-3d="rise"] { transform-origin: 50% 100%; animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+    [data-3d="rise"]:nth-child(2) { animation-range: entry 8% cover 34%; }
+    [data-3d="rise"]:nth-child(3) { animation-range: entry 16% cover 40%; }
+    [data-3d="rise"]:nth-child(n + 4) { animation-range: entry 24% cover 46%; }
+
+    /* The footer waves lie back and swing up as the footer comes into view. */
+    app-root > footer { perspective: 900px; }
+    .waves { transform-origin: 50% 100%; animation: wave-up linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .waves-left { transform-origin: 0 50%; }
+  }
+}
+@keyframes path-in {
+  from { transform: perspective(1100px) translate3d(0, 90px, -700px) rotateX(35deg); opacity: 0; }
+  70% { opacity: 1; }
+  to { transform: perspective(1100px) none; opacity: 1; }
+}
+@keyframes rise-in {
+  from { transform: perspective(1000px) translateY(60px) translateZ(-200px) rotateX(-65deg); opacity: 0; }
+  60% { opacity: 1; }
+  to { transform: perspective(1000px) none; opacity: 1; }
+}
+@keyframes wave-up { from { transform: rotateX(40deg) translateZ(-90px); opacity: .25; } to { transform: none; opacity: 1; } }
