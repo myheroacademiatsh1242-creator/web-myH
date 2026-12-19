@@ -32,6 +32,13 @@ export class Orbit {
     left: x / 8.04, top: y / 8.04, width: w / 8.04, height: h / 8.04,
   }));
 
+  protected readonly digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+  /** The shown value split into characters; each digit becomes a reel that rolls to it. */
+  protected chars(i: number) {
+    return [...this.value(i)].map((c) => ({ c, d: /\d/.test(c) ? +c : null }));
+  }
+
   protected shown(i: number) {
     return statProgress(this.progress(), i);
   }

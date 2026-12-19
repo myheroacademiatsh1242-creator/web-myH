@@ -4,6 +4,14 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
+## 19/12/2026 — hiệu ứng kiểu React Bits, đợt 1 + 2 + 3 (đã push)
+
+- `shared/effects.ts` (GSAP, viết lại cho Angular, không chép code React Bits): tiêu đề h1/h2 hiện từng từ từ vệt mờ (SplitText); đoạn dài ở Giới thiệu rõ dần từng từ khi cuộn (ScrollTrigger); thẻ có vệt sáng theo chuột + gloss quét qua (CSS `[data-spot]` trong `styles.css`); nút hút nhẹ theo chuột, tia lửa vàng khi bấm; ánh bóng chạy qua chữ vàng ở hero (`home.css`).
+- Bỏ qua tiêu đề ở trang chi tiết/chủ đề/đối tượng vì Angular ghi đè chữ tại chỗ. Chỉ chạy khi không bật giảm chuyển động; hiệu ứng chuột chỉ cho máy có chuột.
+- Đợt 2: tin Trang chủ lật 3D từ sau ra + chồng thẻ (`h-slide`); quy trình 3 bước chia bài từ giữa ra (`data-3d="deal"`); số liệu vòng quay cuốn từng chữ số (`orbit.ts` `chars()`, `.reel`); ảnh đối tượng ở Giải pháp xám, rê chuột thì lên màu (`pages.css`).
+- Đợt 3: `shared/aurora.ts` nền cực quang WebGL cho `.pg-sec.night` (lấy màu nền của khối nên đúng cả sáng/tối); `pixelWipe` trong `effects.ts` thay hiệu ứng mờ khi đổi trang (gọi từ `app.config.ts`, CSS `html.fx`).
+- Chưa thử trên GPU/điện thoại thật.
+
 ## 19/12/2026 — 3D mức 2 (đã push)
 
 - Đã push mức 1 (`7748cdd`: Lenis, GSAP, Three.js, hero, orbit, banner, trụ cột, vòng logo). Mức 2 thêm bằng CSS cuộn trong `styles.css`: quy trình 4 bước Giải pháp bay vào lần lượt (`data-3d="path"`), 4 con số + giá trị cốt lõi ở Giới thiệu và 3 thẻ số liệu ở Lĩnh vực "đứng dậy" (`data-3d="rise"`), sóng chân trang nằm xuống rồi dựng lên.

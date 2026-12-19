@@ -5,7 +5,13 @@
       <dl>
         @for (s of stats; track s.label; let i = $index) {
           <div [style.opacity]="shown(i)" [style.translate]="'0 ' + (1 - shown(i)) * 40 + 'px'" [style.scale]="0.8 + shown(i) * 0.2">
-            <dt><span class="h-sr">{{ format(s.to) }}{{ s.suffix }}</span><span aria-hidden="true">{{ value(i) }}</span></dt>
+            <dt><span class="h-sr">{{ format(s.to) }}{{ s.suffix }}</span><span class="odo" aria-hidden="true">
+              @for (ch of chars(i); track $index) {
+                @if (ch.d !== null) {
+                  <span class="reel"><span [style.--d]="ch.d">@for (n of digits; track n) {<i>{{ n }}</i>}</span></span>
+                } @else {{{ ch.c }}}
+              }
+            </span></dt>
             <dd>{{ en() ? s.en : s.label }}</dd>
           </div>
         }

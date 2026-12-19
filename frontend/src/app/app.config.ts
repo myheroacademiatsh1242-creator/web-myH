@@ -26,6 +26,8 @@ export const appConfig: ApplicationConfig = {
         onViewTransitionCreated: ({ transition, from, to }) => {
           // Jumping to an anchor on the same page should only scroll.
           if (from.firstChild?.routeConfig === to.firstChild?.routeConfig) transition.skipTransition();
+          // The pixel wipe (shared/effects.ts) runs over the new page once the swap is ready.
+          else transition.ready.then(() => dispatchEvent(new Event('pixel-wipe'))).catch(() => {});
         },
       }),
     ),

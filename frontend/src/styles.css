@@ -328,3 +328,15 @@ html.lenis, html.lenis body { height: auto; }
   to { transform: perspective(1000px) none; opacity: 1; }
 }
 @keyframes wave-up { from { transform: rotateX(40deg) translateZ(-90px); opacity: .25; } to { transform: none; opacity: 1; } }
+
+/* Cards: a light follows the mouse and a gloss sweeps across as it enters (effects.ts sets --mx, --my, --gl and data-spot). */
+[data-spot]:hover {
+  background-image: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), #f5a52424, transparent 65%),
+    linear-gradient(105deg, transparent 42%, #ffffff59 50%, transparent 58%);
+  background-size: 100% 100%, 300% 100%;
+  background-position: 0 0, calc(var(--gl, 100) * 1%) 0;
+  background-repeat: no-repeat;
+}
+
+/* Page change: the pixel wipe replaces the cross-fade (only once effects.ts is running, so reduced motion keeps the cross-fade). */
+html.fx::view-transition-old(root), html.fx::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

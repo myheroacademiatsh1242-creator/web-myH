@@ -1,4 +1,6 @@
 import { DestroyRef, afterNextRender, inject } from '@angular/core';
+import { aurora } from './aurora';
+import { pixelWipe, pointerEffects, textEffects } from './effects';
 
 // Cards that lean toward the mouse. They already lift with `translate` on hover; this adds `rotate`, so the two don't clash.
 const CARDS = '.pg-card, .pg-step, .pg-project, .pg-article, .pg-event-grid article, .t-cards li, .a-numbers li, .a-values li, .dt-card, .h-grid > *, .h-highlights > li, .pg-hero figure, .t-hero > img, .pd-hero > img';
@@ -23,8 +25,11 @@ export function motion() {
     gsap.ticker.lagSmoothing(0);
 
     const stops: Array<() => void> = [];
+    textEffects(gsap, lenis).then((stop) => stops.push(stop));
+    aurora().then((stop) => stops.push(stop)).catch(() => {});
+    stops.push(pixelWipe(gsap));
     // Touch screens have no hover, so only a mouse tilts cards.
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) stops.push(tilt(gsap));
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) stops.push(tilt(gsap), pointerEffects(gsap));
 
     destroy.onDestroy(() => {
       stops.forEach((stop) => stop());

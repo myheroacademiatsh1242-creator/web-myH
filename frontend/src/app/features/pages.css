@@ -452,3 +452,8 @@ app-audience li { padding: 22px; border-radius: 12px; background: #fff; box-shad
   60% { opacity: 1; }
   to { transform: perspective(1300px) none; opacity: 1; }
 }
+
+/* Audience cards: the photo is grey until the card is pointed at. */
+.pg-audience img { filter: grayscale(1) contrast(1.05); }
+.pg-audience:hover img { filter: none; }
+@media (prefers-reduced-motion: reduce) { .pg-audience img { filter: none; } }
