@@ -13,7 +13,13 @@ describe('Orbit', () => {
     const at = async (p: number) => {
       (fixture.componentInstance as unknown as { progress: { set(v: number): void } }).progress.set(p);
       await fixture.whenStable();
-      return [...el.querySelectorAll('dt [aria-hidden]')].map((n) => n.textContent);
+      // Each digit is a reel scrolled to its number (--d); the other characters are plain text.
+      return [...el.querySelectorAll('dt .odo')].map((odo) =>
+        [...odo.childNodes]
+          .filter((n) => n.nodeType !== Node.COMMENT_NODE) // Angular's block markers
+          .map((n) => (n instanceof Element ? (n.firstElementChild as HTMLElement).style.getPropertyValue('--d') : n.textContent?.trim()))
+          .join(''),
+      );
     };
 
     expect(await at(0)).toEqual(['0+', '0+', '0,0%', '0/7']);
