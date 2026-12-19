@@ -289,3 +289,19 @@ app-home .h-eyebrow { color: #1a4fbd; font-size: 14px; font-weight: 700; }
 @keyframes h3d-title { from { transform: perspective(700px) translateZ(calc(var(--tilt) * 330px)) rotateX(calc(var(--tilt) * -35deg)); opacity: 0; filter: blur(12px); } to { transform: perspective(700px) translateZ(0) rotateX(0deg); opacity: 1; filter: blur(0); } }
 @keyframes h3d-flip { from { transform: perspective(900px) translate3d(calc(var(--side) * var(--tilt) * 220px), calc(var(--tilt) * 180px), calc(var(--tilt) * -260px)) rotateY(calc(var(--side) * var(--tilt) * -65deg)) rotateX(calc(var(--tilt) * 58deg)); opacity: 0; } to { transform: perspective(900px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg); opacity: 1; } }
 @keyframes h3d-tilt { from { transform: perspective(1100px) translateY(calc(var(--tilt) * 120px)) rotateX(calc(var(--tilt) * 55deg)) scale(.68); opacity: .1; } to { transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1); opacity: 1; } }
+
+/* Once the WebGL scene (hero-scene.ts) is running, it draws the photos in place of the CSS wall. */
+.h-cine .stage.gl .wall { display: none; }
+
+/* Once the 3D ring (orbit-scene.ts) runs, it replaces the flat circuit and photos. */
+.h-orbit .ring.gl .turn, .h-orbit .ring.gl .hex.centre { display: none; }
+
+/* The partner logos turn on a ring in 3D: both copies of the list sit on one ring, so about seven face the visitor at a time.
+   Phones and reduced motion keep the flat sliding row above. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+  .h-brands { position: relative; perspective: 2200px; height: 220px; overflow: visible; }
+  .h-brands ul { position: absolute; left: 50%; top: 48px; display: block; width: 150px; height: 90px; margin: 0 0 0 -75px; padding: 0; transform-style: preserve-3d; animation: h-ring 48s linear infinite; }
+  .h-brands li { position: absolute; inset: 0; backface-visibility: hidden; box-shadow: 0 14px 30px #0008;
+    transform: rotateY(calc((var(--i) + var(--c) * var(--n)) * 360deg / (var(--n) * 2))) translateZ(400px); }
+}
+@keyframes h-ring { from { transform: rotateX(-9deg) rotateY(0deg); } to { transform: rotateX(-9deg) rotateY(-360deg); } }

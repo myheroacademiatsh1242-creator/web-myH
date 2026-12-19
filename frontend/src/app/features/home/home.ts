@@ -4,6 +4,7 @@ import { Connect } from '../../shared/connect';
 import { Modal } from '../../shared/modal';
 import { stories } from '../../shared/stories';
 import { projects } from '../detail/projects';
+import { heroScene } from './hero-scene';
 import { Orbit } from './orbit';
 
 export const baseHighlights = [
@@ -96,6 +97,7 @@ export class Home {
   }
 
   constructor() {
+    heroScene();
     const slider = setInterval(() => {
       if (!this.still && !this.paused()) this.move(1);
     }, 5000);

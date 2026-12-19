@@ -3,6 +3,7 @@ import { Component, afterNextRender, computed, effect, inject, signal } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { motion } from './shared/motion';
 import { NavLine } from './shared/nav-line';
 import { Reveal } from './shared/reveal';
 import { ThemeToggle } from './shared/theme-toggle';
@@ -61,6 +62,8 @@ export class App {
     const html = this.html;
 
     effect(() => (html.lang = this.en() ? 'en' : 'vi'));
+
+    motion();
 
     // Keep anchor targets below the sticky header.
     inject(ViewportScroller).setOffset([0, 110]);

@@ -438,3 +438,17 @@ app-audience li { padding: 22px; border-radius: 12px; background: #fff; box-shad
   .app-detail .ai-hero h1 { font-size: 30px; line-height: 40px; }
   .ai-hero img { width: 100%; }
 }
+
+/* The four pillars: the cards sit on a curved screen and swing flat as they scroll into view.
+   data-3d tells Reveal (shared/reveal.ts) not to fade them in as well. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+    [data-3d="arc"] { --side: 1; animation: arc-in linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    [data-3d="arc"]:nth-child(even) { --side: -1; }
+  }
+}
+@keyframes arc-in {
+  from { transform: perspective(1300px) translate3d(calc(var(--side) * -70px), 50px, -260px) rotateY(calc(var(--side) * 34deg)); opacity: 0; }
+  60% { opacity: 1; }
+  to { transform: perspective(1300px) none; opacity: 1; }
+}

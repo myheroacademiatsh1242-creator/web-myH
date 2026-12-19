@@ -274,3 +274,24 @@ app-connect { display: block; }
 @keyframes reveal { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: 0 0; } }
 @media print { .reveal { opacity: 1; } }
 
+
+/* Lenis does the smoothing; the browser must not add its own. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* Banner depth: the photo beside the title leans with the mouse (motion.ts) and its badge floats in front of it. */
+.pg-hero figure { transform-style: preserve-3d; }
+.pg-hero figure .pg-note { translate: 0 0 40px; }
+
+/* As a page banner scrolls away it tips back into the screen, like the home page sections do. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+    :is(.pg-hero, .pg-title, .hero) > .wrap, .pd-hero, .t-hero {
+      transform-origin: 50% 100%;
+      animation: banner-away linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes banner-away { to { transform: perspective(900px) translateZ(-140px) rotateX(10deg); opacity: .2; } }

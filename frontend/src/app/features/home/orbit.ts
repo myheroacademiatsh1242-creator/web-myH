@@ -68,7 +68,34 @@ export class Orbit {
       window.addEventListener('scroll', queue, { passive: true });
       window.addEventListener('resize', queue);
       queue();
+
+      // The 3D ring (orbit-scene.ts) exists only while the section is near the screen; the flat ring is the fallback.
+      const ring = host.querySelector<HTMLElement>('.ring')!;
+      let stopScene: (() => void) | null = null, starting = false, wanted = false, gone = false;
+      const near = new IntersectionObserver(async ([e]) => {
+        wanted = e.isIntersecting;
+        if (!wanted) {
+          stopScene?.();
+          stopScene = null;
+          return;
+        }
+        if (stopScene || starting) return;
+        starting = true;
+        try {
+          const stop = await (await import('./orbit-scene')).orbitScene(host, ring, () => gone || !wanted);
+          if (gone || !wanted) stop();
+          else stopScene = stop;
+        } catch {
+          // Any failure leaves the flat ring in place.
+        }
+        starting = false;
+      }, { rootMargin: '100% 0px' });
+      near.observe(host);
+
       destroy.onDestroy(() => {
+        gone = true;
+        near.disconnect();
+        stopScene?.();
         window.removeEventListener('scroll', queue);
         window.removeEventListener('resize', queue);
         cancelAnimationFrame(frame);

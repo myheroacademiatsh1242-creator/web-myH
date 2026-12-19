@@ -36,9 +36,9 @@
 <div class="h-brands">
   <!-- Two copies side by side make the loop seamless. -->
   @for (copy of [0, 1]; track copy) {
-    <ul [attr.aria-label]="copy ? null : 'Technology partners'" [attr.aria-hidden]="copy ? true : null">
-      @for (p of partners; track p.name) {
-        <li><img decoding="async" width="150" height="90" [src]="p.image" [alt]="p.name"></li>
+    <ul [style.--n]="partners.length" [style.--c]="copy" [attr.aria-label]="copy ? null : 'Technology partners'" [attr.aria-hidden]="copy ? true : null">
+      @for (p of partners; track p.name; let i = $index) {
+        <li [style.--i]="i"><img decoding="async" width="150" height="90" [src]="p.image" [alt]="p.name"></li>
       }
     </ul>
   }
