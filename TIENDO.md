@@ -4,9 +4,15 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
+## 20/12/2026 — xoay trang + VFX 4 nhịp (đã push)
+
+- Khi đồng hồ hiện: trang lấy đà rồi quay 1 vòng theo chiều kim đồng hồ (`SPIN` 1.4s, `theme-spin` trong `theme-toggle.css`), đập quá đà rồi nảy về; thay cho vòng tròn lan. Số trên cùng mặt số là 12.
+- `shared/theme-burst.ts` (WebGL toàn màn hình): bụi hút vào, vệt xoay, chớp + vòng sóng + mặt số khổng lồ + bánh răng + tia lửa, sao băng/chòm sao (tối) hoặc tia nắng/bụi (sáng). Nhịp lấy từ lúc trang bắt đầu quay (`sync()`).
+- Test 44/44. Chrome máy tính + giả lập điện thoại: khoảng 35–45 khung/giây. Chưa thử điện thoại thật; Safari chỉ thấy hiệu ứng sau khi trang quay xong.
+
 ## 20/12/2026 — đồng hồ bỏ túi 3D đã xong (commit + push cùng các mục 19/12)
 
-- Bấm nút: đồng hồ vàng bay từ nút ra giữa màn hình, kim quay tới 0h (tối) / 6h (sáng), theme mới lan từ tâm mặt số, đồng hồ bay về nút. Code `frontend/src/app/shared/theme-watch.ts` (nạp lười lúc rảnh; bỏ qua khi giảm chuyển động / Save-Data / không WebGL).
+- Bấm nút: đồng hồ vàng bay từ nút ra giữa màn hình, kim quay tới 12h (tối) / 6h (sáng), theme mới lan từ tâm mặt số, đồng hồ bay về nút. Code `frontend/src/app/shared/theme-watch.ts` (nạp lười lúc rảnh; bỏ qua khi giảm chuyển động / Save-Data / không WebGL).
 - Model: `public/models/kim.glb` là kim Tripo đã nén (59 KB); `dong-ho.glb` (396 KB) dựng lại mượt theo số đo model Tripo, bỏ nắp mở. Script dựng ở `thiet-ke/3d-goc/script/build-*.mjs` (chỉ trên máy này).
 - Khi đồng hồ hiện thì bỏ dải kính khúc xạ (`dialled` trong `theme-toggle.ts`) cho đỡ giật.
 - Test 44/44, build OK; xem lại trên Chrome máy tính + giả lập điện thoại.

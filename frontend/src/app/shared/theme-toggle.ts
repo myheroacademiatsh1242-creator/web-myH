@@ -13,6 +13,8 @@ import { EDGE, Stage, stage } from './theme-wave';
 export const CHARGE = 350;
 export const REVEAL = 850;
 export const AFTERGLOW = 1600;
+/** How long the watch stays after the page has turned. */
+export const HOLD = 400;
 /** The button's own movement never runs longer than this by itself (WCAG 2.2.2). */
 export const IDLE = 5000;
 /** After a switch the button rests this long; pressing it meanwhile only says how long is left (repeated switching made the page lag). */
@@ -75,9 +77,7 @@ export class ThemeToggle {
   /** The Three.js scene inside the button, once it is up. Without it the SVG art stays. */
   private scene?: { poke(): void; stop(): void };
   /** The pocket watch, once it is up, and how long it takes to come out. Without it the switch is the charge alone. */
-  private clock?: { watch: ThemeWatch; ms: number };
-  /** The watch is on screen for this switch: the glass band is left out, both together drop frames. */
-  private dialled = false;
+  private clock?: { watch: ThemeWatch; ms: number; spin: number };
 
   constructor() {
     // The scene draws only when something changed (theme, charge, loops), so it is told here.
@@ -110,10 +110,10 @@ export class ThemeToggle {
         // The watch brings models with it: not for visitors who asked to save data.
         if (this.destroyed || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
         try {
-          const { themeWatch, WATCH_IN } = await import('./theme-watch');
+          const { themeWatch, WATCH_IN, SPIN } = await import('./theme-watch');
           const watch = await themeWatch(this.doc);
           if (this.destroyed) watch.dispose();
-          else this.clock = { watch, ms: WATCH_IN };
+          else this.clock = { watch, ms: WATCH_IN, spin: SPIN };
         } catch {
           // no WebGL, or it did not load: the switch stays as it was
         }
@@ -209,18 +209,17 @@ export class ThemeToggle {
           clock.watch.hide(); // whatever got on screen goes; this switch is the plain one
         }
       }
-      this.dialled = !!dial;
       await pause(dial ? clock!.ms : CHARGE);
       if (!this.halted) {
         const { x, y } = dial ?? centre();
         try {
-          await this.reveal(next, x, y, stop);
+          await this.reveal(next, x, y, stop, dial ? clock : undefined);
         } finally {
           // Back into the button, not awaited: nothing waits on the watch.
           if (!this.halted) shown?.leave().catch(() => clock?.watch.hide());
         }
         this.busy.set(false); // the afterglow is only decoration: a new press may cut it short
-        await pause(AFTERGLOW - REVEAL); // the afterglow started with the switch, inside the reveal
+        await pause(dial ? AFTERGLOW - HOLD : AFTERGLOW - REVEAL); // the afterglow started inside the reveal or the turn
       }
     } catch (error) {
       console.error(error);
@@ -285,7 +284,7 @@ export class ThemeToggle {
     if (across && fancy()) {
       // The wavefront (own snapshot, rides above everything) and the glass band (in the page, so it bends the page).
       const front = this.layer(`theme-ring ${to}`, x, y);
-      const glass = lite() || slow || this.dialled ? undefined : this.layer(`theme-glass ${to}`, x, y);
+      const glass = lite() || slow ? undefined : this.layer(`theme-glass ${to}`, x, y);
       for (const el of [front, glass]) el?.style.setProperty('--R', `${(EDGE * across) / 2}px`);
       for (const part of ['shadow', 'core', 'grain']) front.append(this.part(part));
       glass?.insertAdjacentHTML('beforeend', REFRACT);
@@ -300,7 +299,7 @@ export class ThemeToggle {
   }
 
   /** Spreads the new theme in a circle from (x, y), with the page's layers following the wave. */
-  private async reveal(dark: boolean, x: number, y: number, stopped: Promise<void>) {
+  private async reveal(dark: boolean, x: number, y: number, stopped: Promise<void>, clock?: { watch: ThemeWatch; spin: number }) {
     if (!this.doc.startViewTransition) {
       // No view transitions: a veil covers the page, the theme changes behind it, the veil fades.
       const veil = this.layer(dark ? 'theme-veil to-dark' : 'theme-veil to-light', x, y);
@@ -310,6 +309,7 @@ export class ThemeToggle {
       await Promise.race([wait(REVEAL / 2), stopped]);
       return;
     }
+    if (clock) return this.turn(dark, x, y, clock, stopped);
     // The animation itself is in theme-toggle.css. The circle's edge is soft, hence wider than the far corner.
     const across = 2.45 * Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     const vars = { '--x': `${x}px`, '--y': `${y}px`, '--d': `${across}px`, '--s': `${across / 200}` };
@@ -336,6 +336,34 @@ export class ThemeToggle {
       if (!this.html.getAttribute('style')) this.html.removeAttribute('style');
       // The wavefront has a name and the glass band a backdrop filter: both go the moment the transition does.
       for (const el of this.layers) if (el.matches('.theme-ring, .theme-glass')) el.classList.add('done');
+    }
+  }
+
+  /** With the watch up: the whole page turns once, clockwise, round the dial, and comes upright in the other theme. */
+  private async turn(dark: boolean, x: number, y: number, { watch, spin: ms }: { watch: ThemeWatch; spin: number }, stopped: Promise<void>) {
+    const vars = { '--x': `${x}px`, '--y': `${y}px`, '--spin': `${ms}ms` };
+    for (const [name, value] of Object.entries(vars)) this.html.style.setProperty(name, value);
+    this.html.classList.add('theming', 'spinning');
+    let hit: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const transition = this.doc.startViewTransition(() => {
+        this.charging.set(false);
+        this.setTheme(dark);
+      });
+      // The page starts turning a little after it is asked to (it is photographed first): the beat is taken from there.
+      Promise.resolve(transition.ready).then(() => {
+        watch.sync();
+        // The afterglow comes up as the page hits its mark (74% in: theme-spin in theme-toggle.css).
+        hit = setTimeout(() => this.arrive(dark, x, y, 0), ms * 0.74);
+      }, () => {});
+      await Promise.race([transition.finished, wait(ms * 2), stopped]);
+      transition.skipTransition?.();
+      await Promise.race([wait(HOLD), stopped]); // the watch stays for its sparks
+    } finally {
+      clearTimeout(hit);
+      this.html.classList.remove('theming', 'spinning');
+      for (const name of Object.keys(vars)) this.html.style.removeProperty(name);
+      if (!this.html.getAttribute('style')) this.html.removeAttribute('style');
     }
   }
 

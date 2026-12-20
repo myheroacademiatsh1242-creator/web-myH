@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { AFTERGLOW, CHARGE, COOLDOWN, IDLE, NOTICE, REVEAL, ThemeToggle } from './theme-toggle';
-import { WATCH_IN } from './theme-watch';
+import { AFTERGLOW, CHARGE, COOLDOWN, HOLD, IDLE, NOTICE, REVEAL, ThemeToggle } from './theme-toggle';
+import { SPIN, WATCH_IN } from './theme-watch';
 
 const html = document.documentElement;
 const layers = () => document.querySelectorAll('.theme-veil, .theme-ring, .theme-glass, .theme-bloom').length;
@@ -27,11 +27,12 @@ function createWithWatch() {
   const made = create();
   const watch = {
     show: vi.fn(() => ({ x: 200, y: 150 })),
+    sync: vi.fn(),
     leave: vi.fn(() => Promise.resolve()),
     hide: vi.fn(),
     dispose: vi.fn(),
   };
-  made.fixture.componentInstance['clock'] = { watch, ms: WATCH_IN };
+  made.fixture.componentInstance['clock'] = { watch, ms: WATCH_IN, spin: SPIN };
   return { ...made, watch };
 }
 
@@ -196,10 +197,12 @@ describe('ThemeToggle', () => {
     expect(button.getAttribute('aria-disabled')).toBe('false');
   });
 
-  it('brings the watch out first, spreads the new theme from its dial, then sends it back', async () => {
+  it('brings the watch out first, turns the page round its dial, then sends it back', async () => {
+    let spinning = false;
     stubTransition((update) => {
+      spinning = html.classList.contains('spinning') && html.style.getPropertyValue('--x') === '200px';
       update();
-      return { finished: Promise.resolve() };
+      return { finished: new Promise<void>((done) => setTimeout(done, SPIN)) };
     });
     const { pass, press, watch } = createWithWatch();
     press();
@@ -209,7 +212,15 @@ describe('ThemeToggle', () => {
     expect(watch.leave).not.toHaveBeenCalled();
     await pass(1);
     expect(html.classList).toContain('dark');
-    expect((document.querySelector('.theme-ring') as HTMLElement).style.getPropertyValue('--x')).toBe('200px');
+    expect(spinning).toBe(true);
+    expect(document.querySelector('.theme-bloom')).toBeNull(); // no afterglow until the page hits its mark
+    expect(watch.sync).toHaveBeenCalledTimes(1);
+    await pass(SPIN * 0.74);
+    expect((document.querySelector('.theme-bloom.to-dark') as HTMLElement).style.getPropertyValue('--x')).toBe('200px');
+    expect(document.querySelector('.theme-ring')).toBeNull(); // the circle is for switches without the watch
+    expect(watch.leave).not.toHaveBeenCalled();
+    await pass(SPIN * 0.26 + HOLD);
+    expect(html.classList).not.toContain('spinning');
     expect(watch.leave).toHaveBeenCalledTimes(1);
     await pass(LONG);
     expect(layers()).toBe(0);

@@ -1,9 +1,12 @@
-// The pocket watch that comes out of the light / dark switch: 0h on its face is night, 6h is day.
+// The pocket watch that comes out of the light / dark switch: 12h on its face is night, 6h is day.
 // The case and hands are models (public/models); the dial, sun, moon, sparks and glass shine are drawn here.
 import type { BufferGeometry, Material, Mesh, Object3D, Texture } from 'three';
+import { makeBurst, type Burst } from './theme-burst';
 
-/** ms from show() until the hands have landed; the page reveal starts then. */
-export const WATCH_IN = 900;
+/** ms from show() until the watch is in place; the page starts turning then. */
+export const WATCH_IN = 600;
+/** ms the page takes to turn once round the dial; the hands turn slowly with it. */
+export const SPIN = 1400;
 /** ms the watch takes to go back into the button. */
 export const WATCH_OUT = 540;
 
@@ -13,17 +16,19 @@ export interface ThemeWatch {
    * Returns where the dial's centre will be (client px): the new theme spreads from there. Null if it cannot draw.
    */
   show(toDark: boolean, fromX: number, fromY: number): { x: number; y: number } | null;
-  /** Flies back to where it came from and hides; resolves when gone. */
+  /** The page has just started turning: the hands and effects take their beat from here, however long it took to start. */
+  sync(): void;
+  /** Flies back to where it came from and hides; resolves when gone. The effects round it finish on their own. */
   leave(): Promise<void>;
   /** Gone at once (tab hidden, page change). Safe to call at any time, also twice. */
   hide(): void;
   dispose(): void;
 }
 
-const FLIGHT = 720; // ms from the button to the middle
-const HANDS_FROM = 160; // the hands start turning while it is still arriving
-const HANDS_TO = WATCH_IN - 30;
-const TURNS = 6; // the minute hand: six hours pass, so the hour hand moves half a circle
+const FLIGHT = 520; // ms from the button to the middle
+const HANDS_FROM = WATCH_IN; // the hands set off with the page
+const HANDS_TO = WATCH_IN + SPIN;
+const TURNS = 2; // the minute hand: fewer than a real clock's six, so that it turns slowly
 // The case model, in dial radii: bezel radius CASE, and from -CASE at the bottom to 2.21 at the top of the bow.
 const CASE = 1.239;
 const DROP = (2.211 - CASE) / 2; // the dial hangs this far under the middle of the whole watch
@@ -38,8 +43,15 @@ const smooth = (a: number, b: number, v: number) => {
   const t = clamp((v - a) / (b - a));
   return t * t * (3 - 2 * t);
 };
-/** Share of the way the hands have gone: a heavy start, a fast middle, a hair past the mark and back. */
-const handsAt = (t: number) => inOut(clamp(t / 0.9)) + Math.sin(clamp((t - 0.82) / 0.18) * Math.PI) * 0.006;
+/** When the page and the hands hit their mark, as a share of SPIN (theme-spin in theme-toggle.css has the same beat). */
+const HIT = 0.74;
+/** Share of the way the hands have gone: drawn back first, then ever faster into the mark, past it and ringing back. */
+const handsAt = (t: number) => {
+  if (t < 0.2) return -0.07 * Math.sin((t / 0.2) * (Math.PI / 2));
+  if (t < HIT) return lerp(-0.07, 1.05, ((t - 0.2) / (HIT - 0.2)) ** 2.6);
+  const after = (t - HIT) / (1 - HIT);
+  return 1 + 0.05 * Math.cos(after * Math.PI * 2.5) * (1 - after);
+};
 
 const SWEEP_F = `
   uniform float at; varying vec2 vUv;
@@ -166,13 +178,12 @@ function drawDial(doc: Document) {
       g.textAlign = 'center';
       g.textBaseline = 'alphabetic';
       g.font = `bold ${main ? 138 : h % 3 === 0 ? 100 : 82}px "Bodoni MT", Didot, "Playfair Display", "Times New Roman", serif`;
-      const text = String(h);
+      const text = String(h || 12);
       const box = g.measureText(text); // centred on the ink, whatever the font's metrics are
       g.shadowColor = 'rgba(0,0,8,0.55)';
       g.shadowBlur = 8;
       g.shadowOffsetY = 4;
       g.translate(Math.sin(a) * R * 0.735, -Math.cos(a) * R * 0.735 + (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) / 2);
-      if (h === 0) g.scale(1.4, 1.04); // wide, so it still reads with both hands lying across it at midnight
       g.fillText(text, 0, 0);
     });
   }
@@ -508,7 +519,9 @@ export async function themeWatch(doc: Document): Promise<ThemeWatch> {
     const y = dy * (out ? back : 1 - inOut(clamp(p * 1.1)));
     const grown = lerp(small, 1, smooth(0, 1, p)) + Math.sin(clamp((p - 0.55) / 0.45) * Math.PI) * 0.055;
     const scale = out ? lerp(grown, small, back) : grown;
-    root.style.transform = `translate3d(${x}px,${y}px,0) scale(${Math.max(small, scale)})`;
+    const landed = t - (HANDS_FROM + SPIN * HIT);
+    const punch = out || landed < 0 ? 0 : Math.sin(clamp(landed / 240) * Math.PI) * 0.13; // the blow when it all lands
+    root.style.transform = `translate3d(${x}px,${y}px,0) scale(${Math.max(small, scale) + punch})`;
     root.style.opacity = String(Math.min(clamp(t / 110), 1 - smooth(0.9, 1, out)));
     halo.style.opacity = String(smooth(0.25, 1, p) * (1 - smooth(0, 0.45, out)));
 
@@ -517,7 +530,8 @@ export async function themeWatch(doc: Document): Promise<ThemeWatch> {
     const idle = (t - 500) / 1000;
     watch.rotation.y = -(1 - outBack(clamp(t / (FLIGHT + 120)), 0.7)) * Math.PI * 2 + Math.sin(idle * 1.7) * 0.11 * settle + inOut(out) * Math.PI * 2;
     watch.rotation.x = (1 - outCubic(p)) * 0.5 - 0.06 + Math.sin(idle * 2.3 + 1) * 0.035 * settle - out * 0.3;
-    watch.rotation.z = (1 - outCubic(p)) * -0.35 * Math.sign(dx || 1);
+    const shake = landed > 0 ? Math.sin(landed / 17) * 0.07 * (1 - clamp(landed / 320)) : 0;
+    watch.rotation.z = (1 - outCubic(p)) * -0.35 * Math.sign(dx || 1) + shake;
     watch.position.y = -DROP; // the bow and crown stand above the dial
 
     // The hands: from the old time to the new one.
@@ -546,7 +560,6 @@ export async function themeWatch(doc: Document): Promise<ThemeWatch> {
     sun.rotation.z = -t / 2600;
 
     // When the hands land: a shine across the glass and the gold, and a few sparks.
-    const landed = t - (HANDS_TO - 110);
     at.value = out ? lerp(1.7, -1.7, out) : lerp(-1.7, 1.9, inOut(clamp(landed / 720)));
     age.value = out ? 0 : Math.max(0, landed / 1000);
     sparks.visible = !out && landed > 0 && landed < 1100;
@@ -583,6 +596,18 @@ export async function themeWatch(doc: Document): Promise<ThemeWatch> {
   await renderer.compileAsync(scene, camera); // without blocking the page
   renderer.render(scene, camera);
 
+  let burst: Burst | undefined;
+  try {
+    burst = makeBurst(T, doc, { turn: WATCH_IN / 1000, wind: (WATCH_IN + SPIN * 0.2) / 1000, hit: (WATCH_IN + SPIN * HIT) / 1000 });
+  } catch (error) {
+    console.error(error); // the watch works without its effects
+  }
+  /** Everything off at once, the effects too (leave() keeps them going). */
+  const halt = () => {
+    hide();
+    burst?.stop();
+  };
+
   return {
     show(toDark, fromX, fromY) {
       hide();
@@ -602,7 +627,12 @@ export async function themeWatch(doc: Document): Promise<ThemeWatch> {
       scatter(dark ? 0 : Math.PI);
       started = view.performance.now();
       frame(started);
+      burst?.play(dark, x, dialY, across / 2);
       return { x, y: dialY };
+    },
+    sync() {
+      started = view.performance.now() - WATCH_IN;
+      burst?.sync();
     },
     leave() {
       if (root.style.display === 'none') return Promise.resolve();
@@ -612,9 +642,11 @@ export async function themeWatch(doc: Document): Promise<ThemeWatch> {
         timer = setTimeout(hide, WATCH_OUT + 250); // frames may stop coming (hidden tab)
       }));
     },
-    hide,
+    hide: halt,
     dispose() {
-      hide();
+      halt();
+      burst?.dispose();
+      burst = undefined;
       if (dead && !root.isConnected) return;
       dead = true;
       screen.removeEventListener('webglcontextlost', lost);
