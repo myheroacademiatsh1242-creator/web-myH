@@ -1,4 +1,4 @@
-// Effects in the spirit of React Bits (reactbits.dev): split-text headings, scroll-revealed paragraphs, spotlight and glare on cards,
+// Effects in the spirit of React Bits (reactbits.dev): split-text headings, scroll-revealed paragraphs, a spotlight that follows the pointer across every card,
 // magnetic buttons, click sparks. Written with GSAP for this site; nothing here adds content.
 import type { gsap as Gsap } from 'gsap';
 
@@ -6,7 +6,8 @@ type G = typeof Gsap;
 
 // Headings whose text Angular rewrites in place (page data) must stay whole, or the update would land on a detached node.
 const SKIP = 'dialog, .h-sr, [data-nosplit], app-event-detail, app-case-detail, app-project-detail, app-topic, app-audience';
-const SPOT = '.pg-card, .pg-step, .pg-project, .pg-article, .pg-event-grid article, .t-cards li, .a-numbers li, .a-values li, .dt-card, .h-highlights > li';
+// Card-like surfaces that have no background image of their own (the CSS paints the light as one).
+const SPOT = '.pg-card, .pg-step, .pg-project, .pg-article, .pg-event-grid article, .pg-banner, .pg-form, .pg-api, .pg-lab, .pg-review, .pg-wil, .t-cards li, .a-numbers li, .a-values li, .dt-card, .h-highlights > li, .h-grid > *, .h-assess-body > *, .contact > div, .contact form, .route';
 const BUTTONS = '.cta, .pg-btn, .h-button, .h-actions a, .send, .h-connect button, .pg-lab > a';
 const GOLD = '#f5a524';
 
@@ -65,25 +66,31 @@ export async function textEffects(gsap: G, lenis: { on(event: 'scroll', cb: () =
   };
 }
 
-/** Mouse-only effects: a light that follows the pointer across cards, a gloss sweep as it enters, buttons that lean toward it, sparks on click. */
+/**
+ * Mouse-only effects: a spotlight that follows the pointer across every card (React Bits' SpotlightCard), buttons that lean toward it,
+ * sparks on click. The light is kept faint and wide, warm brand gold, fading in and out with the pointer.
+ */
 export function pointerEffects(gsap: G) {
   let card: HTMLElement | null = null;
+  const light = (el: HTMLElement | null, to: number) => el && gsap.to(el, { '--spot-a': to, duration: 0.4, ease: 'power2.out', overwrite: 'auto' });
+
   let button: HTMLElement | null = null;
 
   const move = (e: PointerEvent) => {
     if (e.pointerType !== 'mouse') return;
     const target = e.target as Element | null;
     const c = target?.closest?.<HTMLElement>(SPOT) ?? null;
+    if (c !== card) {
+      light(card, 0);
+      light(c, 1);
+      if (c) c.dataset['spot'] = ''; // turns on the CSS in styles.css
+      card = c;
+    }
     if (c) {
       const r = c.getBoundingClientRect();
       c.style.setProperty('--mx', `${e.clientX - r.left}px`);
       c.style.setProperty('--my', `${e.clientY - r.top}px`);
-      if (c !== card) {
-        c.dataset['spot'] = ''; // turns on the CSS in styles.css
-        gsap.fromTo(c, { '--gl': 100 }, { '--gl': 0, duration: 0.9, ease: 'power2.out', overwrite: 'auto' });
-      }
     }
-    card = c;
 
     const b = target?.closest?.<HTMLElement>(BUTTONS) ?? null;
     if (button && b !== button) gsap.to(button, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
@@ -107,10 +114,13 @@ export function pointerEffects(gsap: G) {
     }
   };
 
+  const hide = () => (light(card, 0), (card = null));
   document.addEventListener('pointermove', move, { passive: true });
+  document.documentElement.addEventListener('pointerleave', hide);
   document.addEventListener('click', spark);
   return () => {
     document.removeEventListener('pointermove', move);
+    document.documentElement.removeEventListener('pointerleave', hide);
     document.removeEventListener('click', spark);
   };
 }

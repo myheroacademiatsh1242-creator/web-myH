@@ -18,3 +18,6 @@ skills_da_cai.txt
 
 # Design reference image (2 MB), not used by the site
 thiet-ke/theme-toggle-horizon-concept.jpg
+
+# Tripo raw exports (86-180 MB): too big for GitHub; the web uses the compressed copies in frontend/public/models
+thiet-ke/3d-goc/

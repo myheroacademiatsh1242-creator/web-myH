@@ -4,6 +4,53 @@ Mỗi lần làm xong thì thêm một mục mới **lên đầu**. Lần sau ch
 
 ---
 
+## 20/12/2026 — đồng hồ bỏ túi 3D đã xong (commit + push cùng các mục 19/12)
+
+- Bấm nút: đồng hồ vàng bay từ nút ra giữa màn hình, kim quay tới 0h (tối) / 6h (sáng), theme mới lan từ tâm mặt số, đồng hồ bay về nút. Code `frontend/src/app/shared/theme-watch.ts` (nạp lười lúc rảnh; bỏ qua khi giảm chuyển động / Save-Data / không WebGL).
+- Model: `public/models/kim.glb` là kim Tripo đã nén (59 KB); `dong-ho.glb` (396 KB) dựng lại mượt theo số đo model Tripo, bỏ nắp mở. Script dựng ở `thiet-ke/3d-goc/script/build-*.mjs` (chỉ trên máy này).
+- Khi đồng hồ hiện thì bỏ dải kính khúc xạ (`dialled` trong `theme-toggle.ts`) cho đỡ giật.
+- Test 44/44, build OK; xem lại trên Chrome máy tính + giả lập điện thoại.
+- CHƯA thử trên iPhone/Safari thật (bản WebKit giả lập không vẽ lớp sống nên CSS dùng ảnh tĩnh cho WebKit) và điện thoại Android thật. Lúc theme đang lan máy này được khoảng 28 khung/giây.
+
+## 19/12/2026 — đồng hồ bỏ túi 3D cho nút sáng/tối (đã xong, xem mục trên)
+
+- Ý tưởng: bấm nút sáng/tối thì hiện đồng hồ bỏ túi vàng 3D, kim giờ quay tới 0h = tối, 6h = sáng.
+- Đã xuất 2 file từ Tripo (tài khoản trả phí của người dùng) về `thiet-ke/3d-goc/` (đã cho vào .gitignore vì 86 MB và 180 MB): `dong-ho-tripo.glb` (4 góc nhìn dính nhau, 2 triệu mặt) và `kim-tripo.glb` (4 cây kim, 5 triệu mặt).
+- Đã tách đồng hồ mặt trước (góc trên-trái, x<0, y>0.075) và nén còn 26 nghìn mặt, 460 KB (meshopt + webp 1024): `thiet-ke/3d-goc/dong-ho-nen-460k.glb`. Mặt số bị méo khi giảm mặt → kế hoạch: dựng mặt số navy + vạch vàng + trăng/mặt trời bằng code đặt đè lên. Texture Tripo gần trắng bạc → nhuộm vàng ấm trong code.
+- Kim: model có 4 cây (2 cặp lệch theo chiều sâu z). Đang tách theo x và z (`split-kim.mjs`) thì dừng. Nếu kim Tripo xấu thì dựng kim Breguet bằng code.
+- Script xử lý model (split.mjs, split-kim.mjs, view.html, shot.cjs) ở `thiet-ke/3d-goc/script/`; cần `npm i @gltf-transform/cli@4 meshoptimizer` trong một thư mục tạm và junction `three` để chạy view.html.
+- ĐANG CHỜ NGƯỜI DÙNG CHỌN: kim vẽ bằng code (Claude khuyên) hay dùng kim Tripo.
+- Việc tiếp: tách kim → gắn đồng hồ vào nút (hiện dưới nút, kim quay ~0.7s, vòng tròn đổi theme lan từ tâm đồng hồ) → test → commit + push (người dùng đã yêu cầu push).
+
+## 19/12/2026 — chống spam nút sáng/tối (CHƯA commit)
+
+- Người dùng spam nút thì web lag. Giờ mỗi lần đổi xong nút nghỉ 10 giây (`COOLDOWN` trong `shared/theme-toggle.ts`): nút mờ, `aria-disabled`, con trỏ "cấm"; bấm trong lúc nghỉ chỉ hiện bong bóng dưới nút "Vui lòng đợi N giây nữa để đổi chế độ." / "Please wait Ns before switching again." (2,5 giây, `role="status"`), không đổi theme, không chạy hiệu ứng.
+- Bong bóng là phần tử gắn thẳng vào `body` (header có lớp chuyển cảnh riêng đè lên). Bấm giữa lúc đang đổi thì bong bóng chờ đổi xong mới hiện, vì lúc đó cả trang được vẽ thành ảnh chụp.
+- Test 41/41 (thay test "bấm giữa lúc hậu quang"; thêm test nghỉ 10 giây + bong bóng chờ). Đã spam 15 lần trên Chrome máy tính + giả lập Pixel 7: theme đứng yên, không sót lớp, sau 10 giây đổi lại được.
+- Lưu ý cho test Playwright: nút có `aria-disabled="true"` nên Playwright tự chờ; phải bấm `force: true`.
+
+## 19/12/2026 — hiệu ứng đổi sáng/tối làm lại, ghép từ 5 subagent (CHƯA commit)
+
+- 5 subagent làm 5 hướng trong bản sao riêng (`scratchpad/fx/v1..v5`): v1 shader Three.js, v2 CSS+SVG filter, v3 hạt canvas, v4 thế giới của nút trào ra trang, v5 dàn nhịp + độ bền. Chọn: **nền v5** + **lớp hậu quang v4**.
+- Từ v5: `shared/theme-wave.ts` (+spec): header/thẻ/chân trang đổi muộn hơn nền vài chục ms, chữ và ảnh đổi khi sóng tới; mép sóng 3 tầng (lõi sáng mảnh, bóng đuôi, hạt phim) + dải kính khúc xạ; bộ dừng khi ẩn tab/chuyển trang/bấm dồn; tự bỏ dải kính nếu máy chậm; điện thoại dùng bản nhẹ.
+- Từ v4: `shared/theme-layers.ts`: sang tối = dải hoàng hôn chìm, 3 lớp sao, 2 dải cực quang; sang sáng = 2 quạt tia nắng, sương (đã giảm độ đục), vệt lóa ống kính, quầng ấm. Texture vẽ trong lúc nút đang "nạp".
+- Không lấy: mép khói của v1/v2 (quá đậm, lộ), vệt cam-tím của v3.
+- Sương giảm tiếp (.16/.12, quầng .6): độ tương phản chữ lúc 600ms từ 86% lên 89% so với lúc xong.
+- Texture vẽ sẵn lúc trình duyệt rảnh (`requestIdleCallback`): lần bấm đầu trên điện thoại giả lập chậm 4x từ p95 63ms còn 21ms.
+- Máy từng bị chậm (bộ theo dõi khung hình) hoặc điện thoại: hậu quang bản gọn (`fillBloom(..., lean)`: bỏ quạt tia thứ 2 và sương dưới, ít sao, 1 cực quang, 3 vệt lóa).
+- Đã thử: Chrome trên card thật (Intel UHD, D3D11) p95 28–35ms; Firefox, WebKit, giả lập iPhone/Pixel: theme đúng, không sót lớp, bấm dồn đổi đúng 1 lần, không lỗi. Firefox/WebKit của Playwright trên Windows vẽ bằng CPU (p95 90–190ms, sẵn 33–42ms khi tắt hết hiệu ứng) nên chưa đại diện cho Safari/Firefox thật.
+- Test 40/40, build OK. CHƯA thử trên điện thoại thật.
+
+## 19/12/2026 — nút sáng/tối bằng Three.js (CHƯA commit)
+
+- React Bits không có nút đổi theme nên tự làm: `frontend/src/app/shared/theme-scene.ts` (Three.js, nạp lười) vẽ trong nút 72×36: bầu trời (đêm có 2 dải cực quang), mặt trời (cầu + tia lửa xoay chậm), trăng lưỡi liềm, sao nhấp nháy, đường chân trời cát/biển phía trước. Bấm: mặt trời lặn, trăng mọc (850ms, cùng nhịp với vòng tròn đổi theme); chuột nghiêng camera nhẹ, các lớp trượt lệch nhau.
+- Giữ nguyên `theme-toggle.ts` (CHARGE/REVEAL/AFTERGLOW/IDLE, aria, lưu theme). SVG cũ vẫn là dự phòng (không WebGL, giảm chuyển động, jsdom) và vẫn vẽ viền nút. Chỉ vẽ khi có thay đổi/đang `live` (≤5s) nên không tốn GPU lúc rảnh.
+- Test 36/36, build OK; chưa kiểm trên GPU/điện thoại thật.
+
+## 19/12/2026 — spotlight toàn trang (CHƯA commit)
+
+- Spotlight: bản đầu (vầng vàng trong thẻ) bị chê gradient "AI slop"; thử kính soi viền+chấm thì chê lộ liễu; người dùng chốt: dựa trên spotlight ban đầu. Bản hiện tại: vầng sáng vàng ấm rất nhạt (alpha .11 → .045 → 0, bán kính 560px) theo chuột trên mọi thẻ/khối nội dung (danh sách `SPOT` trong `shared/effects.ts`; CSS `html [data-spot]` trong `styles.css`; `--spot-a` do GSAP làm mờ vào/ra). Không còn dải gloss và kính soi.
+
 ## 19/12/2026 — hiệu ứng kiểu React Bits, đợt 1 + 2 + 3 (đã push)
 
 - `shared/effects.ts` (GSAP, viết lại cho Angular, không chép code React Bits): tiêu đề h1/h2 hiện từng từ từ vệt mờ (SplitText); đoạn dài ở Giới thiệu rõ dần từng từ khi cuộn (ScrollTrigger); thẻ có vệt sáng theo chuột + gloss quét qua (CSS `[data-spot]` trong `styles.css`); nút hút nhẹ theo chuột, tia lửa vàng khi bấm; ánh bóng chạy qua chữ vàng ở hero (`home.css`).

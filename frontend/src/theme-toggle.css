@@ -7,6 +7,11 @@ app-theme-toggle { display: contents; }
 .theme { flex: none; margin-left: 10px; width: 72px; height: 36px; padding: 0; border: 0; border-radius: 18px; background: none; cursor: pointer;
          box-shadow: 0 2px 8px #e8961473; transition: box-shadow .25s, translate .2s, scale .15s, filter .25s; }
 .theme svg { width: 100%; height: 100%; overflow: visible; }
+/* The Three.js scene (shared/theme-scene.ts) sits under the SVG; once it is up the SVG keeps only its rim and highlights. */
+.theme { position: relative; }
+.th-scene { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 18px; }
+.theme svg { position: relative; }
+.theme.gl .art { visibility: hidden; }
 .theme:focus-visible { outline: 2px solid #2563d9; outline-offset: 3px; }
 @media (hover: hover) { .theme:hover { translate: 0 -1px; filter: brightness(1.07) saturate(1.08); box-shadow: 0 5px 14px #e8961499; } }
 .theme:active { scale: .95; }
@@ -65,12 +70,42 @@ html.dark .theme .glint { animation-duration: 9.7s; fill: #cfe0ff; }
 }
 @media (max-width: 340px) { .theme { width: 56px; height: 28px; } }
 
+/* Resting after a switch (theme-toggle.ts, COOLDOWN): the button looks unavailable, and a press brings up a note under it. */
+.theme.cooling { cursor: not-allowed; filter: saturate(.55) brightness(.92); box-shadow: none; }
+@media (hover: hover) { .theme.cooling:hover { translate: none; filter: saturate(.55) brightness(.92); box-shadow: none; } }
+.theme.cooling:active { scale: none; }
+.theme-wait { position: fixed; z-index: 1000; margin: 10px 0 0; max-width: min(260px, calc(100vw - 24px)); padding: 8px 12px; border-radius: 10px;
+              translate: 0 -4px; width: max-content; font-size: 13px; font-weight: 500; line-height: 1.4; color: #1c2433; background: #fff; border: 1px solid #e3e7ee;
+              box-shadow: 0 6px 20px #0f172a26; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s, translate .2s; }
+.theme-wait::before { content: ""; position: absolute; top: -6px; right: 31px; width: 10px; height: 10px; rotate: 45deg; background: inherit; border: inherit; border-width: 1px 0 0 1px; }
+.theme-wait.show { opacity: 1; visibility: visible; translate: 0 0; }
+html.dark .theme-wait { color: #e6ecf7; background: #162036; border-color: #2a3756; box-shadow: 0 6px 20px #0008; }
+
 @media (prefers-reduced-motion: reduce) {
-  .theme, .theme svg * { transition: none !important; animation: none !important; }
+  .theme, .theme svg *, .theme-wait { transition: none !important; animation: none !important; }
 }
 
-/* ---- Switching: the new theme spreads from the button (shared/theme-toggle.ts sets --x, --y and --d). ---- */
+/* ---- Switching: the new theme spreads from the button (shared/theme-toggle.ts sets --x, --y and --d). ----
+   Layers, back to front: the page; the page's own layers (header, cards, footer: each a view-transition group whose
+   circle is set in theme-toggle.ts and trails the page's by a few tens of ms); text and photos, which change a beat
+   after the wave reaches them (shared/theme-wave.ts); a glass band that bends the page; the wavefront on top (a thin
+   bright core, a soft trailing shadow, film grain), each running at its own pace. */
+@property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
 html.theming > body > app-root > header { view-transition-name: none; }
+/* Every named layer: the old picture stays whole under a new one that a growing circle uncovers. No cross-fade, no blend. */
+html.theming::view-transition-group(*), html.theming::view-transition-old(*) { animation: none; }
+html.theming::view-transition-old(*), html.theming::view-transition-new(*) { mix-blend-mode: normal; }
+html.theming::view-transition-new(*) { animation: none; mask: radial-gradient(closest-side, #000 82%, #0000) 0 0 / 0 0 no-repeat; }
+html.theming::view-transition-new(theme-front), html.theming::view-transition-new(theme-watch) { mask: none; }
+/* The pocket watch (shared/theme-watch.ts) stays whole, live and on top. It is captured with the old page and the
+   wavefront only with the new, which would put the wavefront's group above it: hence the z-index. */
+.theme-watch { view-transition-name: theme-watch; }
+html.theming::view-transition-old(theme-watch) { display: none; }
+/* WebKit paints nothing for the live snapshot here, so it keeps the still one (only WebKit knows this property). */
+@supports (-webkit-hyphens: none) { html.theming::view-transition-old(theme-watch) { display: block; } }
+html.theming::view-transition-group(theme-watch) { z-index: 1; }
 html.theming::view-transition-old(root) { animation: none; }
 /* A soft-edged circle: opaque to 82% of its radius, then fading out. */
 html.theming::view-transition-new(root) { mask: radial-gradient(closest-side, #000 82%, #0000) no-repeat; animation: theme-reveal .85s cubic-bezier(.55, 0, .35, 1) both; }
@@ -78,16 +113,61 @@ html.theming::view-transition-new(root) { mask: radial-gradient(closest-side, #0
   from { mask-size: 0 0; mask-position: var(--x) var(--y); }
   to { mask-size: var(--d) var(--d); mask-position: calc(var(--x) - var(--d) / 2) calc(var(--y) - var(--d) / 2); }
 }
-/* The glow riding on that edge: a small ring with its own snapshot, scaled up with the circle. */
-.theme-ring { position: fixed; z-index: 900; left: calc(var(--x) - 100px); top: calc(var(--y) - 100px); width: 200px; height: 200px; border-radius: 50%; pointer-events: none; view-transition-name: theme-ring; opacity: 0; }
-.theme-ring.to-dark { background: radial-gradient(closest-side, #0000 70%, #7b5cff99 82%, #3fd0ff66 89%, #0000); }
-.theme-ring.to-light { background: radial-gradient(closest-side, #0000 70%, #ffb21fb3 82%, #ffe29a80 89%, #0000); }
-html.theming::view-transition-new(theme-ring) { animation: theme-ring .85s cubic-bezier(.55, 0, .35, 1) both; }
-@keyframes theme-ring {
-  from { scale: 0; opacity: 1; }
-  70% { opacity: .9; }
-  to { scale: var(--s); opacity: 0; }
+
+/* Text catches the new colour, and photos a pulse of exposure, just after the wave passes (--wd = when it reaches them). */
+html.theming [data-wave="text"] {
+  transition: color .4s ease var(--wd, 0ms), background-color .4s ease var(--wd, 0ms), border-color .4s ease var(--wd, 0ms),
+    fill .4s ease var(--wd, 0ms), stroke .4s ease var(--wd, 0ms), box-shadow .6s ease calc(var(--wd, 0ms) + 80ms);
 }
+html.theming [data-wave="photo"] { animation: th-expose .8s ease-in-out var(--wd, 0ms) both; }
+html.dark.theming [data-wave="photo"] { animation-name: th-dim; }
+@keyframes th-expose { 45% { filter: brightness(1.12) saturate(1.12); } }
+@keyframes th-dim { 45% { filter: brightness(.88) saturate(.9); } }
+
+/* The wavefront. --r is the radius of the circle's visible edge, run by one animation per layer (--e: its easing,
+   --w: its delay), started together once the transition is ready (.go). The ring has its own snapshot, so it rides
+   above the page layers; the glass band is part of the page, so what it bends is the new page. */
+.theme-ring, .theme-glass { position: fixed; inset: 0; z-index: 900; overflow: hidden; pointer-events: none; }
+.theme-glass { z-index: 899; }
+.theme-ring { view-transition-name: theme-front; }
+.theme-ring.done, .theme-glass.done { display: none; }
+.theme-ring i, .theme-glass i { position: absolute; inset: 0; animation: th-r .85s var(--e, cubic-bezier(.55, 0, .35, 1)) var(--w, 0ms) both paused; }
+.theme-ring.go i, .theme-glass.go i { animation-play-state: running; }
+@keyframes th-r { to { --r: var(--R); } }
+@keyframes th-a { to { --a: 120deg; } }
+
+/* Core: a thin bright line with a colour fringe either side, a glass bevel behind it and a glow; brightness drifts around the circle. */
+.tr-core {
+  background:
+    radial-gradient(circle at var(--x) var(--y), #0000 calc(var(--r) - 3px), var(--c1) calc(var(--r) - 1.5px), var(--c0) var(--r), var(--c2) calc(var(--r) + 1.5px), #0000 calc(var(--r) + 3.5px)),
+    radial-gradient(circle at var(--x) var(--y), #0000 calc(var(--r) - 16px), var(--bev) calc(var(--r) - 13px), #0000 calc(var(--r) - 10px)),
+    radial-gradient(circle at var(--x) var(--y), #0000 calc(var(--r) - 40px), var(--glow) calc(var(--r) - 2px), #0000 calc(var(--r) + 16px));
+  mask-image: conic-gradient(from var(--a) at var(--x) var(--y), #000, #000a 60deg, #000 130deg, #0008 210deg, #000 280deg, #000a 330deg, #000);
+  animation: th-r .85s cubic-bezier(.55, 0, .35, 1) both paused, th-a .85s linear both paused;
+}
+/* Trailing shadow: a wide soft band that falls behind the core and catches up late. */
+.tr-shadow {
+  --e: cubic-bezier(.62, 0, .35, 1); --w: 70ms;
+  background: radial-gradient(circle at var(--x) var(--y), #0000 calc(var(--r) - 200px), var(--sh) calc(var(--r) - 95px), #0000 calc(var(--r) - 10px));
+}
+/* Film grain: fine noise, only in a band behind the edge, its pattern stepping three times over the reveal. */
+.tr-grain {
+  --e: cubic-bezier(.58, 0, .32, 1); --w: 25ms;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' color-interpolation-filters='sRGB' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 1'/%3E%3CfeFuncG type='discrete' tableValues='0 1'/%3E%3CfeFuncB type='discrete' tableValues='0 1'/%3E%3CfeFuncA type='table' tableValues='1 0 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px; opacity: var(--grain);
+  mask-image: radial-gradient(circle at var(--x) var(--y), #0000 calc(var(--r) - 260px), #000 calc(var(--r) - 70px), #000 calc(var(--r) - 8px), #0000 calc(var(--r) + 14px));
+  animation: th-r .85s var(--e) var(--w) both paused, th-grain .85s steps(3) both paused;
+}
+@keyframes th-grain { to { background-position: 67px 43px; } }
+/* Glass band: bends and slightly brightens the page just behind the edge; its mask is its shape. */
+.tr-rim {
+  --e: cubic-bezier(.5, 0, .3, 1);
+  backdrop-filter: url(#theme-refract) brightness(1.07) saturate(1.2);
+  mask-image: radial-gradient(circle at var(--x) var(--y), #0000 calc(var(--r) - 110px), #000 calc(var(--r) - 62px), #000 calc(var(--r) - 28px), #0000 calc(var(--r) - 8px));
+}
+.theme-ring.to-dark { --c0: #eef9ff; --c1: #7fd2ff99; --c2: #aebdff80; --bev: #cfe9ff33; --glow: #4f9dff33; --sh: #02061a4d; --grain: .26; }
+.theme-ring.to-light { --c0: #fffbf0; --c1: #ffd27acc; --c2: #ffb36880; --bev: #ffffff66; --glow: #ffbd5a40; --sh: #2a355a1f; --grain: .22; }
+@media (prefers-reduced-motion: reduce) { .theme-ring, .theme-glass { display: none; } }
 
 /* Without view transitions: a veil grows from the button, the theme changes behind it, the veil fades. */
 .theme-veil { position: fixed; inset: 0; z-index: 900; pointer-events: none; clip-path: circle(150% at var(--x) var(--y)); animation: theme-veil .425s ease-in both; }
@@ -97,36 +177,43 @@ html.theming::view-transition-new(theme-ring) { animation: theme-ring .85s cubic
 @keyframes theme-veil { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150% at var(--x) var(--y)); } }
 @keyframes theme-veil-out { to { opacity: 0; } }
 
-/* Afterglow: starts with the switch and rides out on the circle; one slow rise and fade (never a flash),
-   with twelve specks. Takes no clicks. */
-.theme-bloom { position: fixed; inset: 0; z-index: 900; overflow: hidden; pointer-events: none; animation: theme-bloom 1.6s ease-in-out both; }
-.theme-bloom::before { content: ""; position: absolute; inset: 0; }
-.theme-bloom.to-dark::before {
-  background:
-    radial-gradient(60% 22% at 70% 18%, #3fd9d255, #0000 70%),
-    radial-gradient(70% 26% at 40% 34%, #9b5cff4d, #0000 70%),
-    radial-gradient(50% 20% at 85% 48%, #3f8cff40, #0000 70%),
-    radial-gradient(circle at var(--x) var(--y), #7b6cff66, #0000 45%);
+/* Afterglow: a sheet over the page, built inside the view transition (theme-layers.ts) so the circle reveals it, with the
+   world of the button stacked on it in layers. Each .tfx layer carries its own --b (begin), --d (length), --o (peak opacity)
+   and drift (--tx0/--tx1, --ty0/--ty1, --r0/--r1, --s0/--s1); all ease in and out, none flashes. Takes no clicks. */
+.theme-bloom { position: fixed; inset: 0; z-index: 900; overflow: hidden; pointer-events: none; }
+.tfx { position: absolute; pointer-events: none; opacity: 0; will-change: opacity, translate;
+      animation: var(--k, tfx-bell) var(--d) ease-in-out var(--b) both, tfx-move var(--d) var(--e, cubic-bezier(.3, .1, .3, 1)) var(--b) both; }
+@keyframes tfx-bell { 0% { opacity: 0; } 35% { opacity: var(--o, 1); } 100% { opacity: 0; } }
+@keyframes tfx-hold { 0% { opacity: 0; } 30%, 68% { opacity: var(--o, 1); } 100% { opacity: 0; } }
+@keyframes tfx-none { from, to { opacity: var(--o, 1); } } /* a child that only moves, inside a layer that fades */
+@keyframes tfx-move {
+  from { translate: var(--tx0, 0px) var(--ty0, 0px); rotate: var(--r0, 0deg); scale: var(--s0, 1); }
+  to { translate: var(--tx1, 0px) var(--ty1, 0px); rotate: var(--r1, 0deg); scale: var(--s1, 1); }
 }
-.theme-bloom.to-light::before {
-  background:
-    repeating-conic-gradient(from 8deg at var(--x) var(--y), #ffd47a40 0 5deg, #0000 9deg 20deg),
-    radial-gradient(circle at var(--x) var(--y), #ffb21f73, #ffcfa840 35%, #0000 65%);
-  mask: radial-gradient(circle at var(--x) var(--y), #000, #0000 75%);
-}
-.theme-bloom i { position: absolute; left: var(--x); top: var(--y); width: 6px; height: 6px; border-radius: 50%; background: #cfe8ff; box-shadow: 0 0 8px 2px #6fb8ff; animation: theme-speck 1.2s cubic-bezier(.2, .7, .3, 1) both; }
-.theme-bloom.to-light i { background: #fff3c4; box-shadow: 0 0 8px 2px #ffb21f; }
-.theme-bloom i:nth-child(1) { --dx: -70px; --dy: 30px; }
-.theme-bloom i:nth-child(2) { --dx: -150px; --dy: 90px; width: 4px; height: 4px; animation-delay: .05s; }
-.theme-bloom i:nth-child(3) { --dx: -40px; --dy: 130px; animation-delay: .1s; }
-.theme-bloom i:nth-child(4) { --dx: -260px; --dy: 50px; width: 5px; height: 5px; }
-.theme-bloom i:nth-child(5) { --dx: -190px; --dy: 210px; animation-delay: .08s; }
-.theme-bloom i:nth-child(6) { --dx: 30px; --dy: 80px; width: 4px; height: 4px; animation-delay: .12s; }
-.theme-bloom i:nth-child(7) { --dx: -330px; --dy: 160px; width: 4px; height: 4px; animation-delay: .04s; }
-.theme-bloom i:nth-child(8) { --dx: -100px; --dy: 280px; width: 5px; height: 5px; }
-.theme-bloom i:nth-child(9) { --dx: -420px; --dy: 90px; animation-delay: .1s; }
-.theme-bloom i:nth-child(10) { --dx: -250px; --dy: 330px; width: 3px; height: 3px; animation-delay: .06s; }
-.theme-bloom i:nth-child(11) { --dx: 60px; --dy: 220px; width: 3px; height: 3px; animation-delay: .02s; }
-.theme-bloom i:nth-child(12) { --dx: -380px; --dy: 250px; width: 5px; height: 5px; animation-delay: .14s; }
-@keyframes theme-bloom { 0% { opacity: .35; } 35% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes theme-speck { from { translate: 0 0; scale: 1.2; } to { translate: var(--dx) var(--dy); scale: .2; } }
+.tfx.core { width: 220px; height: 220px; border-radius: 50%; }
+.to-dark .tfx.core { background: radial-gradient(closest-side, #dcecffcc, #9cc4ff55 40%, #0000); }
+.to-light .tfx.core { background: radial-gradient(closest-side, #fffbe8e6, #ffd27a66 40%, #0000); }
+.tfx.aurora { left: -25%; width: 150%; }
+.tfx.aurora.slow { left: -10%; width: 130%; }
+
+/* Dusk: the band of horizon light, and two broken lines of light on the water along its lower edge. */
+.tfx.horizon { left: 0; right: 0; top: 0; mask: radial-gradient(ellipse 85% 100% at var(--x) 50%, #000 30%, #0000 100%); }
+.tfx.horizon :is(.glow, .line) { --ty0: 0px; --ty1: 0px; } /* custom properties are inherited: the children must not move with the band twice */
+.tfx.horizon .glow { position: absolute; inset: 0; background: linear-gradient(to bottom, #0000, #ff9a5233 30%, #e0607a40 62%, #ffb36b73 86%, #ffd9a08c 91%, #0000 96%); }
+.tfx.horizon .line { left: -50%; width: 200%; height: 2px; mask: linear-gradient(90deg, #0000, #000 20%, #000 80%, #0000); }
+.tfx.horizon .line.warm { bottom: 7.5%; }
+.tfx.horizon .line.cool { bottom: 4.5%; height: 1px; --o: .8; }
+.tfx.stars { inset: 0; }
+.tfx.stars i { position: absolute; left: 0; top: 0; width: 1px; height: 1px; animation: tfx-twinkle var(--tw, 1.4s) ease-in-out infinite alternate; }
+@keyframes tfx-twinkle { from { opacity: .6; } to { opacity: 1; } }
+
+/* Sunrise: haze, a glow rising from the foot of the page, two fans of rays turning against each other, lens ghosts, mist. */
+.tfx.haze { inset: 0; transform-origin: var(--ox) var(--oy);
+           background: radial-gradient(circle at var(--x) var(--y), #ffcf7a47, #ffd9a02e 26%, #ffe9c614 52%, #0000 76%); }
+.tfx.rise { left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(to top, #ffb86a3d, #ffd9a01e 40%, #0000); }
+.tfx.rays { border-radius: 50%; mask: radial-gradient(circle closest-side, #0000 3%, #000 20%, #0000 96%); }
+.tfx.ghost.disc { border-radius: 50%; background: radial-gradient(closest-side, var(--c), #0000); }
+.tfx.ghost.ring { border-radius: 50%; background: radial-gradient(closest-side, #0000 58%, var(--c) 80%, #0000 100%); }
+.tfx.ghost.ring.soft { background: radial-gradient(closest-side, var(--c) 0%, #0000 45%, var(--c) 82%, #0000 100%); }
+.tfx.ghost.hex { clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%); background: radial-gradient(closest-side, #0000 40%, var(--c)); }
+.tfx.mist { left: -15%; width: 130%; -webkit-mask: linear-gradient(90deg, #0000, #000 18%, #000 82%, #0000); mask: linear-gradient(90deg, #0000, #000 18%, #000 82%, #0000); }

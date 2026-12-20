@@ -329,14 +329,14 @@ html.lenis, html.lenis body { height: auto; }
 }
 @keyframes wave-up { from { transform: rotateX(40deg) translateZ(-90px); opacity: .25; } to { transform: none; opacity: 1; } }
 
-/* Cards: a light follows the mouse and a gloss sweeps across as it enters (effects.ts sets --mx, --my, --gl and data-spot). */
-[data-spot]:hover {
-  background-image: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), #f5a52424, transparent 65%),
-    linear-gradient(105deg, transparent 42%, #ffffff59 50%, transparent 58%);
-  background-size: 100% 100%, 300% 100%;
-  background-position: 0 0, calc(var(--gl, 100) * 1%) 0;
-  background-repeat: no-repeat;
+/* Spotlight on cards (effects.ts sets data-spot, --mx, --my and fades --spot-a between 0 and 1): a faint, wide warm light under the pointer.
+   Kept low and eased in three steps so it reads as light on the surface, not as a coloured blob. */
+html [data-spot] {
+  background-image: radial-gradient(560px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(245 165 36 / calc(.11 * var(--spot-a, 0))), rgb(245 165 36 / calc(.045 * var(--spot-a, 0))) 42%, rgb(245 165 36 / 0) 78%);
 }
+html.dark [data-spot] { background-image: radial-gradient(560px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 190 80 / calc(.16 * var(--spot-a, 0))), rgb(255 190 80 / calc(.06 * var(--spot-a, 0))) 42%, rgb(255 190 80 / 0) 78%); }
 
 /* Page change: the pixel wipe replaces the cross-fade (only once effects.ts is running, so reduced motion keeps the cross-fade). */
 html.fx::view-transition-old(root), html.fx::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

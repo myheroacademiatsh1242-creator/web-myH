@@ -1,6 +1,6 @@
 <!-- A small window onto a horizon (thiet-ke/theme-toggle-horizon-concept.jpg). Styles: src/theme-toggle.css. -->
 <button #button class="theme" type="button" [class.live]="live()" [class.charging]="charging()"
-  [attr.aria-pressed]="dark()" [attr.aria-disabled]="busy()"
+  [class.cooling]="cooling()" [attr.aria-pressed]="dark()" [attr.aria-disabled]="busy() || cooling()"
   [attr.aria-label]="en() ? 'Dark mode' : 'Chế độ tối'" [attr.title]="en() ? 'Dark mode' : 'Chế độ tối'"
   (click)="toggle(button)" (pointerenter)="wake()" (focus)="wake()">
   <svg viewBox="0 0 72 36" aria-hidden="true" focusable="false">
@@ -49,7 +49,7 @@
       <path id="th-ray" d="M-2.3-9C-2.9-12.6 .9-13.2-.5-18.4 2.9-15.6 3.2-12.4 2.3-9Z"/>
     </defs>
 
-    <g clip-path="url(#th-in)">
+    <g class="art" clip-path="url(#th-in)">
       <g class="day">
         <rect width="72" height="36" fill="url(#th-day)"/>
         <path class="beams" fill="#fff6d8" opacity=".3" d="M20 22 72 2v6ZM20 22l52-8v6ZM20 22l40-19h7ZM20 22 40 0h6Z"/>

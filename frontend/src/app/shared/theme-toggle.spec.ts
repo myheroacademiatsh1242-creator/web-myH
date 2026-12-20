@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { AFTERGLOW, CHARGE, IDLE, REVEAL, ThemeToggle } from './theme-toggle';
+import { AFTERGLOW, CHARGE, COOLDOWN, IDLE, NOTICE, REVEAL, ThemeToggle } from './theme-toggle';
+import { WATCH_IN } from './theme-watch';
 
 const html = document.documentElement;
-const layers = () => document.querySelectorAll('.theme-veil, .theme-ring, .theme-bloom').length;
+const layers = () => document.querySelectorAll('.theme-veil, .theme-ring, .theme-glass, .theme-bloom').length;
 /** The whole switch, with room for the stuck-transition deadline. */
 const LONG = CHARGE + REVEAL * 2 + AFTERGLOW;
 
@@ -18,7 +19,20 @@ function create() {
     button.click();
     fixture.detectChanges();
   };
-  return { button, pass, press };
+  return { fixture, button, pass, press };
+}
+
+/** A toggle whose pocket watch is already up; its dial sits at (200, 150). */
+function createWithWatch() {
+  const made = create();
+  const watch = {
+    show: vi.fn(() => ({ x: 200, y: 150 })),
+    leave: vi.fn(() => Promise.resolve()),
+    hide: vi.fn(),
+    dispose: vi.fn(),
+  };
+  made.fixture.componentInstance['clock'] = { watch, ms: WATCH_IN };
+  return { ...made, watch };
 }
 
 describe('ThemeToggle', () => {
@@ -66,6 +80,8 @@ describe('ThemeToggle', () => {
     await pass(LONG);
     expect(write).toHaveBeenCalledTimes(1);
     expect(layers()).toBe(0);
+    expect(button.getAttribute('aria-disabled')).toBe('true'); // resting
+    await pass(COOLDOWN - LONG);
     expect(button.getAttribute('aria-disabled')).toBe('false');
 
     press();
@@ -118,8 +134,113 @@ describe('ThemeToggle', () => {
     expect(html.classList).toContain('dark');
     expect(localStorage.getItem('theme')).toBe('dark');
     expect(html.classList).not.toContain('theming');
-    expect(button.getAttribute('aria-disabled')).toBe('false');
     expect(layers()).toBe(0);
+    await pass(COOLDOWN);
+    expect(button.getAttribute('aria-disabled')).toBe('false');
+  });
+
+  it('rests ten seconds after a switch: presses then only bring up a note, and nothing switches', async () => {
+    const { button, pass, press } = create();
+    const note = () => document.querySelector('.theme-wait') as HTMLElement;
+    press();
+    await pass(LONG);
+    expect(html.classList).toContain('dark');
+    expect(button.classList).toContain('cooling');
+    expect(note().classList).not.toContain('show');
+
+    press();
+    await pass(0);
+    expect(note().classList).toContain('show');
+    expect(note().getAttribute('role')).toBe('status');
+    expect(note().textContent).toContain(`${Math.ceil((COOLDOWN - LONG) / 1000)} giây`);
+    await pass(LONG);
+    expect(html.classList).toContain('dark'); // not switched back
+    expect(write).toHaveBeenCalledTimes(1);
+    expect(layers()).toBe(0);
+    await pass(NOTICE);
+    expect(note().classList).not.toContain('show');
+
+    await pass(COOLDOWN);
+    expect(button.classList).not.toContain('cooling');
+    expect(button.getAttribute('aria-disabled')).toBe('false');
+    press();
+    await pass(LONG);
+    expect(html.classList).not.toContain('dark');
+  });
+
+  it('keeps a note asked for mid-switch until the switch is over', async () => {
+    const { pass, press } = create();
+    const note = () => document.querySelector('.theme-wait') as HTMLElement;
+    press();
+    await pass(CHARGE / 2);
+    press();
+    await pass(0);
+    expect(note().classList).not.toContain('show'); // the reveal would draw over it
+    await pass(CHARGE + REVEAL + 100);
+    expect(note().classList).toContain('show');
+    expect(html.classList).toContain('dark');
+    expect(write).toHaveBeenCalledTimes(1);
+  });
+
+  it('ends at once, with the theme applied and nothing left behind, when the tab is hidden', async () => {
+    const { button, pass, press } = create();
+    press();
+    await pass(CHARGE + 100);
+    vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    document.dispatchEvent(new Event('visibilitychange'));
+    await pass(0);
+    expect(html.classList).toContain('dark');
+    expect(localStorage.getItem('theme')).toBe('dark');
+    expect(layers()).toBe(0);
+    await pass(COOLDOWN);
+    expect(button.getAttribute('aria-disabled')).toBe('false');
+  });
+
+  it('brings the watch out first, spreads the new theme from its dial, then sends it back', async () => {
+    stubTransition((update) => {
+      update();
+      return { finished: Promise.resolve() };
+    });
+    const { pass, press, watch } = createWithWatch();
+    press();
+    expect(watch.show).toHaveBeenCalledWith(true, expect.any(Number), expect.any(Number));
+    await pass(WATCH_IN - 1);
+    expect(html.classList).not.toContain('dark');
+    expect(watch.leave).not.toHaveBeenCalled();
+    await pass(1);
+    expect(html.classList).toContain('dark');
+    expect((document.querySelector('.theme-ring') as HTMLElement).style.getPropertyValue('--x')).toBe('200px');
+    expect(watch.leave).toHaveBeenCalledTimes(1);
+    await pass(LONG);
+    expect(layers()).toBe(0);
+    TestBed.resetTestingModule();
+    expect(watch.dispose).toHaveBeenCalledTimes(1);
+  });
+
+  it('hides the watch at once, with the theme applied, when the tab is hidden', async () => {
+    const { pass, press, watch } = createWithWatch();
+    press();
+    await pass(WATCH_IN / 2);
+    vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(watch.hide).toHaveBeenCalled();
+    await pass(0);
+    expect(html.classList).toContain('dark');
+    expect(watch.leave).not.toHaveBeenCalled();
+    expect(layers()).toBe(0);
+  });
+
+  it('keeps the plain timing when the watch cannot be shown', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { pass, press, watch } = createWithWatch();
+    watch.show.mockImplementation(() => {
+      throw new Error('lost context');
+    });
+    press();
+    await pass(CHARGE + REVEAL / 2);
+    expect(html.classList).toContain('dark');
+    expect(watch.hide).toHaveBeenCalled();
+    expect(watch.leave).not.toHaveBeenCalled();
   });
 
   it('switches at once, with no effects, for visitors who ask for less motion', () => {
